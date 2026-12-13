@@ -5,18 +5,17 @@
 
 ## 처음 설정 (저장소 만드는 사람이 한 번만)
 
-1. GitHub에서 새 저장소 `tonggwa-site`를 만들고 이 폴더를 올립니다.
+1. GitHub에서 새 저장소 `tonggwa`를 만들고 이 폴더를 올립니다.
    ```bash
    git init && git add . && git commit -m "첫 커밋"
    git branch -M main
-   git remote add origin https://github.com/<아이디>/tonggwa-site.git
+   git remote add origin https://github.com/teddy0816/tonggwa.git
    git push -u origin main
    ```
 2. **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 바꿉니다.
 3. **Settings → Collaborators**에서 같이 만들 사람들을 초대합니다.
-4. `docs/.vitepress/config.mjs`에서 `OWNER`를 내 GitHub 아이디로 바꿉니다.
 
-이후 `main`에 push하면 `https://<아이디>.github.io/tonggwa-site/`에 자동으로 배포됩니다.
+이후 `main`에 push하면 `https://teddy0816.github.io/tonggwa/`에 자동으로 배포됩니다.
 
 ## 로컬에서 미리보기
 
