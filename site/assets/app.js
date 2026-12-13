@@ -1,0 +1,379 @@
+/* 1Q25 화면 코드. 콘텐츠는 content/*.js, 설정은 config.js에 있습니다. 콘텐츠 작업만 할 때는 이 파일을 고칠 필요가 없습니다. */
+{
+const CFG = Object.assign({ brand: '1Q25', supabaseUrl: '', supabaseAnonKey: '', loginProviders: [], ai: false }, window.Q25_CONFIG || {});
+const BRAND = CFG.brand;
+document.querySelectorAll('[data-brand]').forEach(e => e.textContent = BRAND);
+document.title = BRAND + ' 통합과학';
+
+const Q = window.Q25.data;
+const C = Q.concepts || [], STD = Q.standards || [], ES = Q.essays || [], PA = Q.past || [], EX = Q.exams || [], GEN = Q.generators || [], SUBJ = Q.subjects || [];
+const F = { 물: '물리', 화: '화학', 생: '생명', 지: '지구', 공: '공통', 실: '실험' };
+const UNITS = (SUBJ.find(s => s.name === '통합과학') || {}).units || [];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const byId = id => C.find(c => c.id === id);
+const stdName = c => (STD.find(s => s.code === c) || {}).title || '';
+const unitOf = c => { const s = SUBJ.find(x => x.name === c.subject); const u = s && s.units && s.units.find(u => c.code.startsWith(u[0])); return u ? u[1] : (c.unit || ''); };
+
+/* ================= 저장: 이 기기 + (로그인 시) Supabase ================= */
+const EMPTY = () => ({ recent: [], bm: [], seen: [], wrong: [], cz: { ok: 0, no: 0, best: 0 } });
+let st = EMPTY();
+try { st = Object.assign(st, JSON.parse(localStorage.getItem('1q25-me') || '{}')); } catch (e) { }
+let sb = null, user = null, syncTimer = null, syncState = '';
+function save() {
+  try { localStorage.setItem('1q25-me', JSON.stringify(st)); } catch (e) { }
+  if (sb && user) { clearTimeout(syncTimer); syncState = '저장 중…'; drawSaveNote(); syncTimer = setTimeout(pushCloud, 1500); }
+}
+async function pushCloud() {
+  const { error } = await sb.from('progress').upsert({ user_id: user.id, data: st, updated_at: new Date().toISOString() });
+  syncState = error ? '동기화 실패: 잠시 후 다시 시도합니다' : '모든 기기에 저장됨';
+  if (error) syncTimer = setTimeout(pushCloud, 10000);
+  drawSaveNote();
+}
+const uniq = a => a.filter((x, i) => a.indexOf(x) === i);
+function merge(a, b) {
+  return { recent: uniq([...a.recent, ...b.recent]).slice(0, 12), bm: uniq([...a.bm, ...b.bm]), seen: uniq([...a.seen, ...b.seen]), wrong: uniq([...a.wrong, ...b.wrong]),
+    cz: { ok: Math.max(a.cz.ok, b.cz.ok), no: Math.max(a.cz.no, b.cz.no), best: Math.max(a.cz.best, b.cz.best) } };
+}
+async function pullCloud() {
+  const { data, error } = await sb.from('progress').select('data').eq('user_id', user.id).maybeSingle();
+  if (error) { syncState = '기록을 불러오지 못했습니다'; drawSaveNote(); return; }
+  if (data && data.data) st = merge(Object.assign(EMPTY(), data.data), st);
+  save(); redraw();
+}
+function drawSaveNote() {
+  const t = user ? `${esc(user.email || '로그인됨')} · ${syncState || '모든 기기에 저장됨'}` : '이 기기에만 저장됩니다. 로그인하면 모든 기기에서 이어집니다.';
+  $('#saveNote').innerHTML = t + ' <a href="#me">내 학습</a>';
+  $('#meNote').innerHTML = user ? `${esc(user.email || '')} 계정으로 로그인했습니다. <span class="sync">${esc(syncState)}</span>` : (sb ? '지금은 이 브라우저에만 저장됩니다. 로그인하면 휴대폰과 컴퓨터에서 같은 기록을 이어 볼 수 있습니다.' : '이 브라우저에만 저장됩니다.');
+  $('#logout').hidden = !user;
+}
+
+/* ================= 로그인 (Supabase Auth) ================= */
+const PROV = { kakao: '카카오로 시작하기', google: '구글로 시작하기' };
+let lgMode = 'in';
+async function initAuth() {
+  if (!CFG.supabaseUrl || !CFG.supabaseAnonKey) { drawSaveNote(); drawUser(); return; }
+  try {
+    const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm');
+    sb = createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
+    const { data } = await sb.auth.getSession();
+    setUser(data.session ? data.session.user : null);
+    sb.auth.onAuthStateChange((ev, s) => { setUser(s ? s.user : null); if (ev === 'PASSWORD_RECOVERY') openLogin('reset'); });
+    if (location.search.includes('code=')) history.replaceState(null, '', location.pathname + location.hash);
+  } catch (e) { sb = null; console.warn('Supabase를 불러오지 못했습니다', e); }
+  drawSaveNote(); drawUser(); drawAiState();
+}
+function setUser(u) {
+  const changed = (u && u.id) !== (user && user.id);
+  user = u; drawUser(); drawAiState(); drawSaveNote();
+  if (u && changed) pullCloud();
+}
+function drawUser() {
+  const b = $('#loginBtn');
+  if (user) { b.textContent = (user.email || '내 계정').split('@')[0]; b.classList.add('ghost'); }
+  else { b.textContent = '로그인'; b.classList.remove('ghost'); }
+}
+const dlg = $('#login');
+function lgMsg(t) { $('#lgMsg').hidden = !t; $('#lgMsg').textContent = t || ''; }
+function setLgMode(m) {
+  lgMode = m;
+  $('#tIn').setAttribute('aria-selected', m === 'in'); $('#tUp').setAttribute('aria-selected', m === 'up');
+  $('#lgT').textContent = m === 'up' ? '회원가입' : m === 'reset' ? '새 비밀번호' : '로그인';
+  $('#lgGo').textContent = m === 'up' ? '가입하기' : m === 'reset' ? '비밀번호 바꾸기' : '로그인';
+  $('#lgP').autocomplete = m === 'in' ? 'current-password' : 'new-password';
+  $('#lgE').closest('label').hidden = m === 'reset'; $('#lgE').required = m !== 'reset';
+  $('#lgForgot').hidden = m !== 'in'; lgMsg('');
+}
+function openLogin(m) {
+  if (user && m !== 'reset') { location.hash = 'me'; return; }
+  $('#socials').innerHTML = (CFG.loginProviders || []).filter(p => PROV[p]).map(p => `<button type="button" class="btn ghost" data-p="${p}">${PROV[p]}</button>`).join('');
+  setLgMode(m || 'in');
+  if (!sb) lgMsg('아직 회원 기능이 설정되지 않았습니다. 관리자가 config.js에 Supabase 정보를 넣으면 열립니다.');
+  dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', '');
+}
+$('#loginBtn').onclick = () => openLogin();
+$('#lgX').onclick = () => dlg.close();
+$('#tIn').onclick = () => setLgMode('in'); $('#tUp').onclick = () => setLgMode('up');
+const redirect = () => location.origin + location.pathname;
+$('#socials').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-p]'); if (!b) return;
+  if (!sb) return lgMsg('아직 회원 기능이 설정되지 않았습니다.');
+  const { error } = await sb.auth.signInWithOAuth({ provider: b.dataset.p, options: { redirectTo: redirect() } });
+  if (error) lgMsg('소셜 로그인을 시작하지 못했습니다: ' + error.message);
+});
+$('#lgForgot').onclick = async () => {
+  if (!sb) return lgMsg('아직 회원 기능이 설정되지 않았습니다.');
+  const em = $('#lgE').value.trim(); if (!em) return lgMsg('이메일을 먼저 입력하세요.');
+  const { error } = await sb.auth.resetPasswordForEmail(em, { redirectTo: redirect() });
+  lgMsg(error ? '메일을 보내지 못했습니다: ' + error.message : '비밀번호 재설정 메일을 보냈습니다. 메일함을 확인하세요.');
+};
+$('#lgForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!sb) return lgMsg('아직 회원 기능이 설정되지 않았습니다.');
+  const email = $('#lgE').value.trim(), password = $('#lgP').value;
+  $('#lgGo').disabled = true; lgMsg('처리 중…');
+  let r;
+  if (lgMode === 'up') r = await sb.auth.signUp({ email, password, options: { emailRedirectTo: redirect() } });
+  else if (lgMode === 'reset') r = await sb.auth.updateUser({ password });
+  else r = await sb.auth.signInWithPassword({ email, password });
+  $('#lgGo').disabled = false;
+  if (r.error) return lgMsg(korErr(r.error.message));
+  if (lgMode === 'up' && !r.data.session) return lgMsg('가입 확인 메일을 보냈습니다. 메일의 링크를 누르면 로그인됩니다.');
+  lgMsg(''); $('#lgP').value = ''; dlg.close();
+});
+function korErr(m) {
+  if (/Invalid login/i.test(m)) return '이메일 또는 비밀번호가 맞지 않습니다.';
+  if (/already registered/i.test(m)) return '이미 가입된 이메일입니다. 로그인 탭을 이용하세요.';
+  if (/Email not confirmed/i.test(m)) return '메일 인증이 아직 안 됐습니다. 가입 확인 메일의 링크를 눌러 주세요.';
+  if (/at least/i.test(m)) return '비밀번호는 8자 이상이어야 합니다.';
+  return '문제가 생겼습니다: ' + m;
+}
+$('#logout').onclick = async () => { if (sb) await sb.auth.signOut(); st = EMPTY(); save(); redraw(); location.hash = 'home'; };
+$('#reset').onclick = () => { st = EMPTY(); save(); redraw(); };
+
+/* ================= AI (Supabase Edge Function "ai") ================= */
+const aiReady = () => !!(sb && CFG.ai);
+function drawAiState() {
+  const on = aiReady();
+  $('#eai').hidden = !on; $('#gtA').hidden = !on;
+  $('#gnote').textContent = on ? (user ? 'AI 생성은 하루 사용 횟수가 정해져 있습니다.' : 'AI 생성은 로그인 후 쓸 수 있습니다.') : '';
+}
+async function callAI(body) {
+  if (!aiReady()) throw new Error('AI 기능이 아직 설정되지 않았습니다.');
+  if (!user) { openLogin(); throw new Error('AI 기능은 로그인 후 쓸 수 있습니다.'); }
+  const { data, error } = await sb.functions.invoke('ai', { body });
+  if (error) {
+    let msg = 'AI 응답을 받지 못했습니다. 잠시 후 다시 시도하세요.';
+    try { const j = await error.context.json(); if (j && j.error) msg = j.error; } catch (e) { }
+    throw new Error(msg);
+  }
+  return data;
+}
+
+/* ================= 개념 자동 링크 ================= */
+const WORD = new Map(); C.forEach(c => [c.term, ...(c.aliases || [])].forEach(w => { if (!WORD.has(w)) WORD.set(w, c); }));
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const termRe = new RegExp([...WORD.keys()].sort((a, b) => b.length - a.length).map(t => (t === '산화' ? '(?<!이)' : '') + reEsc(esc(t))).join('|'), 'g');
+function linkify(text, self, used) {
+  return esc(text).replace(termRe, m => { const c = WORD.get(m.replace(/&amp;/g, '&')); if (!c || c.id === self || used.has(c.id)) return m; used.add(c.id); return `<a class="lk" href="#c-${c.id}" title="${esc(c.term)}">${m}</a>`; });
+}
+const mentions = id => C.filter(c => { if (c.id === id) return false; const used = new Set(); [c.def, ...c.points].forEach(x => linkify(x, c.id, used)); return used.has(id); });
+
+/* ================= 첫 화면 ================= */
+let subj = (SUBJ.find(s => s.ready) || { name: '통합과학' }).name;
+function drawSubj() {
+  $('#subj').innerHTML = SUBJ.map(s => `<button type="button" data-s="${esc(s.name)}" aria-pressed="${s.name === subj}"${s.ready ? '' : ' disabled'}>${esc(s.name)}${s.ready ? '' : ' <small>준비 중</small>'}</button>`).join('');
+}
+$('#subj').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (b && !b.disabled) { subj = b.dataset.s; drawSubj(); drawMap(); } });
+const chip = c => `<a href="#c-${c.id}" class="f-${c.field}${st.seen.includes(c.id) ? ' seen' : ''}"><i></i><span style="color:var(--ink)">${esc(c.term)}</span></a>`;
+function drawMap() {
+  const s = SUBJ.find(x => x.name === subj) || {};
+  const list = C.filter(c => c.subject === subj);
+  let groups;
+  if (s.units) groups = s.units.map(([p, n]) => [n, list.filter(c => c.code.startsWith(p))]);
+  else { const names = uniq(list.map(c => c.unit || subj)); groups = names.map(n => [n, list.filter(c => (c.unit || subj) === n)]); }
+  $('#map').innerHTML = groups.map(([n, cs]) => { const seen = cs.filter(c => st.seen.includes(c.id)).length; const [a, b] = n.includes(' · ') ? n.split(' · ') : ['', n];
+    return `<div class="unit"><h3><span>${a ? `<span class="mute" style="font-size:14px">${esc(a)} · </span>` : ''}${esc(b)}</span><small>${seen}/${cs.length} 읽음</small></h3><div class="cc">${cs.map(chip).join('') || '<span class="mute" style="font-size:14px">개념 준비 중</span>'}</div></div>`; }).join('')
+    || '<div class="soon">이 과목의 개념을 준비하고 있습니다.</div>';
+}
+const li = c => `<li><a href="#c-${c.id}"><span>${esc(c.term)}</span><small class="f-${c.field}" style="font-weight:700">${F[c.field]}</small></a></li>`;
+function drawSide() {
+  const pool = C.filter(c => c.subject === '통합과학'); const t = pool[Math.floor(Date.now() / 864e5) % pool.length];
+  if (t) $('#today').innerHTML = `<span class="mute" style="font-size:13px;font-weight:700">오늘의 개념</span><h3 style="font-size:24px;margin:6px 0">${esc(t.term)}</h3><p style="font-size:15px;margin:0 0 10px">${esc(t.def)}</p><a href="#c-${t.id}" style="font-weight:700">읽으러 가기 →</a>`;
+  const rec = st.recent.map(byId).filter(Boolean).slice(0, 6);
+  $('#recent').innerHTML = rec.length ? rec.map(li).join('') : '<li class="mute" style="font-size:14px">아직 없어요. 지도에서 개념을 하나 눌러 보세요.</li>';
+  $('#recent2').innerHTML = $('#recent').innerHTML;
+  const bm = st.bm.map(byId).filter(Boolean);
+  $('#bm').innerHTML = bm.length ? bm.map(li).join('') : '<li class="mute" style="font-size:14px">개념 화면의 ☆ 버튼으로 북마크할 수 있어요.</li>';
+  const m = `<div><b>${st.cz.ok}</b><span>맞힘</span></div><div><b>${st.cz.no}</b><span>틀림</span></div><div><b>${st.cz.best}</b><span>최고 연속</span></div>`;
+  $('#mini').innerHTML = m; $('#mini2').innerHTML = m;
+  $('#wrongLink').textContent = st.wrong.length ? `틀린 문장 ${st.wrong.length}개 다시 풀기 →` : '';
+  $('#prog').innerHTML = UNITS.map(([u, n]) => { const cs = C.filter(c => c.code.startsWith(u)); const p = cs.length ? Math.round(cs.filter(c => st.seen.includes(c.id)).length / cs.length * 100) : 0;
+    return `<div style="font-size:14px;margin-bottom:8px">${esc(n)} <span class="mute">${p}%</span><div style="height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:4px"><i style="display:block;height:100%;width:${p}%;background:var(--ac)"></i></div></div>`; }).join('');
+  drawSaveNote();
+}
+$('#wrongLink').onclick = () => { cF = '오답'; cCur = null; };
+
+/* 자동완성 */
+const findC = q => { q = q.trim(); if (!q) return []; const a = C.filter(c => [c.term, ...(c.aliases || [])].some(w => w.includes(q)) || c.code.includes(q) || stdName(c.code).includes(q)); const b = C.filter(c => !a.includes(c) && c.def.includes(q)); return [...a, ...b].slice(0, 8); };
+let sIdx = -1;
+function drawSugg() {
+  const r = findC($('#hq').value); sIdx = -1; $('#sugg').hidden = !r.length;
+  $('#sugg').innerHTML = r.map(c => `<a href="#c-${c.id}" role="option"><span><b>${esc(c.term)}</b> <span class="mute" style="font-size:14px">${esc(c.def.slice(0, 34))}…</span></span><small class="f-${c.field}">${F[c.field]} · ${esc(c.code)}</small></a>`).join('');
+}
+$('#hq').addEventListener('input', drawSugg);
+$('#hq').addEventListener('keydown', e => { const a = [...$('#sugg').querySelectorAll('a')]; if (!a.length) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sIdx = (sIdx + (e.key === 'ArrowDown' ? 1 : -1) + a.length) % a.length; a.forEach((x, i) => x.classList.toggle('on', i === sIdx)); }
+  if (e.key === 'Escape') $('#sugg').hidden = true; });
+$('#hs').addEventListener('submit', e => { e.preventDefault(); const r = findC($('#hq').value); $('#sugg').hidden = true;
+  if (r.length) location.hash = 'c-' + (sIdx >= 0 ? r[sIdx] : r[0]).id; else { dQ = $('#hq').value; $('#dq').value = dQ; location.hash = 'dict'; } });
+document.addEventListener('click', e => { if (!e.target.closest('.sbox')) $('#sugg').hidden = true; });
+
+/* ================= 개념 사전 ================= */
+let dF = '전체', dQ = '', cur = null;
+const fbar = (el, v, on, extra) => { el.innerHTML = ['전체', '물', '화', '생', '지', '공', '실', ...(extra || [])].map(k => `<button type="button" data-f="${k}" aria-pressed="${k === v}">${F[k] || k}</button>`).join(''); el.onclick = e => { const b = e.target.closest('button'); if (b) on(b.dataset.f); }; };
+function drawList() {
+  fbar($('#dfil'), dF, f => { dF = f; drawList(); });
+  const q = dQ.trim();
+  const list = C.filter(c => (dF === '전체' || c.field === dF) && (!q || [c.term, ...(c.aliases || [])].some(w => w.includes(q)) || c.def.includes(q) || c.code.includes(q)));
+  $('#dlist').innerHTML = list.map(c => `<a href="#c-${c.id}"${c.id === cur ? ' aria-current="page"' : ''}><span><b>${esc(c.term)}</b></span><small class="f-${c.field}">${F[c.field]} · ${esc(c.code)}</small></a>`).join('') || '<p class="mute" style="padding:16px">찾는 용어가 없습니다.</p>';
+}
+function drawEntry(id) {
+  const c = byId(id);
+  if (!c) { $('#dview').innerHTML = '<p class="mute">왼쪽 목록이나 첫 화면 지도에서 개념을 고르세요.</p>'; drawList(); return; }
+  cur = id;
+  if (!st.seen.includes(id)) st.seen.push(id);
+  st.recent = [id, ...st.recent.filter(x => x !== id)].slice(0, 12); save();
+  const used = new Set(), ment = mentions(id), rel = (c.related || []).map(byId).filter(Boolean), isBm = st.bm.includes(id), unit = unitOf(c);
+  document.title = `${c.term} · ${BRAND}`;
+  $('#dview').innerHTML = `<div class="row" style="justify-content:space-between"><div class="row"><span class="chip f-${c.field}">${F[c.field]}</span><span class="chip">${esc(c.subject)} · ${esc(c.code)} ${esc(stdName(c.code))}</span></div><button type="button" class="star" id="bmBtn" aria-pressed="${isBm}">${isBm ? '★ 북마크됨' : '☆ 북마크'}</button></div>
+  <h2>${esc(c.term)}</h2><p class="def">${linkify(c.def, id, used)}</p>
+  <h3>핵심</h3><ul>${c.points.map(p => `<li>${linkify(p, id, used)}</li>`).join('')}</ul>
+  ${c.deep ? `<div class="deep"><b>심화 연결</b> · 기존 ${esc(c.deep)}<br><span class="mute">출제 범위를 넘을 수 있어요. 이해를 넓히는 참고용입니다.</span></div>` : ''}
+  ${rel.length ? `<h3 style="margin-top:22px">이어서 읽기</h3><div class="back">${rel.map(r => `<a href="#c-${r.id}"><span class="f-${r.field}" style="margin-right:6px">●</span>${esc(r.term)}</a>`).join('')}</div>` : ''}
+  ${ment.length ? `<h3 style="margin-top:22px">이 개념이 나오는 곳</h3><div class="back">${ment.map(r => `<a href="#c-${r.id}">${esc(r.term)}</a>`).join('')}</div>` : ''}
+  <div class="row" style="margin-top:22px">${c.blank ? '<button class="btn ghost" type="button" id="toCz">이 개념 빈칸 풀기</button>' : ''}${aiReady() ? '<button class="btn ghost" type="button" id="toGen"><span class="ai">AI</span> 이 개념으로 문제 만들기</button>' : ''}</div>
+  <p class="crumbs"><a href="#home">홈</a> › ${esc(c.subject)}${unit ? ' › ' + esc(unit) : ''} › ${esc(c.term)}</p>`;
+  $('#bmBtn').onclick = () => { st.bm = st.bm.includes(id) ? st.bm.filter(x => x !== id) : [id, ...st.bm]; save(); drawEntry(id); };
+  if ($('#toCz')) $('#toCz').onclick = () => { czOne = id; location.hash = 'cloze'; };
+  if ($('#toGen')) $('#toGen').onclick = () => { setGenMode('ai'); $('#gcon').value = id; location.hash = 'gen'; makeQ(); };
+  drawList();
+}
+$('#dq').addEventListener('input', e => { dQ = e.target.value; drawList(); });
+
+/* ================= 빈칸 ================= */
+let cF = '전체', cCur = null, cAns = '', cs = { ok: 0, no: 0, st: 0 }, cDone = false, czOne = null;
+function clozePool() { return C.filter(c => c.blank && (cF === '전체' || (cF === '오답' ? st.wrong.includes(c.id) : c.field === cF))); }
+function nextCloze() {
+  fbar($('#cfil'), cF, f => { cF = f; nextCloze(); }, ['오답']);
+  let d;
+  if (czOne) { d = byId(czOne); czOne = null; $('#cnum').textContent = '고른 개념'; }
+  else {
+    const pool = clozePool();
+    if (!pool.length) { $('#cz').innerHTML = `<span class="mute">${cF === '오답' ? '틀린 문장이 없어요. 잘하고 있어요!' : '이 영역에는 아직 빈칸 문장이 없어요.'}</span>`; $('#ctag').textContent = ''; $('#cnum').textContent = ''; cCur = null; cDone = true; return; }
+    d = pick(pool); if (pool.length > 1) while (d === cCur) d = pick(pool);
+    $('#cnum').textContent = cF === '오답' ? `오답 ${pool.length}개 중` : `${pool.length}개 문장 중 무작위`;
+  }
+  cCur = d; cDone = false;
+  const m = d.blank.match(/\[(.+?)\]/); cAns = m[1]; const parts = d.blank.split(m[0]);
+  $('#cz').innerHTML = `${esc(parts[0])}<label for="cin" class="sr">빈칸 답</label><input id="cin" autocomplete="off" size="${Math.max(4, cAns.length + 1)}">${esc(parts[1])}`;
+  $('#ctag').textContent = `${F[d.field]} · ${d.code} ${d.term} →`; $('#ctag').className = 'chip f-' + d.field; $('#ctag').href = '#c-' + d.id;
+  $('#cres').textContent = '';
+  const inp = $('#cin'); inp.focus({ preventScroll: true });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); cDone ? nextCloze() : checkCloze(); } });
+}
+const norm = s => s.replace(/\s|[·:]/g, '').toLowerCase();
+function tally(ok) {
+  if (ok) { cs.ok++; cs.st++; st.cz.ok++; st.cz.best = Math.max(st.cz.best, cs.st); st.wrong = st.wrong.filter(x => x !== cCur.id); }
+  else { cs.no++; cs.st = 0; st.cz.no++; if (!st.wrong.includes(cCur.id)) st.wrong.push(cCur.id); }
+  save(); $('#sOk').textContent = cs.ok; $('#sNo').textContent = cs.no; $('#sSt').textContent = cs.st;
+}
+function checkCloze() {
+  if (cDone || !cCur) return; const inp = $('#cin'), v = inp.value; if (!v.trim()) { $('#cres').textContent = '답을 입력하세요.'; return; }
+  cDone = true; const ok = norm(v) === norm(cAns); inp.className = ok ? 'ok' : 'no';
+  $('#cres').textContent = ok ? '정답입니다. Enter를 누르면 다음 문장으로 넘어갑니다.' : `정답은 "${cAns}" 입니다. 오답에 모아 둘게요.`; tally(ok);
+}
+$('#cchk').onclick = checkCloze; $('#cnext').onclick = nextCloze;
+$('#cshow').onclick = () => { if (!cDone && cCur) { $('#cin').value = cAns; cDone = true; tally(false); $('#cres').textContent = `정답: ${cAns}`; } };
+
+/* ================= 서술형 ================= */
+$('#eq').innerHTML = ES.map((e, i) => `<option value="${i}">${F[e.field]} · ${esc(e.code)} ${esc(stdName(e.code))}</option>`).join('');
+const blankFb = '<h3>첨삭 결과</h3><p class="mute">답안을 쓰고 채점 버튼을 누르면 여기에 결과가 나옵니다.</p>';
+function drawEssay() { const e = ES[+$('#eq').value]; if (!e) return; $('#etag').textContent = `${F[e.field]} · ${e.code}`; $('#etag').className = 'chip f-' + e.field; $('#eprompt').textContent = e.question; $('#ea').value = ''; $('#ecount').textContent = ''; $('#efb').innerHTML = blankFb; }
+$('#eq').onchange = drawEssay;
+$('#ea').addEventListener('input', () => { $('#ecount').textContent = `${$('#ea').value.length}/1200자`; });
+const tooShort = a => a.trim().length < 10;
+$('#ego').onclick = () => {
+  const e = ES[+$('#eq').value], a = $('#ea').value;
+  if (tooShort(a)) { $('#efb').innerHTML = '<h3>첨삭 결과</h3><p>답안이 너무 짧아요. 두세 문장으로 써 보세요.</p>'; return; }
+  const hits = e.rubric.map(r => r[1].some(k => a.includes(k))), n = hits.filter(Boolean).length, sc = Math.round(n / e.rubric.length * 10);
+  $('#efb').innerHTML = `<h3>기준표 채점</h3><div class="gauge"><b>${sc}</b><span class="mute">/ 10점 (채점 요소 ${n}/${e.rubric.length})</span></div><ul class="crit">${e.rubric.map((r, i) => `<li class="${hits[i] ? 'hit' : ''}"><span>${hits[i] ? '✓' : '✗'}</span><span><b>${esc(r[0])}</b><br>${hits[i] ? '답안에 들어 있어요.' : esc(r[2])}</span></li>`).join('')}</ul><p class="mute" style="font-size:13px;margin:12px 0 0">핵심어가 들어갔는지만 봅니다. 문장 논리까지 보려면 AI 첨삭을 쓰세요.</p>`;
+};
+$('#eai').onclick = async () => {
+  const e = ES[+$('#eq').value], a = $('#ea').value;
+  if (tooShort(a)) { $('#efb').innerHTML = '<h3>AI 첨삭</h3><p>답안이 너무 짧아요. 두세 문장으로 써 보세요.</p>'; return; }
+  $('#efb').innerHTML = '<h3>AI 첨삭</h3><p><span class="spin"></span>답안을 읽고 있어요…</p>'; $('#eai').disabled = true;
+  try {
+    const r = await callAI({ task: 'essay', question: e.question, rubric: e.rubric.map(x => ({ name: x[0], keywords: x[1] })), model: e.model, answer: a });
+    $('#efb').innerHTML = `<h3><span class="ai">AI</span> 첨삭</h3><div class="gauge"><b>${esc(r.score)}</b><span class="mute">/ 10점</span></div>
+      <ul class="crit">${(r.criteria || []).map(c => `<li class="${c.met ? 'hit' : ''}"><span>${c.met ? '✓' : '✗'}</span><span><b>${esc(c.name)}</b><br>${esc(c.comment)}</span></li>`).join('')}</ul>
+      ${r.overall ? `<p style="margin:14px 0 0">${esc(r.overall)}</p>` : ''}${r.improved ? `<div class="deep" style="margin-top:14px"><b>이렇게 고쳐 써 보세요</b><br>${esc(r.improved)}</div>` : ''}
+      <p class="mute" style="font-size:13px;margin:12px 0 0">AI 첨삭은 틀릴 수 있습니다. 채점 기준과 모범 답안도 함께 확인하세요.${r.remaining != null ? ` 오늘 남은 AI 사용: ${esc(r.remaining)}회` : ''}</p>`;
+  } catch (err) { $('#efb').innerHTML = `<h3>AI 첨삭</h3><p class="warn">${esc(err.message)}</p>`; }
+  $('#eai').disabled = false;
+};
+$('#emodel').onclick = () => { const e = ES[+$('#eq').value]; $('#efb').insertAdjacentHTML('beforeend', `<div class="deep" style="margin-top:14px"><b>모범 답안</b><br>${esc(e.model)}</div>`); };
+
+/* ================= 기출 ================= */
+$('#exam').innerHTML = EX.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
+const STATUS = { ready: '해설 공개', working: '해설 작업 중', planned: '예정' };
+let pSel = 1;
+function drawPast() {
+  const ex = EX.find(x => x.id === $('#exam').value); if (!ex) { $('#sol').innerHTML = '<p class="mute">시험이 없습니다.</p>'; return; }
+  $('#exst').textContent = STATUS[ex.status] || '';
+  const items = PA.filter(p => p.exam === ex.id), has = n => items.find(p => p.no === n);
+  if (!ex.count) { $('#g25').innerHTML = ''; $('#sol').innerHTML = '<p class="mute">아직 해설을 준비하지 않은 시험입니다.</p>'; return; }
+  if (pSel > ex.count) pSel = 1;
+  $('#g25').innerHTML = Array.from({ length: ex.count }, (_, i) => i + 1).map(n => `<button type="button" data-n="${n}" class="${has(n) ? 'has' : ''}" aria-current="${n === pSel}" aria-label="${n}번">${n}</button>`).join('');
+  const p = has(pSel);
+  $('#sol').innerHTML = p ? `<div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(ex.name)} ${p.no}번</h3>${p.sample ? '<span class="chip">견본 해설</span>' : ''}</div><dl style="margin-top:16px"><dt>유형</dt><dd>${esc(p.type)}</dd><dt>성취기준</dt><dd>${esc(p.codes)}</dd><dt>핵심 개념</dt><dd>${linkify(p.key, '', new Set())}</dd><dt>구조 요약</dt><dd>${linkify(p.summary, '', new Set())}</dd><dt>함정 보기</dt><dd>${esc(p.trap)}</dd><dt>체감 난이도</dt><dd>${esc(p.level)}</dd></dl>`
+    : `<h3>${pSel}번</h3><p class="mute">아직 해설이 없습니다.</p>`;
+}
+$('#exam').onchange = () => { pSel = 1; drawPast(); };
+$('#g25').addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (b) { pSel = +b.dataset.n; drawPast(); } });
+
+/* ================= 문제 생성기 ================= */
+$('#gtype').innerHTML = GEN.map((g, i) => `<option value="${i}">${esc(g.name)}</option>`).join('');
+$('#gcon').innerHTML = C.map(c => `<option value="${c.id}">${F[c.field]} · ${esc(c.term)}</option>`).join('');
+let gMode = 'tpl', gCur = null;
+function setGenMode(m) { gMode = m; $('#gtT').setAttribute('aria-selected', m === 'tpl'); $('#gtA').setAttribute('aria-selected', m === 'ai'); $('#gTpl').style.display = m === 'tpl' ? '' : 'none'; $('#gAi').style.display = m === 'ai' ? 'grid' : 'none'; }
+$('#gtT').onclick = () => setGenMode('tpl'); $('#gtA').onclick = () => setGenMode('ai');
+function showQ(label, p, conceptId) {
+  gCur = p; const c = byId(conceptId);
+  $('#gq').className = 'gq';
+  $('#gq').innerHTML = `<span class="chip">${label}</span><p style="font-size:18px;font-weight:500;margin:12px 0 0">${esc(p.q)}</p>${p.data ? `<div class="data">${esc(p.data)}</div>` : ''}<div class="opts">${p.options.map((o, j) => `<button type="button" data-o="${j}">${'①②③④⑤'[j]} ${esc(o)}</button>`).join('')}</div><div class="exp" aria-live="polite"><b>해설</b> ${esc(p.explain)}${c ? ` <a class="lk" href="#c-${c.id}">${esc(c.term)} 개념 보기</a>` : ''}</div>`;
+}
+async function makeQ() {
+  const lv = +$('#glv').value, lvName = $('#glv').selectedOptions[0].text;
+  if (gMode === 'tpl') { const g = GEN[+$('#gtype').value]; if (g) showQ(`${esc(g.name)} · ${lvName}`, g.make(lv), g.concept); return; }
+  const c = byId($('#gcon').value), kind = $('#gkind').value;
+  $('#gq').className = 'gq'; $('#gq').innerHTML = '<p><span class="spin"></span>문제를 만들고 있어요…</p>';
+  try {
+    const r = await callAI({ task: 'generate', concept: { term: c.term, def: c.def, points: c.points, code: c.code, deep: c.deep || '' }, kind, level: lvName });
+    if (!r || !Array.isArray(r.options) || typeof r.answer !== 'number') throw new Error('AI가 만든 문제 형식이 올바르지 않습니다. 다시 시도하세요.');
+    showQ(`<span class="ai">AI</span> ${esc(c.term)} · ${esc(kind)} · ${lvName}`, { q: r.question, data: r.data, options: r.options, answer: r.answer, explain: r.explain }, c.id);
+    if (r.remaining != null) $('#gnote').textContent = `오늘 남은 AI 사용: ${r.remaining}회`;
+  } catch (err) { $('#gq').innerHTML = `<p class="warn">${esc(err.message)}</p>`; }
+}
+$('#gform').addEventListener('submit', e => { e.preventDefault(); makeQ(); });
+$('#gq').addEventListener('click', e => { const b = e.target.closest('button[data-o]'); if (!b || !gCur) return; $('#gq').querySelectorAll('button[data-o]').forEach((x, j) => { x.classList.remove('ok', 'no'); if (j === gCur.answer) x.classList.add('ok'); }); if (+b.dataset.o !== gCur.answer) b.classList.add('no'); $('#gq').classList.add('done'); });
+
+/* ================= 출제 범위 ================= */
+$('#scopeg').innerHTML = ['물', '화', '생', '지', '공'].map(f => `<div class="sb ${f}"><h3 class="f-${f}">${{ 물: '물리', 화: '화학', 생: '생명과학', 지: '지구과학', 공: '공통 (측정·정보·미래 사회)' }[f]}</h3><ul>${STD.filter(s => s.field === f).map(s => { const cs = C.filter(c => c.code === s.code); return `<li><code>${esc(s.code)}</code><span>${esc(s.title)}<span class="from">← ${esc(s.from)}</span>${cs.length ? `<span class="back" style="margin-top:4px">${cs.map(c => `<a href="#c-${c.id}" style="min-height:32px;font-size:13px">${esc(c.term)}</a>`).join('')}</span>` : ''}</span></li>`; }).join('')}</ul></div>`).join('');
+
+/* ================= 강조색 ================= */
+const sw = [...document.querySelectorAll('.sw button')];
+function setAc(b) { const r = document.documentElement.style; r.setProperty('--ac', b.dataset.ac); r.setProperty('--ac-ink', `light-dark(${b.dataset.ink},${b.dataset.ac})`); r.setProperty('--ac-bg', `light-dark(${b.dataset.bgc},color-mix(in srgb,${b.dataset.ac} 14%,#0e120c))`); sw.forEach(x => x.setAttribute('aria-pressed', x === b)); try { localStorage.setItem('1q25-ac', b.dataset.ac); } catch (e) { } }
+sw.forEach(b => b.onclick = () => setAc(b));
+try { const s = localStorage.getItem('1q25-ac'); const b = sw.find(x => x.dataset.ac === s); if (b) setAc(b); } catch (e) { }
+
+/* ================= 라우팅 ================= */
+const views = [...document.querySelectorAll('.view')];
+function route() {
+  let h = (location.hash || '#home').slice(1), v = h;
+  document.title = BRAND + ' 통합과학';
+  if (h.startsWith('c-')) { v = 'dict'; drawEntry(h.slice(2)); }
+  else if (h === 'dict') { drawList(); if (!cur) drawEntry(null); }
+  else if (!views.some(x => x.dataset.view === h)) v = 'home';
+  if (v === 'home' || v === 'me') { drawMap(); drawSide(); }
+  if (v === 'cloze' && (!cCur || czOne || cF === '오답')) nextCloze();
+  if (v === 'gen' && !gCur) makeQ();
+  views.forEach(x => x.hidden = x.dataset.view !== v);
+  document.querySelectorAll('nav.main a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + v));
+  window.scrollTo(0, 0);
+}
+function redraw() { drawMap(); drawSide(); if (cur && location.hash.startsWith('#c-')) drawEntry(cur); }
+window.addEventListener('hashchange', route);
+drawSubj(); drawList(); drawEssay(); drawPast(); setGenMode('tpl'); drawAiState(); route(); initAuth();
+}

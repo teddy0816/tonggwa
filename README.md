@@ -1,38 +1,46 @@
-# 통합과학 A to Z
+# 1Q25 · 2028 수능 통합과학
 
-2028학년도 개정 수능 **통합과학** 공부 자료를 모아 함께 만드는 사이트입니다.
-단원별 개념 요약과 예시문항 유형 분석을 담고 있습니다. [VitePress](https://vitepress.dev)로 만들었습니다.
+> 과탐은 이제 1과목 25문항. 개념부터 한 큐에.
 
-## 처음 설정 (저장소 만드는 사람이 한 번만)
+2028학년도 수능 통합과학 학습 서비스입니다. 기능은 완성되어 있고, **콘텐츠만 채우면** 됩니다.
 
-1. GitHub에서 새 저장소 `tonggwa`를 만들고 이 폴더를 올립니다.
-   ```bash
-   git init && git add . && git commit -m "첫 커밋"
-   git branch -M main
-   git remote add origin https://github.com/teddy0816/tonggwa.git
-   git push -u origin main
-   ```
-2. **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 바꿉니다.
-3. **Settings → Collaborators**에서 같이 만들 사람들을 초대합니다.
+| 기능 | 설명 |
+|---|---|
+| 개념 사전 | 물·화·생·지·공통·실험 영역별 개념. 본문 속 용어가 자동으로 서로 링크되고, 역링크도 보여 줌 |
+| 첫 화면 개념 지도 | 단원별 개념 칩, 자동완성 검색, 오늘의 개념, 최근 본 개념, 과목 탭 |
+| 랜덤 빈칸 | 개념의 핵심 문장에서 무작위 출제, 오답만 다시 풀기 |
+| 서술형 첨삭 | 채점 기준표 즉시 채점 + **AI 첨삭**(논리 확인, 고쳐 쓴 예시) |
+| 기출 해설 | 시험별 문항 번호판과 구조 분석 (원문 없이) |
+| 문제 생성기 | 숫자가 바뀌는 템플릿 문제 + 개념·유형을 고르는 **AI 문제** |
+| 회원 | 이메일·카카오·구글 로그인, 학습 기록 모든 기기 동기화 (설정 전에는 이 기기 저장) |
 
-이후 `main`에 push하면 `https://teddy0816.github.io/tonggwa/`에 자동으로 배포됩니다.
+## 폴더
 
-## 로컬에서 미리보기
-
-```bash
-npm install
-npm run dev
+```
+site/                 ← 이 폴더가 그대로 사이트가 됩니다
+  index.html          화면 틀
+  config.js           Supabase 주소·키, 이름, 로그인 방식  ← 관리자만
+  assets/app.js       기능 코드
+  assets/style.css    디자인
+  content/            ← 콘텐츠 작업은 여기서만
+supabase/
+  schema.sql          회원 기록·AI 사용량 테이블
+  functions/ai/       AI 첨삭·문제 생성 서버 함수 (Claude API)
+scripts/
+  check-content.mjs   콘텐츠 검사기 (GitHub에서 자동 실행)
 ```
 
-## 기여 방법
+## 문서
 
-[docs/contributing.md](docs/contributing.md)를 참고하세요.
+- **콘텐츠 만드는 사람:** [CONTENT_GUIDE.md](CONTENT_GUIDE.md)
+- **처음 설정하는 사람 (Pages, Supabase, AI 키):** [SETUP.md](SETUP.md)
 
-## 1Q25 시제품
+## 내 컴퓨터에서 미리 보기
 
-`docs/public/1q25/`에 있는 서비스 시제품입니다. 화면 코드는 `index.html` 하나이고, 콘텐츠는 `content/` 폴더에 영역별 파일로 나뉘어 있습니다.
+`site` 폴더에서 아무 정적 서버나 켜면 됩니다.
 
-- 콘텐츠 추가·수정 방법: [CONTENT_GUIDE.md](CONTENT_GUIDE.md)
-- 미리 보기: `docs/public/1q25` 폴더를 통째로 내려받아 `index.html`을 더블클릭
-- 배포 후 주소: `https://teddy0816.github.io/tonggwa/1q25/`
-- 이름 바꾸기: `index.html` 안의 `const BRAND='1Q25';` 한 줄
+```bash
+cd site && python3 -m http.server 8000   # → http://localhost:8000
+```
+
+(로그인·AI는 `config.js`를 채워야 동작하고, 비어 있으면 '이 기기 저장' 모드로 돌아갑니다.)

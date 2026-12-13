@@ -1,7 +1,15 @@
-// 기출 해설. exam: 시험 이름, no: 번호. 문항 원문은 넣지 않습니다.
+// 기출 해설. 시험 목록(exams)과 문항별 해설(past)로 나뉩니다. 문항 원문은 넣지 않습니다.
+// status: "ready"(해설 공개) / "working"(작성 중) / "planned"(예정). count: 문항 수 (모르면 0, 해설을 쓸 때 채우기)
+Q25.add("exams", [
+  { id: "2028-sample-2504", name: "2025.4. 수능 예시문항", count: 25, status: "working" },
+  { id: "2028-sample-2409", name: "2024.9. 통합과학 예시문항", count: 0, status: "planned" },
+  { id: "2028-mock-2706", name: "2027.6. 평가원 모의평가", count: 25, status: "planned" }
+]);
+
+// 문항 해설: exam에는 위 exams의 id, sample: true는 "견본" 표시(실제 해설을 쓰면 지우기)
 Q25.add("past", [
   {
-    exam: "2025.4. 수능 예시문항",
+    exam: "2028-sample-2504",
     no: 3,
     sample: true,
     type: "공통 원리형",
@@ -12,7 +20,7 @@ Q25.add("past", [
     level: "하"
   },
   {
-    exam: "2025.4. 수능 예시문항",
+    exam: "2028-sample-2504",
     no: 9,
     sample: true,
     type: "자료 해석형",
@@ -23,7 +31,7 @@ Q25.add("past", [
     level: "중"
   },
   {
-    exam: "2025.4. 수능 예시문항",
+    exam: "2028-sample-2504",
     no: 17,
     sample: true,
     type: "연쇄 인과형",
@@ -34,7 +42,7 @@ Q25.add("past", [
     level: "중"
   },
   {
-    exam: "2025.4. 수능 예시문항",
+    exam: "2028-sample-2504",
     no: 22,
     sample: true,
     type: "자료 해석형 + 공통 원리형",

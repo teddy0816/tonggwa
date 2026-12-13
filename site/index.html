@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1Q25 통합과학</title>
+<meta name="claude:search" content="2028 수능 통합과학 학습 서비스 1Q25입니다. 단원별 개념 지도와 자동완성 검색으로 개념에 바로 들어가고, 개념끼리 위키처럼 링크됩니다. 랜덤 빈칸과 오답 다시 풀기, 채점 기준표와 AI 서술형 첨삭, 기출 해설, 템플릿·AI 문제 생성기, 로그인과 학습 기록 동기화를 갖춘 연두색 학습 앱입니다.">
+<meta name="description" content="2028 수능 통합과학, 개념부터 한 큐에. 개념 사전, 랜덤 빈칸, 서술형 첨삭, 기출 해설, 문제 생성기.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.Q25={data:{},add(k,a){(this.data[k]=this.data[k]||[]).push(...a);}};</script>
+<script src="config.js"></script>
+<script src="content/subjects.js"></script>
+<script src="content/standards.js"></script>
+<script src="content/concepts-common.js"></script>
+<script src="content/concepts-phy.js"></script>
+<script src="content/concepts-che.js"></script>
+<script src="content/concepts-bio.js"></script>
+<script src="content/concepts-ear.js"></script>
+<script src="content/concepts-lab.js"></script>
+<script src="content/essay.js"></script>
+<script src="content/past.js"></script>
+<script src="content/generators.js"></script>
+</head>
+<body>
+
+<header><div class="wrap bar">
+  <a class="logo" href="#home"><i>1Q</i><span data-brand>1Q25</span></a>
+  <nav class="main" aria-label="주 메뉴">
+    <a href="#dict">개념 사전</a><a href="#cloze">빈칸</a><a href="#essay">서술형</a><a href="#past">기출</a><a href="#gen">문제 생성</a><a href="#scope">출제 범위</a>
+  </nav>
+  <div class="me"><a class="btn ghost" href="#me">내 학습</a><button class="btn" type="button" id="loginBtn">로그인</button></div>
+</div></header>
+
+<main>
+
+<section class="view" data-view="home">
+  <div class="top"><div class="wrap">
+    <h1>통합과학, <b>개념부터 한 큐에.</b></h1>
+    <p class="mute" style="font-size:17px;margin:0">찾고 싶은 개념을 치거나, 아래 지도에서 바로 누르세요. 개념끼리는 서로 링크돼 있어 따라가며 읽을 수 있습니다.</p>
+    <div class="sbox">
+      <form id="hs" role="search" autocomplete="off"><label for="hq" class="sr">개념 검색</label><input id="hq" placeholder="개념, 용어, 성취기준 코드 (예: 충격량, 2-01-04)" aria-controls="sugg" aria-autocomplete="list"><button class="btn" type="submit">검색</button></form>
+      <div class="sugg" id="sugg" role="listbox" hidden></div>
+    </div>
+    <div class="subj" id="subj" role="group" aria-label="과목"></div>
+  </div></div>
+  <div class="wrap">
+    <div class="home">
+      <div class="map" id="map"></div>
+      <aside class="side">
+        <div class="panel today" id="today"></div>
+        <div class="panel"><h3>최근 본 개념</h3><ul class="list" id="recent"></ul></div>
+        <div class="panel"><h3>내 빈칸 기록</h3><div class="mini" id="mini"></div><p class="mute" style="font-size:13px;margin:10px 0 0" id="saveNote"></p></div>
+      </aside>
+    </div>
+    <div class="tools">
+      <a class="tool" href="#cloze"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 12h4M14 12h3"/></svg>랜덤 빈칸</a>
+      <a class="tool" href="#essay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>서술형 첨삭</a>
+      <a class="tool" href="#past"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>기출 해설</a>
+      <a class="tool" href="#gen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg>문제 생성기</a>
+      <a class="tool" href="#scope"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h12"/></svg>출제 범위</a>
+    </div>
+  </div>
+</section>
+
+<section class="view page" data-view="dict" hidden><div class="wrap">
+  <div class="ph"><h1>개념 사전</h1><p class="mute">밑줄 친 단어는 다른 개념으로 이어지는 링크입니다. 점선 상자는 기존 8과목에서 넘어온 심화 연결로, 출제 범위를 넘을 수 있습니다.</p></div>
+  <div class="search"><label for="dq" class="sr">사전 검색</label><input id="dq" type="search" placeholder="용어, 설명, 코드로 검색" autocomplete="off"></div>
+  <div class="filters" id="dfil"></div>
+  <div class="dict"><nav class="dlist" id="dlist" aria-label="개념 목록"></nav><article class="dview" id="dview" aria-live="polite"></article></div>
+</div></section>
+
+<section class="view page" data-view="cloze" hidden><div class="wrap">
+  <div class="ph"><h1>랜덤 빈칸 채우기</h1><p class="mute">개념 사전의 핵심 문장에서 무작위로 빈칸을 냅니다. 답을 입력하고 Enter를 누르세요. 틀린 문장은 '오답만' 탭에 모입니다.</p></div>
+  <div class="filters" id="cfil"></div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><a class="chip" id="ctag" style="text-decoration:none"></a><span class="mute" style="font-size:14px" id="cnum"></span></div>
+    <div class="cz" id="cz"></div>
+    <div class="row"><button class="btn" id="cchk" type="button">정답 확인</button><button class="btn ghost" id="cnext" type="button">다음 문장</button><button class="btn ghost" id="cshow" type="button">정답 보기</button></div>
+    <p id="cres" aria-live="polite" style="margin-top:14px;font-weight:700;min-height:28px"></p>
+    <div class="score"><span>맞힘 <b id="sOk">0</b></span><span>틀림 <b id="sNo">0</b></span><span>연속 <b id="sSt">0</b></span></div>
+  </div>
+</div></section>
+
+<section class="view page" data-view="essay" hidden><div class="wrap">
+  <div class="ph"><h1>서술형 첨삭</h1><p class="mute">기준표 채점은 채점 요소의 핵심어가 들어갔는지 바로 확인합니다. <span class="ai">AI</span> 첨삭은 문장의 논리와 빠진 연결 고리까지 읽고 고쳐 쓴 예시를 줍니다.</p></div>
+  <div class="essay">
+    <div>
+      <label for="eq" style="font-weight:700;display:block;margin-bottom:6px">문제 고르기</label><select id="eq" class="sel"></select>
+      <div class="card" style="margin:16px 0;padding:20px;max-width:none"><span class="chip" id="etag"></span><p id="eprompt" style="font-size:18px;font-weight:500;margin:10px 0 0"></p></div>
+      <label for="ea" style="font-weight:700;display:block;margin-bottom:6px">내 답안 <span class="mute" id="ecount" style="font-weight:400;font-size:13px"></span></label><textarea id="ea" maxlength="1200" placeholder="두세 문장으로 써 보세요."></textarea>
+      <div class="row" style="margin-top:12px"><button class="btn" id="ego" type="button">기준표 채점</button><button class="btn" id="eai" type="button"><span class="ai" style="background:var(--on-ac);color:var(--ac)">AI</span> 첨삭</button><button class="btn ghost" id="emodel" type="button">모범 답안</button></div>
+    </div>
+    <div class="fb" id="efb" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="view page" data-view="past" hidden><div class="wrap">
+  <div class="ph"><h1>평가원 기출 해설</h1><p class="mute">문항 원문은 옮기지 않고 출처·번호와 구조 분석만 씁니다. 연두색 칸은 해설이 있는 번호입니다.</p></div>
+  <div class="exsel"><label for="exam" style="font-weight:700">시험</label><select id="exam" class="sel"></select><span class="chip" id="exst"></span></div>
+  <div class="grid25" id="g25"></div>
+  <div class="sol" id="sol"></div>
+</div></section>
+
+<section class="view page" data-view="gen" hidden><div class="wrap">
+  <div class="ph"><h1>문제 생성기</h1><p class="mute">템플릿 문제는 숫자와 조건이 매번 바뀝니다. <span class="ai">AI</span> 문제는 고른 개념과 유형으로 새 문항을 만듭니다. 생성된 문제는 실제 시험 문항이 아닙니다.</p></div>
+  <div class="gen">
+    <form class="gform" id="gform">
+      <div class="tabs2" role="tablist"><button type="button" role="tab" id="gtT" aria-selected="true">템플릿</button><button type="button" role="tab" id="gtA" aria-selected="false">AI 생성</button></div>
+      <div id="gTpl"><label>유형<select class="sel" id="gtype"></select></label></div>
+      <div id="gAi" style="display:none;gap:14px">
+        <label>개념<select class="sel" id="gcon"></select></label>
+        <label>문항 유형<select class="sel" id="gkind"><option>개념 확인형</option><option>공통 원리형</option><option>연쇄 인과형</option><option>자료 해석형</option><option>일상·기술 맥락형</option></select></label>
+      </div>
+      <label>난이도<select class="sel" id="glv"><option value="1">기본</option><option value="2">응용</option></select></label>
+      <button class="btn" type="submit">새 문제 만들기</button>
+      <p class="mute" id="gnote" style="font-size:13px;margin:0"></p>
+    </form>
+    <div class="gq" id="gq"></div>
+  </div>
+</div></section>
+
+<section class="view page" data-view="scope" hidden><div class="wrap">
+  <div class="ph"><h1>출제 범위</h1><p class="mute">통합과학1·2의 31개 성취기준과, 기존 8과목 중 어디서 왔는지입니다. 성취기준 문장은 요약입니다.</p></div>
+  <div class="scopeg" id="scopeg"></div>
+</div></section>
+
+<section class="view page" data-view="me" hidden><div class="wrap">
+  <div class="ph"><h1>내 학습</h1><p class="mute" id="meNote"></p></div>
+  <div class="map" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+    <div class="panel"><h3>북마크한 개념</h3><ul class="list" id="bm"></ul></div>
+    <div class="panel"><h3>최근 본 개념</h3><ul class="list" id="recent2"></ul></div>
+    <div class="panel"><h3>빈칸 기록</h3><div class="mini" id="mini2"></div><p style="margin:12px 0 0"><a href="#cloze" id="wrongLink"></a></p><h3 style="margin-top:18px">단원별 읽은 진도</h3><div id="prog"></div></div>
+  </div>
+  <div class="row" style="margin-top:20px"><button class="btn ghost" type="button" id="reset">내 기록 지우기</button><button class="btn ghost" type="button" id="logout" hidden>로그아웃</button></div>
+</div></section>
+
+</main>
+
+<dialog id="login" aria-labelledby="lgT"><form class="dlg" id="lgForm">
+  <div class="row" style="justify-content:space-between"><h2 id="lgT" style="margin:0">로그인</h2><button type="button" class="star" id="lgX" aria-label="닫기">✕</button></div>
+  <div class="tabs2" role="tablist"><button type="button" role="tab" id="tIn" aria-selected="true">로그인</button><button type="button" role="tab" id="tUp" aria-selected="false">회원가입</button></div>
+  <p class="mute" style="margin:0;font-size:14px">로그인하면 북마크·빈칸 기록·읽은 진도가 모든 기기에서 이어지고, AI 첨삭과 AI 문제를 쓸 수 있습니다.</p>
+  <div id="socials" style="display:grid;gap:8px"></div>
+  <div class="or">또는 이메일</div>
+  <label>이메일<input type="email" id="lgE" autocomplete="email" required></label>
+  <label>비밀번호<input type="password" id="lgP" autocomplete="current-password" minlength="8" required></label>
+  <button class="btn" type="submit" id="lgGo">로그인</button>
+  <button type="button" class="star" id="lgForgot" style="border:0;font-weight:500;font-size:14px">비밀번호를 잊었어요</button>
+  <p class="note" id="lgMsg" aria-live="polite" hidden></p>
+</form></dialog>
+
+<footer><div class="wrap">
+  <div><b style="color:var(--ink)" data-brand>1Q25</b> · 2028 수능 통합과학 학습 서비스<br>학습 참고용 비공식 자료입니다. 출제 기준은 한국교육과정평가원 발표를 따르세요.</div>
+  <div class="sw" role="group" aria-label="강조색 바꿔 보기"><span>강조색</span>
+    <button type="button" style="background:#8dd13f" data-ac="#8dd13f" data-ink="#2f6a0c" data-bgc="#eef8e2" aria-label="연두" aria-pressed="true"></button>
+    <button type="button" style="background:#2ec4a6" data-ac="#2ec4a6" data-ink="#0b6b59" data-bgc="#e3f7f2" aria-label="민트" aria-pressed="false"></button>
+    <button type="button" style="background:#ffc93c" data-ac="#ffc93c" data-ink="#7a5600" data-bgc="#fff6dc" aria-label="노랑" aria-pressed="false"></button>
+    <button type="button" style="background:#7b8cff" data-ac="#7b8cff" data-ink="#2f3bb0" data-bgc="#eceeff" aria-label="보라" aria-pressed="false"></button>
+  </div>
+</div></footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

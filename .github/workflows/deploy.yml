@@ -1,10 +1,12 @@
-# main 브랜치에 push하면 GitHub Pages로 자동 배포합니다.
-# 처음 한 번: 저장소 Settings → Pages → Source를 "GitHub Actions"로 설정하세요.
-name: Deploy to GitHub Pages
+# 1) 모든 push와 Pull Request에서 콘텐츠 검사 (실패하면 어디가 틀렸는지 로그에 나옴)
+# 2) main에 들어오면 site/ 폴더를 GitHub Pages로 배포
+# 처음 한 번: 저장소 Settings → Pages → Source를 "GitHub Actions"로 설정
+name: Check and deploy
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -13,35 +15,32 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0 # '마지막 수정' 날짜 표시용
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
-      - uses: actions/configure-pages@v5
-      - run: npm ci
-      - run: npm run build
-        env:
-          BASE_PATH: /${{ github.event.repository.name }}/
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs/.vitepress/dist
+      - name: 콘텐츠 검사
+        run: node scripts/check-content.mjs
 
   deploy:
-    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: check
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
       - id: deployment
         uses: actions/deploy-pages@v4
