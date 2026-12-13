@@ -4,123 +4,148 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1Q25 통합과학</title>
-<meta name="claude:search" content="2028 수능 통합과학 학습 서비스 1Q25의 시제품입니다. 물리·화학·생명·지구 영역별 개념 사전, 랜덤 빈칸 채우기, 서술형 첨삭, 평가원 기출 해설, 숫자를 바꿔 문제를 만들어 주는 생성기를 갖췄습니다. 콴다나 퀴즐렛 같은 학습 앱 느낌의 연두색 웹 화면이며 강조색을 바꿔 볼 수 있습니다.">
+<meta name="claude:search" content="2028 수능 통합과학 학습 서비스 1Q25의 시제품입니다. 첫 화면에서 단원별 개념 지도와 자동완성 검색으로 바로 개념에 들어가고, 개념끼리 위키처럼 서로 링크됩니다. 랜덤 빈칸, 서술형 첨삭, 기출 해설, 문제 생성기, 내 학습 기록과 과목 확장 탭이 있는 연두색 학습 앱 화면입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-/* 브랜드: 연두 강조색(바꿀 수 있음), 흰 바탕, 짙은 먹색. 영역색: 물 파랑, 화 주황, 생 초록, 지 갈색 */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e120c);--ink:light-dark(#141a10,#e9efe3);--mute:light-dark(#566050,#a5b09c);--line:light-dark(#e1e7da,#26301f);--soft:light-dark(#f4f8ef,#161d12);--ac:#8dd13f;--ac-ink:light-dark(#2f6a0c,#b4ec76);--ac-bg:light-dark(#eef8e2,#1d2b12);--on-ac:#10200a;--phy:light-dark(#1d5fb4,#86b8f5);--che:light-dark(#b8520b,#f5a66a);--bio:light-dark(#1f7a3d,#7fd69b);--ear:light-dark(#7a4d1f,#d9ad7c);--com:light-dark(#5b5f66,#b3b8c0)}
+/* 브랜드: 연두 강조색(바꿀 수 있음), 흰 바탕, 먹색. 영역색: 물 파랑, 화 주황, 생 초록, 지 갈색, 공통 회색, 실험 보라 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e120c);--ink:light-dark(#141a10,#e9efe3);--mute:light-dark(#566050,#a5b09c);--line:light-dark(#e1e7da,#26301f);--soft:light-dark(#f4f8ef,#161d12);--ac:#8dd13f;--ac-ink:light-dark(#2f6a0c,#b4ec76);--ac-bg:light-dark(#eef8e2,#1d2b12);--on-ac:#10200a;--phy:light-dark(#1d5fb4,#86b8f5);--che:light-dark(#b8520b,#f5a66a);--bio:light-dark(#1f7a3d,#7fd69b);--ear:light-dark(#7a4d1f,#d9ad7c);--com:light-dark(#5b5f66,#b3b8c0);--lab:light-dark(#6b3fb0,#c4a6f5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
-h1,h2,h3{line-height:1.2;margin:0 0 .5em;font-weight:900}h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px;font-weight:700}
-a{color:var(--ac-ink)}p{margin:0 0 1em}.wrap{max-width:1200px;margin:0 auto;padding:0 20px}.mute{color:var(--mute)}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em;font-weight:900}h1{font-size:clamp(30px,4.6vw,46px)}h2{font-size:clamp(22px,2.8vw,30px)}h3{font-size:18px;font-weight:700}
+a{color:var(--ac-ink)}p{margin:0 0 1em}.wrap{max-width:1200px;margin:0 auto;padding:0 20px}.mute{color:var(--mute)}.sr{position:absolute;left:-9999px}
 button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 20px;border-radius:12px;border:0;background:var(--ac);color:var(--on-ac);font-weight:700;cursor:pointer;text-decoration:none}
 .btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}.btn.ghost:hover{border-color:var(--ac)}
 .chip{display:inline-flex;align-items:center;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--mute)}
-.f-물{color:var(--phy)}.f-화{color:var(--che)}.f-생{color:var(--bio)}.f-지{color:var(--ear)}.f-공{color:var(--com)}
+.f-물{color:var(--phy)}.f-화{color:var(--che)}.f-생{color:var(--bio)}.f-지{color:var(--ear)}.f-공{color:var(--com)}.f-실{color:var(--lab)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 pre,.scroll{overflow-x:auto}html{scroll-padding-top:80px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>window.Q25={data:{},add(k,a){(this.data[k]=this.data[k]||[]).push(...a);}};</script>
+<script src="content/subjects.js"></script>
+<script src="content/standards.js"></script>
+<script src="content/concepts-common.js"></script>
+<script src="content/concepts-phy.js"></script>
+<script src="content/concepts-che.js"></script>
+<script src="content/concepts-bio.js"></script>
+<script src="content/concepts-ear.js"></script>
+<script src="content/concepts-lab.js"></script>
+<script src="content/essay.js"></script>
+<script src="content/past.js"></script>
+<script src="content/generators.js"></script>
 </head>
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap;padding-block:8px}
-.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:900;font-size:22px;letter-spacing:-.5px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:900;font-size:22px}
 .logo i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--ac);color:var(--on-ac);font-style:normal;font-size:14px}
 nav.main{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
-nav.main a{color:var(--ink);text-decoration:none;padding:0 12px;min-height:44px;display:flex;align-items:center;border-radius:10px;font-weight:500;font-size:15px}
+nav.main a{color:var(--ink);text-decoration:none;padding:0 11px;min-height:44px;display:flex;align-items:center;border-radius:10px;font-weight:500;font-size:15px}
 nav.main a:hover{background:var(--soft)}nav.main a[aria-current]{background:var(--ac-bg);color:var(--ac-ink);font-weight:700}
+.me{display:flex;gap:6px}.me .btn{min-height:40px;padding:0 14px;font-size:14px}
 </style>
 <header><div class="wrap bar">
-  <a class="logo" href="#home"><i data-brand-mark>1Q</i><span data-brand>1Q25</span></a>
+  <a class="logo" href="#home"><i>1Q</i><span data-brand>1Q25</span></a>
   <nav class="main" aria-label="주 메뉴">
-    <a href="#dict">개념 사전</a><a href="#cloze">빈칸</a><a href="#essay">서술형 첨삭</a><a href="#past">기출 해설</a><a href="#gen">문제 생성기</a><a href="#scope">출제 범위</a>
+    <a href="#dict">개념 사전</a><a href="#cloze">빈칸</a><a href="#essay">서술형</a><a href="#past">기출</a><a href="#gen">문제 생성</a><a href="#scope">출제 범위</a>
   </nav>
+  <div class="me"><a class="btn ghost" href="#me">내 학습</a><button class="btn" type="button" id="loginBtn">로그인</button></div>
 </div></header>
 
 <main>
 
 <!-- 홈 -->
 <style>
-.hero{background:var(--ac-bg);border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:56px}
-@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:36px}}
-.hero h1 b{color:var(--ac-ink)}
-.big{display:flex;gap:8px;background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:6px;margin:20px 0 12px}
-.big input{flex:1;border:0;background:transparent;font-size:17px;padding:0 12px;min-height:48px;outline:0}
-.pop{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}.pop button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
-.phone{justify-self:center;width:min(100%,360px);background:var(--bg);border:1px solid var(--line);border-radius:28px;padding:18px;box-shadow:0 24px 48px -24px rgba(40,80,10,.35)}
-.phone .q{background:var(--soft);border-radius:16px;padding:16px;margin-bottom:12px}
-.phone .q b{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
-.blank{display:inline-block;min-width:72px;border-bottom:3px solid var(--ac);text-align:center;font-weight:700;color:var(--ac-ink)}
-.prog{height:8px;background:var(--soft);border-radius:999px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ac)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;padding-block:40px}
-.tile{display:block;border:1px solid var(--line);border-radius:18px;padding:20px;text-decoration:none;color:var(--ink);background:var(--bg)}
-.tile:hover{border-color:var(--ac);background:var(--ac-bg)}
-.tile svg{width:34px;height:34px;color:var(--ac-ink);margin-bottom:10px}.tile h3{margin-bottom:4px}.tile p{margin:0;font-size:14px;color:var(--mute)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-bottom:48px}
-@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.stats div{border-top:3px solid var(--ac);padding-top:10px}.stats b{display:block;font-size:30px;font-weight:900}.stats span{font-size:14px;color:var(--mute)}
+.top{background:var(--ac-bg);border-bottom:1px solid var(--line);padding-block:32px 24px}
+.top h1 b{color:var(--ac-ink)}
+.sbox{position:relative;max-width:720px;margin-top:16px}
+.sbox form{display:flex;gap:8px;background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:6px}
+.sbox input{flex:1;border:0;background:transparent;font-size:17px;padding:0 12px;min-height:50px;outline:0}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 32px -16px rgba(0,0,0,.3);overflow:hidden;z-index:5}
+.sugg a{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);min-height:48px;align-items:center}
+.sugg a:last-child{border-bottom:0}.sugg a:hover,.sugg a.on{background:var(--soft)}.sugg small{font-weight:700;font-size:12px}
+.subj{display:flex;gap:8px;overflow-x:auto;padding-block:14px 2px;scrollbar-width:thin}
+.subj button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px}
+.subj button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.subj button:disabled{cursor:not-allowed;color:var(--mute)}.subj button small{font-size:11px;font-weight:500}
+.home{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;padding-block:28px 48px}
+.map{flex:999 1 600px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.unit{border:1px solid var(--line);border-radius:18px;padding:18px}
+.unit h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:12px}.unit h3 small{font-size:12px;color:var(--mute);font-weight:500}
+.cc{display:flex;flex-wrap:wrap;gap:6px}
+.cc a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:10px;background:var(--soft);text-decoration:none;color:var(--ink);font-size:15px;font-weight:500;border:1px solid transparent}
+.cc a:hover{border-color:var(--ac);background:var(--ac-bg)}.cc a i{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.cc a.seen{background:var(--ac-bg)}
+.side{flex:1 1 280px;max-width:380px;display:grid;gap:14px}
+.panel{border:1px solid var(--line);border-radius:18px;padding:18px}.panel h3{margin-bottom:10px}
+.today{background:var(--ink);color:var(--bg);border:0}.today .mute{color:light-dark(#c9d2c0,#4b5544)}.today a{color:var(--ac)}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:4px}.list a{display:flex;justify-content:space-between;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}.list a:hover{background:var(--soft)}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}.mini b{display:block;font-size:24px}.mini span{font-size:12px;color:var(--mute)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;padding-bottom:48px}
+.tool{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:700}
+.tool:hover{border-color:var(--ac)}.tool svg{width:26px;height:26px;color:var(--ac-ink);flex:none}
+.soon{border:1px dashed var(--line);border-radius:18px;padding:28px;text-align:center}
 </style>
 <section class="view" data-view="home">
-  <div class="hero"><div class="wrap">
-    <div>
-      <span class="chip" style="background:var(--bg)">2028 수능 통합과학 · 시제품</span>
-      <h1 style="margin-top:14px">과탐은 이제 <b>1과목 25문항</b>.<br>한 큐에 끝내자.</h1>
-      <p class="mute" style="font-size:18px;max-width:30em">개념 사전으로 찾고, 빈칸으로 외우고, 서술형으로 확인하고, 기출과 생성 문제로 굳힙니다.</p>
-      <form class="big" id="homeSearch" role="search"><label for="hq" class="mute" style="position:absolute;left:-9999px">개념 검색</label><input id="hq" placeholder="개념, 용어, 성취기준 코드 검색" autocomplete="off"><button class="btn" type="submit">검색</button></form>
-      <div class="pop"><span class="mute" style="align-self:center">많이 찾는:</span><button type="button" data-s="충격량">충격량</button><button type="button" data-s="중화">중화</button><button type="button" data-s="엘니뇨">엘니뇨</button><button type="button" data-s="전사">전사</button></div>
+  <div class="top"><div class="wrap">
+    <h1>통합과학, <b>개념부터 한 큐에.</b></h1>
+    <p class="mute" style="font-size:17px;margin:0">찾고 싶은 개념을 치거나, 아래 지도에서 바로 누르세요. 개념끼리는 서로 링크돼 있어 따라가며 읽을 수 있습니다.</p>
+    <div class="sbox">
+      <form id="hs" role="search" autocomplete="off"><label for="hq" class="sr">개념 검색</label><input id="hq" placeholder="개념, 용어, 성취기준 코드 (예: 충격량, 2-01-04)" aria-controls="sugg" aria-autocomplete="list"><button class="btn" type="submit">검색</button></form>
+      <div class="sugg" id="sugg" hidden></div>
     </div>
-    <div class="phone" aria-label="빈칸 채우기 화면 미리보기">
-      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px"><b>오늘의 빈칸</b><span class="mute">7 / 10</span></div>
-      <div class="prog" style="margin-bottom:16px"><i style="width:70%"></i></div>
-      <div class="q"><b class="f-물">물리 · 1-03-04</b>충격량이 같아도 충돌 <span class="blank">시간</span>이 길면 받는 힘은 작아진다.</div>
-      <div class="q"><b class="f-화">화학 · 2-01-04</b>중화 반응에서 반응하지 않고 남는 이온을 <span class="blank">&nbsp;</span> 이온이라 한다.</div>
-      <div style="display:flex;gap:8px"><span class="btn" style="flex:1">정답 확인</span><span class="btn ghost">건너뛰기</span></div>
-    </div>
+    <div class="subj" id="subj" role="group" aria-label="과목"></div>
   </div></div>
   <div class="wrap">
-    <div class="tiles">
-      <a class="tile" href="#dict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h11"/></svg><h3>개념 사전</h3><p>31개 성취기준을 물·화·생·지로. 심화 연결까지.</p></a>
-      <a class="tile" href="#cloze"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 12h4M14 12h3"/></svg><h3>랜덤 빈칸</h3><p>핵심 문장에서 무작위로 빈칸. 영역별로 골라서.</p></a>
-      <a class="tile" href="#essay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><h3>서술형 첨삭</h3><p>내 답안의 빠진 핵심어를 짚어 주는 채점 기준표.</p></a>
-      <a class="tile" href="#past"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg><h3>기출 해설</h3><p>평가원 예시문항·모평을 번호별로 구조 분석.</p></a>
-      <a class="tile" href="#gen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg><h3>문제 생성기</h3><p>숫자와 조건이 매번 바뀌는 연습 문제.</p></a>
+    <div class="home">
+      <div class="map" id="map"></div>
+      <aside class="side">
+        <div class="panel today" id="today"></div>
+        <div class="panel"><h3>최근 본 개념</h3><ul class="list" id="recent"></ul></div>
+        <div class="panel"><h3>내 빈칸 기록</h3><div class="mini" id="mini"></div><p class="mute" style="font-size:13px;margin:10px 0 0">이 기기에만 저장됩니다. <a href="#me">내 학습 보기</a></p></div>
+      </aside>
     </div>
-    <div class="stats"><div><b>25</b><span>문항</span></div><div><b>40분</b><span>시험 시간</span></div><div><b>31</b><span>성취기준</span></div><div><b>1</b><span>과목, 선택 없음</span></div></div>
+    <div class="tools">
+      <a class="tool" href="#cloze"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 12h4M14 12h3"/></svg>랜덤 빈칸</a>
+      <a class="tool" href="#essay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>서술형 첨삭</a>
+      <a class="tool" href="#past"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>기출 해설</a>
+      <a class="tool" href="#gen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg>문제 생성기</a>
+      <a class="tool" href="#scope"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h12"/></svg>출제 범위</a>
+    </div>
   </div>
 </section>
 
 <!-- 개념 사전 -->
 <style>
-.page{padding-block:40px 72px}.ph{margin-bottom:24px}.ph p{font-size:17px;max-width:42em}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
-.filters button{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.page{padding-block:36px 72px}.ph{margin-bottom:20px}.ph p{font-size:17px;max-width:42em}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.filters button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.search{display:flex;gap:8px}.search input{flex:1;min-height:50px;font-size:16px;padding:0 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
-.search input:focus{border-color:var(--ac);outline:0}
+.search input{width:100%;min-height:50px;font-size:16px;padding:0 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}.search input:focus{border-color:var(--ac);outline:0}
 .dict{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
-.dlist{flex:1 1 300px;max-width:400px;border:1px solid var(--line);border-radius:16px;max-height:70vh;overflow:auto}
-.dlist button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:12px 16px;border:0;border-bottom:1px solid var(--line);background:var(--bg);cursor:pointer;min-height:52px}
-.dlist button:hover{background:var(--soft)}.dlist button[aria-current=true]{background:var(--ac-bg)}
-.dlist small{font-weight:700;font-size:12px}
+.dlist{flex:1 1 280px;max-width:360px;border:1px solid var(--line);border-radius:16px;max-height:72vh;overflow:auto}
+.dlist a{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:50px;align-items:center}
+.dlist a:hover{background:var(--soft)}.dlist a[aria-current]{background:var(--ac-bg)}.dlist small{font-weight:700;font-size:12px;flex:none}
 .dview{flex:999 1 480px;border:1px solid var(--line);border-radius:16px;padding:26px}
-.dview h2{font-size:30px;margin-bottom:6px}.dview .def{font-size:18px;border-radius:12px;background:var(--soft);padding:16px 18px;margin:16px 0}
+.dview h2{font-size:32px;margin:12px 0 0}.def{font-size:18px;border-radius:12px;background:var(--soft);padding:16px 18px;margin:16px 0}
 .dview ul{padding-left:1.2em;margin:0 0 16px}.dview li{margin-bottom:6px}
-.deep{border:1px dashed var(--ac-ink);border-radius:12px;padding:14px 16px;margin-top:16px;font-size:15px}
-.deep b{color:var(--ac-ink)}
-.rel{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.rel button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 12px;cursor:pointer;min-height:36px}
+a.lk{color:var(--ac-ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--ac)}a.lk:hover{background:var(--ac-bg)}
+.deep{border:1px dashed var(--ac-ink);border-radius:12px;padding:14px 16px;margin-top:16px;font-size:15px}.deep b{color:var(--ac-ink)}
+.star{min-height:44px;min-width:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font-weight:700;padding:0 14px}
+.star[aria-pressed=true]{background:var(--ac);color:var(--on-ac);border-color:var(--ac)}
+.back{display:flex;flex-wrap:wrap;gap:8px}.back a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:15px}.back a:hover{border-color:var(--ac)}
+.crumbs{font-size:14px;color:var(--mute);margin-top:18px}.crumbs a{color:var(--mute)}
 </style>
 <section class="view page" data-view="dict" hidden><div class="wrap">
-  <div class="ph"><h1>개념 사전</h1><p class="mute">통합과학1·2의 성취기준별 핵심 용어를 사전처럼 찾습니다. 점선 상자는 기존 8과목에서 넘어온 심화 연결로, 출제 범위를 넘을 수 있는 내용입니다.</p></div>
-  <div class="search"><label for="dq" style="position:absolute;left:-9999px">사전 검색</label><input id="dq" type="search" placeholder="용어, 설명, 코드(예: 1-03-04)로 검색" autocomplete="off"></div>
+  <div class="ph"><h1>개념 사전</h1><p class="mute">밑줄 친 단어는 다른 개념으로 이어지는 링크입니다. 점선 상자는 기존 8과목에서 넘어온 심화 연결로, 출제 범위를 넘을 수 있습니다.</p></div>
+  <div class="search"><label for="dq" class="sr">사전 검색</label><input id="dq" type="search" placeholder="용어, 설명, 코드로 검색" autocomplete="off"></div>
   <div class="filters" id="dfil"></div>
-  <p class="mute" id="dcount" style="font-size:14px"></p>
-  <div class="dict"><div class="dlist" id="dlist" role="list"></div><article class="dview" id="dview" aria-live="polite"></article></div>
+  <div class="dict"><nav class="dlist" id="dlist" aria-label="개념 목록"></nav><article class="dview" id="dview" aria-live="polite"></article></div>
 </div></section>
 
 <!-- 빈칸 -->
@@ -129,99 +154,73 @@ nav.main a:hover{background:var(--soft)}nav.main a[aria-current]{background:var(
 .cz{font-size:clamp(19px,2.4vw,24px);font-weight:500;line-height:1.7;margin:14px 0 22px}
 .cz input{width:9em;border:0;border-bottom:3px solid var(--ac);background:var(--ac-bg);text-align:center;font-weight:700;font-size:inherit;padding:2px 6px;border-radius:6px 6px 0 0}
 .cz input.ok{border-color:var(--bio)}.cz input.no{border-color:#c0392b}
-.res{min-height:28px;font-weight:700}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .score{display:flex;gap:18px;font-size:15px;margin-top:20px;color:var(--mute)}.score b{color:var(--ink);font-size:20px}
 </style>
 <section class="view page" data-view="cloze" hidden><div class="wrap">
-  <div class="ph"><h1>랜덤 빈칸 채우기</h1><p class="mute">개념 사전의 핵심 문장에서 무작위로 빈칸을 냅니다. 영역을 고르고, 답을 입력한 뒤 Enter를 누르세요.</p></div>
+  <div class="ph"><h1>랜덤 빈칸 채우기</h1><p class="mute">개념 사전의 핵심 문장에서 무작위로 빈칸을 냅니다. 답을 입력하고 Enter를 누르세요.</p></div>
   <div class="filters" id="cfil"></div>
   <div class="card">
-    <div class="row" style="justify-content:space-between"><span class="chip" id="ctag"></span><span class="mute" style="font-size:14px" id="cnum"></span></div>
+    <div class="row" style="justify-content:space-between"><a class="chip" id="ctag" style="text-decoration:none"></a><span class="mute" style="font-size:14px" id="cnum"></span></div>
     <div class="cz" id="cz"></div>
     <div class="row"><button class="btn" id="cchk" type="button">정답 확인</button><button class="btn ghost" id="cnext" type="button">다음 문장</button><button class="btn ghost" id="cshow" type="button">정답 보기</button></div>
-    <p class="res" id="cres" aria-live="polite" style="margin-top:14px"></p>
+    <p id="cres" aria-live="polite" style="margin-top:14px;font-weight:700;min-height:28px"></p>
     <div class="score"><span>맞힘 <b id="sOk">0</b></span><span>틀림 <b id="sNo">0</b></span><span>연속 <b id="sSt">0</b></span></div>
   </div>
 </div></section>
 
-<!-- 서술형 첨삭 -->
+<!-- 서술형 -->
 <style>
-.essay{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
-@media(max-width:880px){.essay{grid-template-columns:minmax(0,1fr)}}
-.essay textarea{width:100%;min-height:200px;border:2px solid var(--line);border-radius:14px;padding:14px;font-size:16px;background:var(--bg);resize:vertical}
-.essay textarea:focus{border-color:var(--ac);outline:0}
+.essay{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}@media(max-width:880px){.essay{grid-template-columns:minmax(0,1fr)}}
+.essay textarea{width:100%;min-height:200px;border:2px solid var(--line);border-radius:14px;padding:14px;font-size:16px;background:var(--bg);resize:vertical}.essay textarea:focus{border-color:var(--ac);outline:0}
 .sel{min-height:46px;border:2px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);width:100%;font-size:16px}
 .fb{border:1px solid var(--line);border-radius:16px;padding:22px}
 .gauge{display:flex;align-items:baseline;gap:6px;margin-bottom:12px}.gauge b{font-size:44px;font-weight:900;color:var(--ac-ink)}
-.crit{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.crit li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:15px}
-.crit li.hit{background:var(--ac-bg)}.crit li span:first-child{font-weight:900}
+.crit{list-style:none;padding:0;margin:0;display:grid;gap:8px}.crit li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:15px}.crit li.hit{background:var(--ac-bg)}.crit li span:first-child{font-weight:900}
 </style>
 <section class="view page" data-view="essay" hidden><div class="wrap">
-  <div class="ph"><h1>서술형 첨삭</h1><p class="mute">답안을 쓰면 채점 기준표의 핵심어가 들어갔는지 확인해 빠진 부분을 짚어 줍니다. 지금은 핵심어 대조 방식의 시제품이고, 문장 흐름까지 보는 AI 첨삭은 나중에 붙일 예정입니다.</p></div>
+  <div class="ph"><h1>서술형 첨삭</h1><p class="mute">채점 기준표의 핵심어가 답안에 들어갔는지 확인해 빠진 요소를 짚어 줍니다. 문장 흐름까지 보는 AI 첨삭은 추후 연결합니다.</p></div>
   <div class="essay">
     <div>
-      <label for="eq" style="font-weight:700;display:block;margin-bottom:6px">문제 고르기</label>
-      <select id="eq" class="sel"></select>
+      <label for="eq" style="font-weight:700;display:block;margin-bottom:6px">문제 고르기</label><select id="eq" class="sel"></select>
       <div class="card" style="margin:16px 0;padding:20px;max-width:none"><span class="chip" id="etag"></span><p id="eprompt" style="font-size:18px;font-weight:500;margin:10px 0 0"></p></div>
-      <label for="ea" style="font-weight:700;display:block;margin-bottom:6px">내 답안</label>
-      <textarea id="ea" placeholder="두세 문장으로 써 보세요."></textarea>
+      <label for="ea" style="font-weight:700;display:block;margin-bottom:6px">내 답안</label><textarea id="ea" placeholder="두세 문장으로 써 보세요."></textarea>
       <div class="row" style="margin-top:12px"><button class="btn" id="ego" type="button">첨삭 받기</button><button class="btn ghost" id="emodel" type="button">모범 답안 보기</button></div>
     </div>
-    <div class="fb" id="efb" aria-live="polite"><h3>첨삭 결과</h3><p class="mute">답안을 쓰고 첨삭 받기를 누르면 여기에 결과가 나옵니다.</p></div>
+    <div class="fb" id="efb" aria-live="polite"></div>
   </div>
 </div></section>
 
-<!-- 기출 해설 -->
+<!-- 기출 -->
 <style>
-.exams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-bottom:32px}
-.exam{border:1px solid var(--line);border-radius:16px;padding:20px}.exam h3{margin:8px 0 4px}
-.st{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}.st.y{background:var(--ac-bg);color:var(--ac-ink)}.st.w{background:var(--soft);color:var(--mute)}
-.grid25{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:12px 0 28px}
-.grid25 button{aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font-weight:700;font-size:17px;display:grid;place-items:center;padding:0}
+.grid25{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:8px;margin:12px 0 24px}
+.grid25 button{aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font-weight:700;font-size:17px;padding:0}
 .grid25 button.has{background:var(--ac-bg);border-color:var(--ac)}.grid25 button[aria-current=true]{background:var(--ink);color:var(--bg)}
 .sol{border:1px solid var(--line);border-radius:16px;padding:24px;max-width:860px}
-.sol dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 16px;margin:0}
-.sol dt{font-weight:700;color:var(--mute)}.sol dd{margin:0}
-@media(max-width:600px){.sol dl{grid-template-columns:minmax(0,1fr)}.sol dt{margin-top:8px}}
+.sol dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 16px;margin:0}.sol dt{font-weight:700;color:var(--mute)}.sol dd{margin:0}
+@media(max-width:600px){.sol dl{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="view page" data-view="past" hidden><div class="wrap">
-  <div class="ph"><h1>평가원 기출 해설</h1><p class="mute">문항 원문은 옮기지 않고, 출처와 번호를 밝힌 뒤 구조·핵심 개념·함정을 정리합니다. 문항 번호를 누르면 해설 양식이 열립니다.</p></div>
-  <div class="exams">
-    <div class="exam"><span class="st y">해설 작업 중</span><h3>2025.4. 수능 예시문항</h3><p class="mute" style="margin:0;font-size:15px">실제 시험지 형식 25문항</p></div>
-    <div class="exam"><span class="st w">작성 예정</span><h3>2024.9. 예시문항</h3><p class="mute" style="margin:0;font-size:15px">융합형 문항 첫 공개</p></div>
-    <div class="exam"><span class="st w">작성 예정</span><h3>고1 교육청 학력평가</h3><p class="mute" style="margin:0;font-size:15px">통합과학 범위 시험</p></div>
-    <div class="exam"><span class="st w">2027.6. 시행 후</span><h3>평가원 6월 모의평가</h3><p class="mute" style="margin:0;font-size:15px">실제 난이도를 처음 확인</p></div>
-  </div>
+  <div class="ph"><h1>평가원 기출 해설</h1><p class="mute">문항 원문은 옮기지 않고 출처·번호와 구조 분석만 씁니다. 연두색 칸은 해설이 있는 번호이며, 지금 있는 해설은 양식을 보여 주는 견본입니다.</p></div>
   <h2>2025.4. 수능 예시문항</h2>
-  <p class="mute" style="font-size:14px">연두색 칸은 해설 초안이 있는 번호입니다. 지금 들어 있는 해설은 양식을 보여 주는 견본이며, 실제 문항 내용과 다를 수 있습니다.</p>
   <div class="grid25" id="g25"></div>
   <div class="sol" id="sol"></div>
 </div></section>
 
-<!-- 문제 생성기 -->
+<!-- 생성기 -->
 <style>
-.gen{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
-@media(max-width:820px){.gen{grid-template-columns:minmax(0,1fr)}}
-.gform{border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px}
-.gform label{font-weight:700;font-size:14px;display:grid;gap:6px}
+.gen{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}@media(max-width:820px){.gen{grid-template-columns:minmax(0,1fr)}}
+.gform{border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px}.gform label{font-weight:700;font-size:14px;display:grid;gap:6px}
 .gq{border:1px solid var(--line);border-radius:16px;padding:24px}
 .opts{display:grid;gap:8px;margin:16px 0}
 .opts button{text-align:left;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;min-height:48px;font-size:16px}
-.opts button:hover{border-color:var(--ac)}.opts button.ok{background:var(--ac-bg);border-color:var(--ac);font-weight:700}.opts button.no{border-color:#c0392b;background:light-dark(#fdecea,#2c1412)}
+.opts button.ok{background:var(--ac-bg);border-color:var(--ac);font-weight:700}.opts button.no{border-color:#c0392b;background:light-dark(#fdecea,#2c1412)}
 .exp{display:none;background:var(--soft);border-radius:12px;padding:14px 16px;font-size:15px}.gq.done .exp{display:block}
 .data{background:var(--soft);border-radius:12px;padding:14px 16px;margin:12px 0;font-size:15px}
 </style>
 <section class="view page" data-view="gen" hidden><div class="wrap">
-  <div class="ph"><h1>문제 생성기</h1><p class="mute">유형을 고르면 숫자와 조건이 매번 바뀌는 문제를 만듭니다. 지금은 계산형 템플릿 4종이 들어 있고, 개념형·융합형은 AI 생성으로 확장할 예정입니다.</p></div>
+  <div class="ph"><h1>문제 생성기</h1><p class="mute">숫자와 조건이 매번 바뀌는 연습 문제입니다. 생성된 문제는 실제 시험 문항이 아닙니다.</p></div>
   <div class="gen">
-    <form class="gform" id="gform">
-      <label>유형<select class="sel" id="gtype"></select></label>
-      <label>난이도<select class="sel" id="glv"><option value="1">기본</option><option value="2">응용</option></select></label>
-      <button class="btn" type="submit">새 문제 만들기</button>
-      <p class="mute" style="font-size:13px;margin:0">생성된 문제는 연습용이며, 실제 시험 문항이 아닙니다.</p>
-    </form>
+    <form class="gform" id="gform"><label>유형<select class="sel" id="gtype"></select></label><label>난이도<select class="sel" id="glv"><option value="1">기본</option><option value="2">응용</option></select></label><button class="btn" type="submit">새 문제 만들기</button></form>
     <div class="gq" id="gq"></div>
   </div>
 </div></section>
@@ -229,28 +228,53 @@ nav.main a:hover{background:var(--soft)}nav.main a[aria-current]{background:var(
 <!-- 출제 범위 -->
 <style>
 .scopeg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
-.sbox{border:1px solid var(--line);border-radius:16px;padding:20px;border-top-width:5px}
-.sbox.물{border-top-color:var(--phy)}.sbox.화{border-top-color:var(--che)}.sbox.생{border-top-color:var(--bio)}.sbox.지{border-top-color:var(--ear)}.sbox.공{border-top-color:var(--com)}
-.sbox ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px;font-size:15px}
-.sbox li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px}.sbox li code{font-size:13px;color:var(--mute);font-family:inherit;font-weight:700}
-.sbox .from{font-size:13px;color:var(--mute);display:block}
-.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:16px}
-.team div{background:var(--soft);border-radius:14px;padding:16px}.team b{font-size:22px}
+.sb{border:1px solid var(--line);border-radius:16px;padding:20px;border-top-width:5px}
+.sb.물{border-top-color:var(--phy)}.sb.화{border-top-color:var(--che)}.sb.생{border-top-color:var(--bio)}.sb.지{border-top-color:var(--ear)}.sb.공{border-top-color:var(--com)}
+.sb ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px;font-size:15px}.sb li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px}.sb code{font-size:13px;color:var(--mute);font-family:inherit;font-weight:700}.sb .from{font-size:13px;color:var(--mute);display:block}
 </style>
 <section class="view page" data-view="scope" hidden><div class="wrap">
-  <div class="ph"><h1>출제 범위</h1><p class="mute">통합과학1·2의 31개 성취기준을 영역별로 나누고, 기존 8과목 중 어디서 왔는지 함께 적었습니다. 성취기준 문장은 요약입니다.</p></div>
+  <div class="ph"><h1>출제 범위</h1><p class="mute">통합과학1·2의 31개 성취기준과, 기존 8과목 중 어디서 왔는지입니다. 성취기준 문장은 요약입니다.</p></div>
   <div class="scopeg" id="scopeg"></div>
-  <h2 style="margin-top:48px">제작 담당</h2>
-  <div class="team"><div><span class="chip f-물">물리</span><br><b>강</b></div><div><span class="chip f-지">지구과학</span><br><b>정</b></div><div><span class="chip f-생">생명과학 · 화학</span><br><b>윤</b></div><div><span class="chip f-공">공통 영역</span><br><b>미정</b><br><span class="mute" style="font-size:14px">측정·정보, 과학과 미래 사회</span></div></div>
+</div></section>
+
+<!-- 내 학습 -->
+<section class="view page" data-view="me" hidden><div class="wrap">
+  <div class="ph"><h1>내 학습</h1><p class="mute">지금은 이 브라우저에만 저장됩니다. 회원 기능이 열리면 로그인해서 휴대폰과 컴퓨터에서 같은 기록을 이어 볼 수 있습니다.</p></div>
+  <div class="map" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+    <div class="panel"><h3>북마크한 개념</h3><ul class="list" id="bm"></ul></div>
+    <div class="panel"><h3>최근 본 개념</h3><ul class="list" id="recent2"></ul></div>
+    <div class="panel"><h3>빈칸 기록</h3><div class="mini" id="mini2"></div><h3 style="margin-top:18px">개념 읽은 진도</h3><div id="prog"></div></div>
+  </div>
+  <button class="btn ghost" type="button" id="reset" style="margin-top:20px">이 기기의 기록 지우기</button>
 </div></section>
 
 </main>
 
+<!-- 로그인 시안 -->
 <style>
-footer{border-top:1px solid var(--line);background:var(--soft);padding-block:32px;font-size:14px;color:var(--mute)}
+dialog{border:0;border-radius:20px;padding:0;max-width:420px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(10,20,5,.45)}
+.dlg{padding:28px;display:grid;gap:12px}
+.dlg label{display:grid;gap:6px;font-weight:700;font-size:14px}.dlg input{min-height:48px;border:2px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;background:var(--bg)}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.note{background:var(--ac-bg);border-radius:12px;padding:12px 14px;font-size:14px}
+</style>
+<dialog id="login" aria-labelledby="lgT"><form class="dlg" id="lgForm" method="dialog">
+  <div class="row" style="justify-content:space-between"><h2 id="lgT" style="margin:0">로그인</h2><button type="button" class="star" id="lgX" aria-label="닫기">✕</button></div>
+  <p class="mute" style="margin:0">로그인하면 북마크, 빈칸 기록, 서술형 첨삭 기록이 모든 기기에서 이어집니다.</p>
+  <button type="button" class="btn ghost lgSoc">카카오로 시작하기</button>
+  <button type="button" class="btn ghost lgSoc">구글로 시작하기</button>
+  <div class="or">또는 이메일</div>
+  <label>이메일<input type="email" autocomplete="email"></label>
+  <label>비밀번호<input type="password" autocomplete="current-password"></label>
+  <button class="btn" type="submit">로그인</button>
+  <p class="note" id="lgMsg" aria-live="polite">시제품 화면입니다. 회원 기능은 서버를 연결한 뒤 열리며, 지금은 어떤 정보도 저장하거나 전송하지 않습니다.</p>
+</form></dialog>
+
+<style>
+footer{border-top:1px solid var(--line);background:var(--soft);padding-block:28px;font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-.sw{display:flex;gap:8px;align-items:center}.sw button{width:36px;height:36px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line);cursor:pointer}
-.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.sw{display:flex;gap:8px;align-items:center}.sw button{width:36px;height:36px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line);cursor:pointer}.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
 </style>
 <footer><div class="wrap">
   <div><b style="color:var(--ink)" data-brand>1Q25</b> · 2028 수능 통합과학 학습 서비스 시제품<br>학습 참고용 비공식 자료입니다. 출제 기준은 한국교육과정평가원 발표를 따르세요.</div>
@@ -265,207 +289,177 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 <script>
 {
 const BRAND='1Q25';
-document.querySelectorAll('[data-brand]').forEach(e=>e.textContent=BRAND);
-document.title=BRAND+' 통합과학';
-
-const F={물:'물리',화:'화학',생:'생명',지:'지구',공:'공통'};
-/* 성취기준 31개: [코드, 영역, 소주제, 기존 과목 출처] */
-const STD=[
-['1-01-01','공','시간과 공간, 다양한 규모의 측정','신설'],['1-01-02','공','기본량과 단위','신설'],['1-01-03','공','측정과 어림, 측정 표준','신설'],['1-01-04','물','정보와 신호, 디지털 변환','물Ⅰ 파동과 정보통신'],
-['1-02-01','지','스펙트럼과 우주 초기 원소','지Ⅰ 외부 은하와 우주 팽창'],['1-02-02','지','별의 진화와 원소 형성','지Ⅰ 별과 외계행성계'],['1-02-03','화','원소의 주기성과 결합의 이유','화Ⅰ 원자의 세계'],['1-02-04','화','이온 결합과 공유 결합','화Ⅰ 화학 결합과 분자의 세계'],['1-02-05','생','광물·단백질·핵산의 단위체','생Ⅱ, 지Ⅱ 지구의 구성 물질'],['1-02-06','물','물질의 전기적 성질','물Ⅰ 물질과 전자기장'],
-['1-03-01','지','지구시스템과 탄소 순환','지Ⅰ 전반'],['1-03-02','지','판 구조론과 지각 변동','지Ⅰ 고체 지구의 변화'],['1-03-03','물','중력장 안의 운동','물Ⅰ·Ⅱ 역학'],['1-03-04','물','충격량과 운동량','물Ⅰ 역학과 에너지'],['1-03-05','생','세포막, 효소, 물질대사','생Ⅱ 세포와 물질대사'],['1-03-06','생','유전 정보의 흐름','생Ⅱ 유전자의 발현'],
-['2-01-01','지','지질 시대와 환경 변화','지Ⅰ 지구의 역사'],['2-01-02','생','변이, 자연선택, 생물다양성','생Ⅱ 진화와 다양성'],['2-01-03','화','산화와 환원','화Ⅰ 역동적인 화학 반응'],['2-01-04','화','산·염기와 중화 반응','화Ⅰ 역동적인 화학 반응'],['2-01-05','화','물질 변화와 에너지 출입','화Ⅰ·Ⅱ 반응열'],
-['2-02-01','생','생태계 구성 요소와 환경','생Ⅰ 생태계와 상호작용'],['2-02-02','생','먹이 관계와 생태계 평형','생Ⅰ 생태계와 상호작용'],['2-02-03','지','온난화, 엘니뇨, 사막화','지Ⅰ 대기와 해양, 기후 변화'],['2-02-04','물','태양의 수소 핵융합','물Ⅰ 역학과 에너지'],['2-02-05','물','발전기와 전자기 유도','물Ⅰ 물질과 전자기장'],['2-02-06','물','에너지 효율과 신재생 에너지','물Ⅰ 열역학'],
-['2-03-01','생','감염병 진단과 과학','생Ⅰ 항상성과 몸의 기능'],['2-03-02','공','빅데이터와 인공지능','신설'],['2-03-03','공','로봇·사물인터넷의 유용성','신설'],['2-03-04','공','과학 쟁점과 과학 윤리','신설']
-];
-/* 사전: t 용어, f 영역, c 코드, d 정의, k 핵심, s 빈칸용 문장(대괄호가 빈칸), x 심화 연결, r 관련 용어 */
-const D=[
-{t:'측정 표준',f:'공',c:'1-01-03',d:'측정의 기준. 현재 국제단위계(SI)는 변하지 않는 물리 상수로 정의된다.',k:['킬로그램도 지금은 금속 원기가 아니라 플랑크 상수로 정의된다','무역, 의료, 위성 항법처럼 같은 기준이 필요한 곳에서 쓰임새를 논증할 수 있어야 한다'],s:'현재 SI 단위는 변하지 않는 [물리 상수]로 정의된다.',r:['기본량','어림']},
-{t:'기본량',f:'공',c:'1-01-02',d:'다른 물리량을 나타내는 바탕이 되는 7개의 양.',k:['시간 s, 길이 m, 질량 kg, 전류 A, 온도 K, 물질량 mol, 광도 cd','기본량을 조합하면 유도량이 된다. 1 N = 1 kg·m/s²'],s:'힘의 단위 1 N은 기본 단위로 1 [kg·m/s²]이다.',r:['측정 표준']},
-{t:'어림',f:'공',c:'1-01-03',d:'정확한 측정 없이 대략적인 크기를 짐작하는 것.',k:['규모 감각이 있으면 보기의 숫자가 말이 되는지 바로 판단할 수 있다','세포 약 10⁻⁵ m, 판 이동 연간 수 cm'],s:'측정값에는 항상 [오차]가 있어 반복 측정과 평균으로 줄인다.',r:['측정 표준']},
-{t:'디지털 변환',f:'물',c:'1-01-04',d:'아날로그 신호를 일정 간격으로 재고(표본화) 숫자로 나타내는(양자화) 과정.',k:['센서가 빛·소리·온도를 전기 신호로 바꾼다','디지털 정보는 복제·저장·전송할 때 잘 손상되지 않는다'],s:'아날로그 신호를 일정한 시간 간격으로 측정하는 과정을 [표본화]라 한다.',x:'물Ⅰ 파동과 정보통신: 빛의 전반사와 광통신, 정보 저장 장치',r:['빅데이터']},
-{t:'스펙트럼',f:'지',c:'1-02-01',d:'빛을 파장에 따라 나눈 띠. 흡수선·방출선의 위치로 원소를 알 수 있다.',k:['원소마다 고유한 선 스펙트럼을 가진다','별빛의 흡수선으로 별의 구성 원소를 추론한다'],s:'별빛의 [흡수선] 위치를 보면 별을 이루는 원소를 알 수 있다.',x:'지Ⅰ 별과 외계행성계: 분광형과 표면 온도',r:['빅뱅','핵융합']},
-{t:'빅뱅',f:'지',c:'1-02-01',d:'우주가 매우 뜨겁고 밀도 높은 상태에서 팽창하며 식어 왔다는 이론.',k:['기본 입자 → 양성자·중성자 → 수소·헬륨 원자핵 → 원자 순으로 생성','증거: 우주배경복사, 수소와 헬륨의 질량비 약 3:1'],s:'빅뱅 우주론의 증거로 우주배경복사와 수소:헬륨 질량비 약 [3:1]이 있다.',x:'지Ⅰ 외부 은하와 우주 팽창: 허블 법칙, 암흑 에너지',r:['스펙트럼','별의 진화']},
-{t:'별의 진화',f:'지',c:'1-02-02',d:'별이 질량에 따라 핵융합 단계를 거치며 일생을 마치는 과정.',k:['질량이 큰 별일수록 중심에서 더 무거운 원소까지 만든다(최대 철)','철보다 무거운 원소는 초신성 폭발에서 생긴다','이렇게 만들어진 원소가 지구와 생명체의 재료가 되었다'],s:'철보다 무거운 원소는 [초신성] 폭발 과정에서 만들어진다.',x:'지Ⅰ 별과 외계행성계: H-R도, 주계열성, 백색왜성·중성자별',r:['핵융합','빅뱅']},
-{t:'원자가 전자',f:'화',c:'1-02-03',d:'가장 바깥 전자 껍질에 있는 전자. 원소의 화학적 성질을 결정한다.',k:['같은 족 원소는 원자가 전자 수가 같아 성질이 비슷하다','1족 알칼리 금속은 반응성이 크고, 18족은 안정하다'],s:'같은 족 원소는 [원자가 전자] 수가 같아 화학적 성질이 비슷하다.',x:'화Ⅰ 원자의 세계: 이온화 에너지, 원자 반지름의 주기성',r:['이온 결합','공유 결합']},
-{t:'이온 결합',f:'화',c:'1-02-04',d:'금속 원자가 잃은 전자를 비금속 원자가 얻어 생긴 양이온과 음이온이 정전기적 인력으로 결합한 것.',k:['예: NaCl','고체에서는 전기가 통하지 않고, 녹이거나 수용액이 되면 통한다'],s:'이온 결합 물질은 고체 상태에서는 전기가 통하지 않지만 [수용액] 상태에서는 통한다.',x:'화Ⅰ 화학 결합: 이온 결합의 에너지와 이온 사이 거리',r:['공유 결합','산화','원자가 전자']},
-{t:'공유 결합',f:'화',c:'1-02-04',d:'비금속 원자끼리 전자쌍을 공유하는 결합.',k:['H₂는 단일, O₂는 이중, N₂는 삼중 결합','물(H₂O)도 공유 결합 물질이다'],s:'산소 분자(O₂)는 두 원자가 전자쌍 2개를 공유하는 [이중] 결합을 한다.',x:'화Ⅰ 분자의 세계: 결합의 극성, 분자 구조',r:['이온 결합']},
-{t:'규산염 광물',f:'지',c:'1-02-05',d:'규소 1개와 산소 4개로 된 SiO₄ 사면체가 기본 단위인 광물.',k:['사면체가 연결되는 방식(독립·단사슬·복사슬·판상·망상)에 따라 성질이 달라진다','지각을 이루는 광물의 대부분이다'],s:'규산염 광물의 기본 단위는 [SiO₄ 사면체]이다.',x:'지Ⅱ 지구의 구성 물질: 광물의 결정 구조와 쪼개짐',r:['단백질','핵산']},
-{t:'단백질',f:'생',c:'1-02-05',d:'아미노산이 펩타이드 결합으로 연결된 뒤 접혀 입체 구조를 이룬 물질.',k:['입체 구조가 기능을 결정한다','효소, 항체, 호르몬 등이 단백질이다'],s:'단백질의 기본 단위체는 [아미노산]이다.',x:'생Ⅱ 세포의 구성 물질: 단백질의 1~4차 구조',r:['핵산','효소','규산염 광물']},
-{t:'핵산',f:'생',c:'1-02-05',d:'뉴클레오타이드(인산+당+염기)가 연결된 물질. DNA와 RNA가 있다.',k:['DNA는 A-T, G-C가 상보적으로 짝을 이루는 이중 나선','유전 정보를 저장하고 전달한다'],s:'핵산의 기본 단위체인 뉴클레오타이드는 인산, 당, [염기]로 이루어진다.',x:'생Ⅱ 유전자의 발현: DNA 복제',r:['전사','단백질']},
-{t:'바이러스',f:'생',c:'1-02-05',d:'단백질 껍질과 핵산으로 이루어진, 숙주 세포 안에서만 증식하는 병원체.',k:['스스로 물질대사를 하지 못한다','핵산과 단백질이라는 생명체 구성 물질을 가진다'],s:'바이러스는 [숙주 세포] 안에서만 증식할 수 있다.',x:'생Ⅰ 항상성과 몸의 기능: 병원체의 종류',r:['감염병 진단','핵산']},
-{t:'반도체',f:'물',c:'1-02-06',d:'도체와 절연체의 중간 정도로 전기가 통하는 물질.',k:['불순물을 넣는 도핑으로 전기적 성질을 조절한다','다이오드, 트랜지스터, 태양 전지에 쓰인다'],s:'반도체에 불순물을 넣어 전기적 성질을 조절하는 것을 [도핑]이라 한다.',x:'물Ⅰ 물질과 전자기장: 에너지띠, p-n 접합',r:['신재생 에너지']},
-{t:'지구시스템',f:'지',c:'1-03-01',d:'지권·수권·기권·생물권·외권이 에너지와 물질을 주고받는 체계.',k:['에너지원: 태양 에너지(가장 큼), 지구 내부 에너지, 조력 에너지','물과 탄소가 권역 사이를 순환한다'],s:'지구시스템의 에너지원 중 가장 큰 것은 [태양 에너지]이다.',r:['탄소 순환','판 구조론']},
-{t:'탄소 순환',f:'지',c:'1-03-01',d:'탄소가 기권·수권·생물권·지권 사이를 이동하는 과정.',k:['광합성은 기권 → 생물권, 호흡은 생물권 → 기권','화석 연료 연소는 지권의 탄소를 짧은 시간에 기권으로 옮긴다'],s:'화석 연료를 태우면 [지권]에 저장된 탄소가 기권으로 이동한다.',r:['지구시스템','지구 온난화']},
-{t:'판 구조론',f:'지',c:'1-03-02',d:'지각과 상부 맨틀로 된 판이 맨틀 대류로 움직이며 지각 변동을 일으킨다는 이론.',k:['발산형: 해령, 열곡대','수렴형: 해구, 습곡 산맥, 호상 열도','보존형: 변환 단층'],s:'해령은 판의 [발산형] 경계에서 만들어진다.',x:'지Ⅰ 고체 지구의 변화: 고지자기, 플룸 구조론',r:['지구시스템','대멸종']},
-{t:'자유 낙하',f:'물',c:'1-03-03',d:'중력만 받아 정지 상태에서 떨어지는 운동.',k:['질량과 관계없이 중력 가속도(약 9.8 m/s²)로 속력이 증가한다','수평으로 던진 물체는 수평 등속 + 연직 자유 낙하'],s:'수평으로 던진 물체는 수평 방향으로 [등속] 운동을 한다.',x:'물Ⅱ 역학적 상호작용: 포물선 운동, 원운동',r:['충격량']},
-{t:'충격량',f:'물',c:'1-03-04',d:'물체가 받은 힘과 그 힘이 작용한 시간의 곱. 운동량의 변화량과 같다.',k:['I = FΔt = Δp, 단위 N·s','같은 충격량이면 충돌 시간이 길수록 받는 힘이 작다: 에어백, 범퍼'],s:'충격량이 같을 때 충돌 [시간]이 길수록 물체가 받는 힘은 작아진다.',x:'물Ⅰ 역학과 에너지: 운동량 보존, 힘-시간 그래프 넓이',r:['자유 낙하']},
-{t:'효소',f:'생',c:'1-03-05',d:'생명체에서 화학 반응을 빠르게 하는 생체 촉매.',k:['활성화 에너지를 낮춘다','기질 특이성이 있고, 온도와 pH의 영향을 받는다','반응 전후에 변하지 않아 반복해 쓰인다'],s:'효소는 반응의 [활성화 에너지]를 낮춰 반응 속도를 높인다.',x:'생Ⅱ 세포와 물질대사: 효소 저해제, 기질 농도와 반응 속도',r:['단백질','세포막']},
-{t:'세포막',f:'생',c:'1-03-05',d:'인지질 2중층과 막단백질로 된, 세포 안팎의 물질 출입을 조절하는 막.',k:['확산: 농도가 높은 곳에서 낮은 곳으로','삼투: 반투과성 막을 통해 물이 이동'],s:'세포막은 인지질 [2중층]과 막단백질로 이루어져 있다.',x:'생Ⅱ 세포와 물질대사: 능동 수송, 세포내 섭취',r:['효소']},
-{t:'전사',f:'생',c:'1-03-06',d:'DNA의 유전 정보가 RNA로 옮겨지는 과정.',k:['DNA → (전사) → RNA → (번역) → 단백질','염기 3개가 아미노산 1개를 지정한다'],s:'RNA의 정보에 따라 단백질이 합성되는 과정을 [번역]이라 한다.',x:'생Ⅱ 유전자의 발현: 유전부호, 유전자 발현 조절',r:['핵산','유전체 분석']},
-{t:'유전체 분석',f:'생',c:'1-03-06',d:'생물이 가진 유전 정보 전체(유전체)의 염기 서열을 읽고 해석하는 기술.',k:['질병 진단, 맞춤 의료, 종 분류에 쓰인다','빅데이터·인공지능 분석과 함께 쓰인다'],s:'한 생물이 가진 유전 정보 전체를 [유전체]라 한다.',x:'생Ⅱ 생명공학 기술: 유전자 재조합, PCR',r:['전사','빅데이터']},
-{t:'대멸종',f:'지',c:'2-01-01',d:'짧은 시간에 많은 생물 종이 한꺼번에 사라진 사건. 지질 시대를 나누는 기준이 된다.',k:['원인: 대륙 분포 변화, 대규모 화산 활동, 운석 충돌, 급격한 기후 변화','고생대 말 판게아 형성, 중생대 말 운석 충돌'],s:'지질 시대는 화석에 나타난 생물의 급격한 변화, 즉 [대멸종]을 기준으로 나눈다.',x:'지Ⅰ 지구의 역사: 지층의 상대 연령, 방사성 동위 원소 절대 연령',r:['판 구조론','자연선택']},
-{t:'자연선택',f:'생',c:'2-01-02',d:'환경에 유리한 변이를 가진 개체가 더 많이 살아남아 자손을 남기는 과정.',k:['개체가 노력으로 얻은 형질은 유전되지 않는다','예: 항생제 내성 세균, 핀치의 부리'],s:'같은 종 안의 개체 사이에 나타나는 형질 차이를 [변이]라 한다.',x:'생Ⅱ 생물의 진화와 다양성: 하디-바인베르크 평형, 종 분화',r:['대멸종','바이러스']},
-{t:'산화',f:'화',c:'2-01-03',d:'물질이 산소를 얻거나 전자를 잃는 반응. 환원과 항상 동시에 일어난다.',k:['환원: 산소를 잃거나 전자를 얻음','예: 광합성과 세포 호흡, 철의 제련과 부식, 연소'],s:'산화와 환원은 항상 [동시에] 일어난다.',x:'화Ⅰ 역동적인 화학 반응: 산화수, 산화제와 환원제',r:['이온 결합','중화 반응']},
-{t:'중화 반응',f:'화',c:'2-01-04',d:'산의 H⁺와 염기의 OH⁻가 만나 물이 되는 반응.',k:['H⁺ + OH⁻ → H₂O, 열이 발생한다','반응하지 않는 구경꾼 이온은 그대로 남는다','넣은 부피에 따른 이온 수 그래프가 단골'],s:'중화 반응에서 반응에 참여하지 않는 이온을 [구경꾼] 이온이라 한다.',x:'화Ⅰ 역동적인 화학 반응: 중화 적정, 몰 농도 계산',r:['산화','발열 반응']},
-{t:'발열 반응',f:'화',c:'2-01-05',d:'반응하면서 주위로 에너지를 내보내는 반응.',k:['예: 연소, 중화, 세포 호흡','흡열 반응: 광합성, 열분해, 냉각 팩'],s:'광합성은 빛에너지를 흡수하는 [흡열] 반응이다.',x:'화Ⅱ 반응엔탈피, 헤스 법칙',r:['중화 반응','핵융합']},
-{t:'생태계 평형',f:'생',c:'2-02-02',d:'생태계에서 생물의 종류와 개체 수가 비교적 일정하게 유지되는 상태.',k:['먹이 관계를 통해 일시적 변화가 다시 회복된다','먹이 그물이 복잡할수록 평형이 잘 유지된다','에너지는 상위 단계로 갈수록 줄어 생태 피라미드가 생긴다'],s:'먹이 그물이 [복잡]할수록 생태계 평형이 잘 유지된다.',x:'생Ⅰ 생태계와 상호작용: 개체군 생장 곡선, 군집 천이',r:['탄소 순환']},
-{t:'엘니뇨',f:'지',c:'2-02-03',d:'무역풍이 약해져 적도 부근 동태평양의 표층 수온이 평소보다 높아지는 현상.',k:['동태평양 용승 약화 → 수온 상승 → 강수 증가','라니냐는 반대로 무역풍이 강해진다'],s:'엘니뇨는 [무역풍]이 약해지면서 동태평양 수온이 높아지는 현상이다.',x:'지Ⅰ 대기와 해양의 상호작용: 워커 순환, 남방 진동',r:['지구 온난화']},
-{t:'지구 온난화',f:'지',c:'2-02-03',d:'온실 기체가 늘어 온실 효과가 강해지면서 지구 평균 기온이 오르는 현상.',k:['온실 효과 자체는 생명이 살 수 있는 온도를 유지해 준다','결과: 해수면 상승, 빙하 감소, 생물 분포 변화, 사막화 확대'],s:'대기 중 [온실 기체] 농도가 높아지면 지구 온난화가 일어난다.',x:'지Ⅰ 기후 변화: 지구 열수지, 기후 변화의 요인',r:['탄소 순환','엘니뇨']},
-{t:'핵융합',f:'물',c:'2-02-04',d:'가벼운 원자핵이 합쳐져 무거운 원자핵이 되며 에너지를 내는 반응.',k:['태양에서는 수소 원자핵이 융합해 헬륨이 된다','줄어든 질량만큼 에너지가 나온다'],s:'태양 에너지는 [수소] 원자핵이 융합해 헬륨이 되는 과정에서 생긴다.',x:'물Ⅰ 역학과 에너지: 질량-에너지 등가 E=mc²',r:['별의 진화','신재생 에너지']},
-{t:'전자기 유도',f:'물',c:'2-02-05',d:'코일 속을 지나는 자기장이 변할 때 코일에 유도 전류가 흐르는 현상.',k:['발전기의 원리','화력·수력·풍력·원자력 발전 모두 터빈으로 발전기를 돌린다','송전 시 전압을 높이면 전류가 줄어 손실(I²R)이 준다'],s:'발전기는 [전자기 유도]를 이용해 역학적 에너지를 전기 에너지로 바꾼다.',x:'물Ⅰ 물질과 전자기장: 패러데이 법칙, 렌츠 법칙',r:['에너지 효율']},
-{t:'에너지 효율',f:'물',c:'2-02-06',d:'공급한 에너지 중 유용하게 쓰인 에너지의 비율.',k:['효율(%) = 유용한 에너지 ÷ 공급한 에너지 × 100','에너지는 보존되지만, 전환될 때마다 일부가 쓰기 어려운 열로 흩어진다'],s:'에너지는 전환될 때마다 일부가 다시 쓰기 어려운 [열에너지]로 흩어진다.',x:'물Ⅰ 열역학: 열기관의 열효율',r:['전자기 유도','신재생 에너지']},
-{t:'신재생 에너지',f:'물',c:'2-02-06',d:'고갈되지 않거나 다시 쓸 수 있는 에너지. 태양광, 풍력, 수력, 지열, 조력, 수소 연료 전지 등.',k:['장점: 고갈 걱정이 적고 오염 물질이 적다','단점: 날씨·지형의 영향, 큰 초기 비용'],s:'태양 전지는 [반도체]를 이용해 빛에너지를 전기 에너지로 바꾼다.',r:['반도체','핵융합']},
-{t:'감염병 진단',f:'생',c:'2-03-01',d:'병원체의 유전 물질이나 단백질을 찾아 감염 여부를 확인하는 것.',k:['유전자 증폭 검사, 항원·항체 검사','역학 데이터로 확산 경로를 추적한다'],s:'감염병 진단에는 병원체의 [유전 물질]을 증폭해 찾는 방법이 쓰인다.',x:'생Ⅰ 항상성과 몸의 기능: 특이적·비특이적 방어 작용, 백신',r:['바이러스','빅데이터']},
-{t:'빅데이터',f:'공',c:'2-03-02',d:'양이 많고 빠르게 생성되며 형태가 다양한 데이터.',k:['센서 → 수집 → 분석(인공지능) → 의사 결정','장점: 예측과 맞춤 서비스 / 문제점: 개인정보, 데이터 편향'],s:'데이터가 [치우쳐] 있으면 양이 많아도 결론이 틀릴 수 있다.',r:['디지털 변환','인공지능']},
-{t:'인공지능',f:'공',c:'2-03-03',d:'데이터에서 규칙을 학습해 판단이나 예측을 하는 기술.',k:['과학 탐구에서 패턴 발견, 예측에 쓰인다','로봇·사물인터넷과 결합해 생활을 바꾼다','판단의 책임, 일자리 변화 같은 문제가 따른다'],s:'사물에 센서와 통신 기능을 넣어 서로 정보를 주고받게 하는 기술을 [사물인터넷]이라 한다.',r:['빅데이터','과학 윤리']},
-{t:'과학 윤리',f:'공',c:'2-03-04',d:'과학 연구와 기술 활용에서 지켜야 할 도덕적 기준.',k:['연구 윤리: 데이터 위조·변조, 표절 금지','쟁점에서는 근거가 과학적 사실인지 가치 판단인지 구별한다'],s:'과학 관련 쟁점에서는 근거가 과학적 사실인지 [가치 판단]인지 구별해야 한다.',r:['인공지능']}
-];
-const ESSAY=[
- {f:'물',c:'1-03-04',q:'자동차의 에어백이 탑승자를 보호하는 원리를 충격량과 힘의 관계를 이용해 서술하시오.',
-  r:[['충격량이 같다는 점',['충격량','운동량'],'충돌 전후 운동량 변화(충격량)는 에어백이 있든 없든 같다는 점을 써야 합니다.'],['충돌 시간이 늘어남',['시간'],'에어백이 충돌 시간을 길게 한다는 점이 핵심입니다.'],['받는 힘이 줄어듦',['힘','줄'],'그 결과 탑승자가 받는 평균 힘이 작아진다는 결론까지 이어 주세요.']],
-  m:'에어백이 있어도 탑승자의 운동량 변화량, 즉 충격량은 같다. 에어백은 충돌 시간을 길게 하므로, 충격량 = 힘 × 시간에 따라 탑승자가 받는 평균 힘이 작아진다.'},
- {f:'화',c:'2-01-04',q:'묽은 염산에 수산화 나트륨 수용액을 조금씩 넣을 때, 용액 속 Na⁺와 Cl⁻의 수는 각각 어떻게 변하는지 이유와 함께 서술하시오.',
-  r:[['구경꾼 이온이라는 점',['구경꾼','반응하지','참여하지'],'Na⁺와 Cl⁻는 반응에 참여하지 않는 구경꾼 이온이라는 점을 밝혀야 합니다.'],['Na⁺는 증가',['증가','늘어'],'넣어 주는 만큼 Na⁺는 계속 늘어난다는 점을 쓰세요.'],['Cl⁻는 일정',['일정','변하지','그대로'],'Cl⁻는 처음 양 그대로 유지된다는 점을 쓰세요.']],
-  m:'Na⁺와 Cl⁻는 중화 반응에 참여하지 않는 구경꾼 이온이다. 따라서 Cl⁻의 수는 처음 그대로 일정하고, Na⁺의 수는 넣어 준 수산화 나트륨 수용액의 양만큼 계속 증가한다.'},
- {f:'지',c:'2-02-03',q:'엘니뇨가 발생했을 때 적도 부근 동태평양에서 나타나는 변화를 무역풍, 용승, 수온을 포함해 서술하시오.',
-  r:[['무역풍 약화',['무역풍'],'출발점은 무역풍이 약해지는 것입니다.'],['용승 약화',['용승'],'동태평양의 용승이 약해진다는 연결 고리가 필요합니다.'],['수온 상승',['수온','높아','상승'],'결과로 표층 수온이 평소보다 높아진다는 점을 쓰세요.']],
-  m:'엘니뇨가 발생하면 무역풍이 약해져 동태평양에서 차가운 심층수가 올라오는 용승이 약해진다. 그 결과 동태평양 표층 수온이 평소보다 높아지고, 강수량이 늘어나는 등 기상이 변한다.'},
- {f:'생',c:'2-01-02',q:'항생제를 자주 사용하면 항생제 내성 세균의 비율이 높아지는 까닭을 자연선택으로 서술하시오.',
-  r:[['원래 있던 변이',['변이','원래','이미'],'내성은 항생제 때문에 생긴 것이 아니라, 원래 집단에 있던 변이라는 점이 핵심입니다.'],['내성균이 살아남음',['살아남','생존'],'항생제 환경에서 내성 세균이 더 많이 살아남는다는 점을 쓰세요.'],['자손에게 전달',['번식','자손','증식','퍼'],'살아남은 세균이 증식해 내성 비율이 높아진다는 결론까지 써야 합니다.']],
-  m:'세균 집단에는 원래 항생제에 내성을 가진 변이가 있다. 항생제를 쓰면 내성이 없는 세균은 죽고 내성 세균이 더 많이 살아남아 증식하므로, 집단에서 내성 세균의 비율이 높아진다.'}
-];
-const PAST={3:{t:'공통 원리형',u:'1-02-05, 1-03-06',k:'단위체의 반복 결합',s:'광물과 생체 분자의 그림을 나란히 제시하고, 두 물질이 공유하는 구조 원리를 묻는 구조.',h:'단백질의 단위체를 뉴클레오타이드로 바꿔 놓은 보기',l:'하'},
- 9:{t:'자료 해석형',u:'1-03-05',k:'효소와 온도',s:'온도에 따른 반응 속도 그래프에서 최적 온도와 고온에서의 변화를 해석하는 구조.',h:'고온에서 느려지는 이유를 기질 부족으로 설명한 보기',l:'중'},
- 17:{t:'연쇄 인과형',u:'1-03-02, 2-01-01',k:'판 이동 → 대멸종',s:'대륙 분포 변화부터 생물 변화까지 이어지는 고리 중 빈칸을 채우는 구조.',h:'화살표 하나의 방향을 거꾸로 둔 보기',l:'중'},
- 22:{t:'자료 해석형 + 공통 원리형',u:'2-01-04, 1-02-04',k:'중화와 이온',s:'부피에 따른 이온 수 그래프와 전기 전도성을 함께 묻는 구조.',h:'구경꾼 이온의 수가 줄어든다고 쓴 보기',l:'상'}};
-
-/* ---------- 도우미 ---------- */
+document.querySelectorAll('[data-brand]').forEach(e=>e.textContent=BRAND);document.title=BRAND+' 통합과학';
+const Q=window.Q25.data;
+const C=Q.concepts||[], STD=Q.standards||[], ES=Q.essays||[], PA=Q.past||[], GEN=Q.generators||[], SUBJ=Q.subjects||[];
+const F={물:'물리',화:'화학',생:'생명',지:'지구',공:'공통',실:'실험'};
+const UNITS=[['1-01','과학의 기초'],['1-02','물질과 규칙성'],['1-03','시스템과 상호작용'],['2-01','변화와 다양성'],['2-02','환경과 에너지'],['2-03','과학과 미래 사회']];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const fChip=f=>`<span class="chip f-${f}">${F[f]}</span>`;
-const stdName=c=>(STD.find(s=>s[0]===c)||[])[2]||'';
-const filterBar=(el,cur,on)=>{el.innerHTML=['전체','물','화','생','지','공'].map(k=>`<button type="button" data-f="${k}" aria-pressed="${k===cur}">${k==='전체'?'전체':F[k]}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)on(b.dataset.f);};};
+const byId=id=>C.find(c=>c.id===id);
+const stdName=c=>(STD.find(s=>s.code===c)||{}).title||'';
+
+/* ---------- 이 기기 저장 ---------- */
+let st={recent:[],bm:[],seen:[],cz:{ok:0,no:0,best:0}};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem('1q25-me')||'{}'));}catch(e){}
+const save=()=>{try{localStorage.setItem('1q25-me',JSON.stringify(st));}catch(e){}};
+
+/* ---------- 개념 자동 링크 ---------- */
+/* 용어와 별칭(aliases)이 본문에 나오면 그 개념으로 링크. 긴 말부터 찾고, 한 화면에서 개념당 한 번만 */
+const WORD=new Map();C.forEach(c=>[c.term,...(c.aliases||[])].forEach(w=>{if(!WORD.has(w))WORD.set(w,c);}));
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const words=[...WORD.keys()].sort((a,b)=>b.length-a.length);
+const termRe=new RegExp(words.map(t=>(t==='산화'?'(?<!이)':'')+reEsc(esc(t))).join('|'),'g');
+function linkify(text,self,used){
+  return esc(text).replace(termRe,m=>{const c=WORD.get(m.replace(/&amp;/g,'&'));if(!c||c.id===self||used.has(c.id))return m;used.add(c.id);return `<a class="lk" href="#c-${c.id}" title="${esc(c.term)}">${m}</a>`;});
+}
+const mentions=id=>C.filter(c=>{if(c.id===id)return false;const used=new Set();[c.def,...c.points].forEach(x=>linkify(x,c.id,used));return used.has(id);});
+
+/* ---------- 홈 ---------- */
+let subj='통합과학';
+function drawSubj(){
+  $('#subj').innerHTML=SUBJ.map(s=>`<button type="button" data-s="${esc(s.name)}" aria-pressed="${s.name===subj}"${s.ready?'':' disabled'}>${esc(s.name)}${s.ready?'':' <small>준비 중</small>'}</button>`).join('');
+}
+$('#subj').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b&&!b.disabled){subj=b.dataset.s;drawSubj();drawMap();}});
+const chip=c=>`<a href="#c-${c.id}" class="f-${c.field}${st.seen.includes(c.id)?' seen':''}"><i></i><span style="color:var(--ink)">${esc(c.term)}</span></a>`;
+function drawMap(){
+  const list=C.filter(c=>c.subject===subj);
+  if(subj==='통합과학'){
+    $('#map').innerHTML=UNITS.map(([u,n])=>{const cs=list.filter(c=>c.code.startsWith(u));const seen=cs.filter(c=>st.seen.includes(c.id)).length;
+      return `<div class="unit"><h3><span><span class="mute" style="font-size:14px">${u[0]==='1'?'통합과학1':'통합과학2'} · </span>${n}</span><small>${seen}/${cs.length} 읽음</small></h3><div class="cc">${cs.map(chip).join('')}</div></div>`;}).join('');
+  } else {
+    $('#map').innerHTML=`<div class="unit" style="grid-column:1/-1"><h3><span>${esc(subj)}</span><small>확장 샘플 ${list.length}개</small></h3><div class="cc">${list.map(chip).join('')}</div><p class="mute" style="font-size:14px;margin:12px 0 0">과탐·과탐실 확장 구조를 보여 주는 샘플입니다. 일반선택 과목은 같은 방식으로 파일 하나씩 추가됩니다.</p></div>`;
+  }
+}
+function drawSide(){
+  const day=Math.floor(Date.now()/864e5), t=C.filter(c=>c.subject==='통합과학')[day%C.filter(c=>c.subject==='통합과학').length];
+  $('#today').innerHTML=`<span class="mute" style="font-size:13px;font-weight:700">오늘의 개념</span><h3 style="font-size:24px;margin:6px 0">${esc(t.term)}</h3><p style="font-size:15px;margin:0 0 10px">${esc(t.def)}</p><a href="#c-${t.id}" style="font-weight:700">읽으러 가기 →</a>`;
+  const rec=st.recent.map(byId).filter(Boolean).slice(0,6);
+  const li=c=>`<li><a href="#c-${c.id}"><span>${esc(c.term)}</span><small class="f-${c.field}" style="font-weight:700">${F[c.field]}</small></a></li>`;
+  $('#recent').innerHTML=rec.length?rec.map(li).join(''):'<li class="mute" style="font-size:14px">아직 없어요. 지도에서 개념을 하나 눌러 보세요.</li>';
+  $('#recent2').innerHTML=$('#recent').innerHTML;
+  const bm=st.bm.map(byId).filter(Boolean);
+  $('#bm').innerHTML=bm.length?bm.map(li).join(''):'<li class="mute" style="font-size:14px">개념 화면의 ☆ 버튼으로 북마크할 수 있어요.</li>';
+  const m=`<div><b>${st.cz.ok}</b><span>맞힘</span></div><div><b>${st.cz.no}</b><span>틀림</span></div><div><b>${st.cz.best}</b><span>최고 연속</span></div>`;
+  $('#mini').innerHTML=m;$('#mini2').innerHTML=m;
+  $('#prog').innerHTML=UNITS.map(([u,n])=>{const cs=C.filter(c=>c.code.startsWith(u));const p=cs.length?Math.round(cs.filter(c=>st.seen.includes(c.id)).length/cs.length*100):0;return `<div style="font-size:14px;margin-bottom:8px">${n} <span class="mute">${p}%</span><div style="height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:4px"><i style="display:block;height:100%;width:${p}%;background:var(--ac)"></i></div></div>`;}).join('');
+}
+
+/* ---------- 자동완성 ---------- */
+const findC=q=>{q=q.trim();if(!q)return[];return C.filter(c=>c.term.includes(q)||c.code.includes(q)||stdName(c.code).includes(q)).concat(C.filter(c=>!c.term.includes(q)&&c.def.includes(q))).filter((c,i,a)=>a.indexOf(c)===i).slice(0,8);};
+let sIdx=-1;
+function drawSugg(){
+  const r=findC($('#hq').value);sIdx=-1;
+  $('#sugg').hidden=!r.length;
+  $('#sugg').innerHTML=r.map(c=>`<a href="#c-${c.id}" role="option"><span><b>${esc(c.term)}</b> <span class="mute" style="font-size:14px">${esc(c.def.slice(0,34))}…</span></span><small class="f-${c.field}">${F[c.field]} · ${c.code}</small></a>`).join('');
+}
+$('#hq').addEventListener('input',drawSugg);
+$('#hq').addEventListener('keydown',e=>{const a=[...$('#sugg').querySelectorAll('a')];if(!a.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sIdx=(sIdx+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a.forEach((x,i)=>x.classList.toggle('on',i===sIdx));}
+  if(e.key==='Escape')$('#sugg').hidden=true;});
+$('#hs').addEventListener('submit',e=>{e.preventDefault();const a=[...$('#sugg').querySelectorAll('a')];const r=findC($('#hq').value);
+  if(r.length){location.hash='c-'+(sIdx>=0?r[sIdx]:r[0]).id;}else{dQ=$('#hq').value;location.hash='dict';}});
+document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))$('#sugg').hidden=true;});
 
 /* ---------- 개념 사전 ---------- */
-let dF='전체',dQ='',dSel=0;
-function drawDict(){
-  filterBar($('#dfil'),dF,f=>{dF=f;drawDict();});
+let dF='전체',dQ='',cur=null;
+const fbar=(el,v,on)=>{el.innerHTML=['전체','물','화','생','지','공','실'].map(k=>`<button type="button" data-f="${k}" aria-pressed="${k===v}">${k==='전체'?'전체':F[k]}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)on(b.dataset.f);};};
+function drawList(){
+  fbar($('#dfil'),dF,f=>{dF=f;drawList();});
   const q=dQ.trim();
-  const list=D.map((d,i)=>[d,i]).filter(([d])=>(dF==='전체'||d.f===dF)&&(!q||d.t.includes(q)||d.d.includes(q)||d.c.includes(q)||stdName(d.c).includes(q)));
-  $('#dcount').textContent=`${list.length}개 용어`;
-  if(list.length&&!list.some(([,i])=>i===dSel)) dSel=list[0][1];
-  $('#dlist').innerHTML=list.map(([d,i])=>`<button type="button" role="listitem" data-i="${i}" aria-current="${i===dSel}"><span><b>${esc(d.t)}</b></span><small class="f-${d.f}">${F[d.f]} · ${d.c}</small></button>`).join('')||'<p class="mute" style="padding:16px">찾는 용어가 없습니다.</p>';
-  drawEntry(list.length?dSel:-1);
+  const list=C.filter(c=>(dF==='전체'||c.field===dF)&&(!q||c.term.includes(q)||c.def.includes(q)||c.code.includes(q)));
+  $('#dlist').innerHTML=list.map(c=>`<a href="#c-${c.id}"${c.id===cur?' aria-current="page"':''}><span><b>${esc(c.term)}</b></span><small class="f-${c.field}">${F[c.field]} · ${esc(c.code)}</small></a>`).join('')||'<p class="mute" style="padding:16px">찾는 용어가 없습니다.</p>';
 }
-function drawEntry(i){
-  if(i<0){$('#dview').innerHTML='<p class="mute">왼쪽 목록에서 용어를 고르세요.</p>';return;}
-  const d=D[i];
-  $('#dview').innerHTML=`<div class="row">${fChip(d.f)}<span class="chip">통합과학${d.c[0]} · ${d.c} ${esc(stdName(d.c))}</span></div>
-  <h2 style="margin-top:12px">${esc(d.t)}</h2><p class="def">${esc(d.d)}</p>
-  <h3>핵심</h3><ul>${d.k.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-  ${d.x?`<div class="deep"><b>심화 연결</b> · 기존 ${esc(d.x)}<br><span class="mute">출제 범위를 넘을 수 있어요. 개념 이해를 넓히는 참고용입니다.</span></div>`:''}
-  ${d.r?`<h3 style="margin-top:20px">함께 보면 좋은 개념</h3><div class="rel">${d.r.map(r=>`<button type="button" data-go="${esc(r)}">${esc(r)}</button>`).join('')}</div>`:''}
-  <div class="row" style="margin-top:20px"><a class="btn ghost" href="#cloze">이 영역 빈칸 풀기</a></div>`;
+function drawEntry(id){
+  const c=byId(id); if(!c){$('#dview').innerHTML='<p class="mute">왼쪽 목록이나 첫 화면 지도에서 개념을 고르세요.</p>';return;}
+  cur=id;
+  if(!st.seen.includes(id))st.seen.push(id);
+  st.recent=[id,...st.recent.filter(x=>x!==id)].slice(0,12);save();
+  const used=new Set();
+  const ment=mentions(id), rel=(c.related||[]).map(byId).filter(Boolean);
+  const isBm=st.bm.includes(id);
+  const unit=(UNITS.find(u=>c.code.startsWith(u[0]))||[])[1];
+  $('#dview').innerHTML=`<div class="row" style="justify-content:space-between"><div class="row"><span class="chip f-${c.field}">${F[c.field]}</span><span class="chip">${esc(c.subject)} · ${esc(c.code)} ${esc(stdName(c.code))}</span></div><button type="button" class="star" id="bmBtn" aria-pressed="${isBm}">${isBm?'★ 북마크됨':'☆ 북마크'}</button></div>
+  <h2>${esc(c.term)}</h2><p class="def">${linkify(c.def,id,used)}</p>
+  <h3>핵심</h3><ul>${c.points.map(p=>`<li>${linkify(p,id,used)}</li>`).join('')}</ul>
+  ${c.deep?`<div class="deep"><b>심화 연결</b> · 기존 ${esc(c.deep)}<br><span class="mute">출제 범위를 넘을 수 있어요. 이해를 넓히는 참고용입니다.</span></div>`:''}
+  ${rel.length?`<h3 style="margin-top:22px">이어서 읽기</h3><div class="back">${rel.map(r=>`<a href="#c-${r.id}"><span class="f-${r.field}" style="margin-right:6px">●</span>${esc(r.term)}</a>`).join('')}</div>`:''}
+  ${ment.length?`<h3 style="margin-top:22px">이 개념이 나오는 곳</h3><div class="back">${ment.map(r=>`<a href="#c-${r.id}">${esc(r.term)}</a>`).join('')}</div>`:''}
+  <div class="row" style="margin-top:22px"><button class="btn ghost" type="button" id="toCz">이 개념 빈칸 풀기</button></div>
+  <p class="crumbs"><a href="#home">홈</a> › ${esc(c.subject)}${unit?' › '+esc(unit):''} › ${esc(c.term)}</p>`;
+  $('#bmBtn').onclick=()=>{st.bm=st.bm.includes(id)?st.bm.filter(x=>x!==id):[id,...st.bm];save();drawEntry(id);};
+  $('#toCz').onclick=()=>{czOne=id;location.hash='cloze';};
+  drawList();
 }
-$('#dlist').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;dSel=+b.dataset.i;drawDict();});
-$('#dview').addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(!b)return;const i=D.findIndex(d=>d.t===b.dataset.go);if(i>=0){dSel=i;dF='전체';dQ='';$('#dq').value='';drawDict();}});
-$('#dq').addEventListener('input',e=>{dQ=e.target.value;drawDict();});
+$('#dq').addEventListener('input',e=>{dQ=e.target.value;drawList();});
 
 /* ---------- 빈칸 ---------- */
-let cF='전체',cCur=null,cAns='',cs={ok:0,no:0,st:0},cDone=false;
+let cF='전체',cCur=null,cAns='',cs={ok:0,no:0,st:0},cDone=false,czOne=null;
 function nextCloze(){
-  filterBar($('#cfil'),cF,f=>{cF=f;nextCloze();});
-  const pool=D.filter(d=>d.s&&(cF==='전체'||d.f===cF));
-  let d=pick(pool); if(pool.length>1) while(d===cCur) d=pick(pool);
-  cCur=d; cDone=false;
-  const m=d.s.match(/\[(.+?)\]/); cAns=m[1];
-  const parts=d.s.split(m[0]);
-  $('#cz').innerHTML=`${esc(parts[0])}<label for="cin" style="position:absolute;left:-9999px">빈칸 답</label><input id="cin" autocomplete="off" size="${Math.max(4,cAns.length+1)}">${esc(parts[1])}`;
-  $('#ctag').innerHTML=`${F[d.f]} · ${d.c} ${esc(d.t)}`;$('#ctag').className='chip f-'+d.f;
-  $('#cnum').textContent=`${pool.length}개 문장 중 무작위`;
+  fbar($('#cfil'),cF,f=>{cF=f;nextCloze();});
+  let d;
+  if(czOne){d=byId(czOne);czOne=null;}
+  else{const pool=C.filter(c=>c.blank&&(cF==='전체'||c.field===cF));d=pick(pool);if(pool.length>1)while(d===cCur)d=pick(pool);$('#cnum').textContent=`${pool.length}개 문장 중 무작위`;}
+  cCur=d;cDone=false;
+  const m=d.blank.match(/\[(.+?)\]/);cAns=m[1];const parts=d.blank.split(m[0]);
+  $('#cz').innerHTML=`${esc(parts[0])}<label for="cin" class="sr">빈칸 답</label><input id="cin" autocomplete="off" size="${Math.max(4,cAns.length+1)}">${esc(parts[1])}`;
+  $('#ctag').textContent=`${F[d.field]} · ${d.code} ${d.term} →`;$('#ctag').className='chip f-'+d.field;$('#ctag').href='#c-'+d.id;
   $('#cres').textContent='';
   const inp=$('#cin');inp.focus({preventScroll:true});
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();cDone?nextCloze():checkCloze();}});
 }
 const norm=s=>s.replace(/\s|[·:]/g,'').toLowerCase();
+function tally(ok){if(ok){cs.ok++;cs.st++;st.cz.ok++;st.cz.best=Math.max(st.cz.best,cs.st);}else{cs.no++;cs.st=0;st.cz.no++;}save();$('#sOk').textContent=cs.ok;$('#sNo').textContent=cs.no;$('#sSt').textContent=cs.st;}
 function checkCloze(){
-  if(cDone) return; const inp=$('#cin'); const v=inp.value; if(!v.trim()){ $('#cres').textContent='답을 입력하세요.'; return; }
-  cDone=true;
-  if(norm(v)===norm(cAns)){cs.ok++;cs.st++;inp.className='ok';$('#cres').textContent='정답입니다. Enter를 누르면 다음 문장으로 넘어갑니다.';}
-  else{cs.no++;cs.st=0;inp.className='no';$('#cres').textContent=`정답은 "${cAns}" 입니다.`;}
-  $('#sOk').textContent=cs.ok;$('#sNo').textContent=cs.no;$('#sSt').textContent=cs.st;
+  if(cDone)return;const inp=$('#cin'),v=inp.value;if(!v.trim()){$('#cres').textContent='답을 입력하세요.';return;}
+  cDone=true;const ok=norm(v)===norm(cAns);inp.className=ok?'ok':'no';
+  $('#cres').textContent=ok?'정답입니다. Enter를 누르면 다음 문장으로 넘어갑니다.':`정답은 "${cAns}" 입니다.`;tally(ok);
 }
 $('#cchk').onclick=checkCloze;$('#cnext').onclick=nextCloze;
-$('#cshow').onclick=()=>{if(!cDone){$('#cin').value=cAns;cDone=true;cs.st=0;$('#sSt').textContent=0;$('#cres').textContent=`정답: ${cAns}`;}};
+$('#cshow').onclick=()=>{if(!cDone){$('#cin').value=cAns;cDone=true;tally(false);$('#cres').textContent=`정답: ${cAns}`;}};
 
 /* ---------- 서술형 ---------- */
-$('#eq').innerHTML=ESSAY.map((e,i)=>`<option value="${i}">${F[e.f]} · ${e.c} ${stdName(e.c)}</option>`).join('');
-function drawEssay(){const e=ESSAY[+$('#eq').value];$('#etag').innerHTML=`${F[e.f]} · ${e.c}`;$('#etag').className='chip f-'+e.f;$('#eprompt').textContent=e.q;$('#ea').value='';$('#efb').innerHTML='<h3>첨삭 결과</h3><p class="mute">답안을 쓰고 첨삭 받기를 누르면 여기에 결과가 나옵니다.</p>';}
+$('#eq').innerHTML=ES.map((e,i)=>`<option value="${i}">${F[e.field]} · ${e.code} ${esc(stdName(e.code))}</option>`).join('');
+const blankFb='<h3>첨삭 결과</h3><p class="mute">답안을 쓰고 첨삭 받기를 누르면 여기에 결과가 나옵니다.</p>';
+function drawEssay(){const e=ES[+$('#eq').value];$('#etag').textContent=`${F[e.field]} · ${e.code}`;$('#etag').className='chip f-'+e.field;$('#eprompt').textContent=e.question;$('#ea').value='';$('#efb').innerHTML=blankFb;}
 $('#eq').onchange=drawEssay;
-$('#ego').onclick=()=>{
-  const e=ESSAY[+$('#eq').value], a=$('#ea').value;
+$('#ego').onclick=()=>{const e=ES[+$('#eq').value],a=$('#ea').value;
   if(a.trim().length<10){$('#efb').innerHTML='<h3>첨삭 결과</h3><p>답안이 너무 짧아요. 두세 문장으로 써 보세요.</p>';return;}
-  const hits=e.r.map(r=>r[1].some(k=>a.includes(k)));
-  const n=hits.filter(Boolean).length, sc=Math.round(n/e.r.length*10);
-  $('#efb').innerHTML=`<h3>첨삭 결과</h3><div class="gauge"><b>${sc}</b><span class="mute">/ 10점 (채점 요소 ${n}/${e.r.length})</span></div>
-  <ul class="crit">${e.r.map((r,i)=>`<li class="${hits[i]?'hit':''}"><span>${hits[i]?'✓':'✗'}</span><span><b>${esc(r[0])}</b><br>${hits[i]?'답안에 들어 있어요.':esc(r[2])}</span></li>`).join('')}</ul>
-  <p class="mute" style="font-size:13px;margin:12px 0 0">핵심어가 들어갔는지만 보는 시제품 채점입니다. 문장이 논리적으로 이어지는지는 직접 확인하세요.</p>`;
-};
-$('#emodel').onclick=()=>{const e=ESSAY[+$('#eq').value];$('#efb').insertAdjacentHTML('beforeend',`<div class="deep" style="margin-top:14px"><b>모범 답안</b><br>${esc(e.m)}</div>`);};
+  const hits=e.rubric.map(r=>r[1].some(k=>a.includes(k))),n=hits.filter(Boolean).length,sc=Math.round(n/e.rubric.length*10);
+  $('#efb').innerHTML=`<h3>첨삭 결과</h3><div class="gauge"><b>${sc}</b><span class="mute">/ 10점 (채점 요소 ${n}/${e.rubric.length})</span></div><ul class="crit">${e.rubric.map((r,i)=>`<li class="${hits[i]?'hit':''}"><span>${hits[i]?'✓':'✗'}</span><span><b>${esc(r[0])}</b><br>${hits[i]?'답안에 들어 있어요.':esc(r[2])}</span></li>`).join('')}</ul><p class="mute" style="font-size:13px;margin:12px 0 0">핵심어가 들어갔는지만 보는 시제품 채점입니다.</p>`;};
+$('#emodel').onclick=()=>{const e=ES[+$('#eq').value];$('#efb').insertAdjacentHTML('beforeend',`<div class="deep" style="margin-top:14px"><b>모범 답안</b><br>${esc(e.model)}</div>`);};
 
 /* ---------- 기출 ---------- */
-let pSel=3;
+let pSel=(PA[0]||{}).no||1;
 function drawPast(){
-  $('#g25').innerHTML=Array.from({length:25},(_,i)=>i+1).map(n=>`<button type="button" data-n="${n}" class="${PAST[n]?'has':''}" aria-current="${n===pSel}" aria-label="${n}번">${n}</button>`).join('');
-  const p=PAST[pSel];
-  $('#sol').innerHTML=p?`<div class="row" style="justify-content:space-between"><h3 style="margin:0">2025.4. 예시문항 ${pSel}번</h3><span class="chip">견본 해설</span></div>
-   <dl style="margin-top:16px"><dt>유형</dt><dd>${esc(p.t)}</dd><dt>성취기준</dt><dd>${esc(p.u)}</dd><dt>핵심 개념</dt><dd>${esc(p.k)}</dd><dt>구조 요약</dt><dd>${esc(p.s)}</dd><dt>함정 보기</dt><dd>${esc(p.h)}</dd><dt>체감 난이도</dt><dd>${esc(p.l)}</dd></dl>`
-   :`<h3>${pSel}번</h3><p class="mute">아직 해설이 없습니다. 담당자가 양식(유형, 성취기준, 핵심 개념, 구조 요약, 함정 보기, 난이도)에 맞춰 채울 칸입니다.</p>`;
+  const has=n=>PA.find(p=>p.no===n);
+  $('#g25').innerHTML=Array.from({length:25},(_,i)=>i+1).map(n=>`<button type="button" data-n="${n}" class="${has(n)?'has':''}" aria-current="${n===pSel}" aria-label="${n}번">${n}</button>`).join('');
+  const p=has(pSel);
+  $('#sol').innerHTML=p?`<div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(p.exam)} ${p.no}번</h3>${p.sample?'<span class="chip">견본 해설</span>':''}</div><dl style="margin-top:16px"><dt>유형</dt><dd>${esc(p.type)}</dd><dt>성취기준</dt><dd>${esc(p.codes)}</dd><dt>핵심 개념</dt><dd>${esc(p.key)}</dd><dt>구조 요약</dt><dd>${esc(p.summary)}</dd><dt>함정 보기</dt><dd>${esc(p.trap)}</dd><dt>체감 난이도</dt><dd>${esc(p.level)}</dd></dl>`
+   :`<h3>${pSel}번</h3><p class="mute">아직 해설이 없습니다. content/past.js에 같은 양식으로 추가하면 이 칸이 채워집니다.</p>`;
 }
 $('#g25').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(b){pSel=+b.dataset.n;drawPast();}});
 
-/* ---------- 문제 생성기 ---------- */
-const GEN={
- impulse:{n:'물리 · 충격량 (1-03-04)',f:(lv)=>{const m=rnd(1,5)*(lv>1?2:1),v=rnd(2,10),t1=pick([0.02,0.05,0.1]),k=pick([5,10,20]),t2=+(t1*k).toFixed(2);const I=m*v,F1=Math.round(I/t1);
-  return {q:`질량 ${m} kg인 수레가 ${v} m/s로 달리다 벽에 부딪혀 멈췄다. (가)는 딱딱한 벽에 ${t1}초, (나)는 완충 벽에 ${t2}초 동안 부딪혔다. 옳은 것은?`,data:`운동량 변화량 = 질량 × 속력 변화 &nbsp;·&nbsp; 평균 힘 = 충격량 ÷ 충돌 시간`,
-   o:[`두 수레가 받은 충격량은 ${I} N·s로 같고, (가)가 받은 평균 힘은 (나)의 ${k}배이다.`,`(나)가 받은 충격량이 (가)의 1/${k}이다.`,`(가)가 받은 평균 힘은 ${I} N이다.`],a:0,
-   e:`두 수레 모두 ${m} kg × ${v} m/s = ${I} kg·m/s의 운동량을 잃었으므로 충격량은 ${I} N·s로 같습니다. (가)의 평균 힘은 ${I} ÷ ${t1} = ${F1} N이고, 충돌 시간이 ${k}배 짧으니 힘은 ${k}배 큽니다.`};}},
- eff:{n:'물리 · 에너지 효율 (2-02-06)',f:(lv)=>{const inp=rnd(4,20)*100,pct=pick([20,25,30,40,45,60]),use=inp*pct/100;const heat=inp-use;
-  return {q:`어떤 발전 장치에 ${inp} J의 에너지를 공급했더니 ${use} J이 전기 에너지로 바뀌었다. ${lv>1?'나머지가 모두 열로 흩어졌다면, 효율과 열로 흩어진 에너지는?':'이 장치의 에너지 효율은?'}`,data:`효율(%) = 유용한 에너지 ÷ 공급한 에너지 × 100`,
-   o:lv>1?[`효율 ${pct}%, 열 ${heat} J`,`효율 ${100-pct}%, 열 ${use} J`,`효율 ${pct}%, 열 ${inp} J`]:[`${pct}%`,`${100-pct}%`,`${Math.round(use/inp*1000)/10*2}%`],a:0,
-   e:`${use} ÷ ${inp} × 100 = ${pct}%입니다.${lv>1?` 에너지는 보존되므로 열로 흩어진 에너지는 ${inp} − ${use} = ${heat} J입니다.`:''}`};}},
- neut:{n:'화학 · 중화 이온 수 (2-01-04)',f:(lv)=>{const h=rnd(2,6)*2,add=rnd(1,h+4);const left=Math.max(h-add,0),oh=Math.max(add-h,0);
-  const ions=[['H⁺',left],['Cl⁻',h],['Na⁺',add],['OH⁻',oh]];const [nm,val]=pick(lv>1?ions:ions.slice(0,3));
-  const wrong=[...new Set([h,add,Math.abs(h-add),0,h+add].filter(x=>x!==val))].slice(0,2);const opts=[val,...wrong].sort(()=>Math.random()-.5);
-  return {q:`H⁺ ${h}개와 Cl⁻ ${h}개가 들어 있는 묽은 염산에, Na⁺와 OH⁻를 각각 ${add}개씩 포함한 수산화 나트륨 수용액을 넣었다. 반응이 끝난 뒤 용액 속 ${nm}의 수는?`,data:`H⁺ + OH⁻ → H₂O &nbsp;·&nbsp; Na⁺와 Cl⁻는 구경꾼 이온`,
-   o:opts.map(x=>`${x}개`),a:opts.indexOf(val),
-   e:`H⁺와 OH⁻는 1:1로 반응해 물이 됩니다. 반응 후 H⁺ ${left}개, OH⁻ ${oh}개가 남고, 구경꾼 이온인 Cl⁻는 ${h}개, Na⁺는 ${add}개 그대로입니다. 따라서 ${nm}는 ${val}개입니다.`};}},
- fall:{n:'물리 · 수평으로 던진 운동 (1-03-03)',f:(lv)=>{const t=rnd(1,4),v=rnd(2,8)*(lv>1?2:1);const x=v*t,y=Math.round(0.5*10*t*t);
-  return {q:`높은 곳에서 물체를 수평 방향으로 ${v} m/s로 던졌더니 ${t}초 뒤 땅에 닿았다. 중력 가속도를 10 m/s²로 하고 공기 저항을 무시할 때 옳은 것은?`,data:`수평: 등속 운동 &nbsp;·&nbsp; 연직: 자유 낙하 (h = ½gt²)`,
-   o:[`수평 이동 거리 ${x} m, 떨어진 높이 ${y} m`,`수평 이동 거리 ${x*2} m, 떨어진 높이 ${y} m`,`수평 이동 거리 ${x} m, 떨어진 높이 ${y*2} m`],a:0,
-   e:`수평 방향은 등속이므로 ${v} × ${t} = ${x} m, 연직 방향은 자유 낙하이므로 ½ × 10 × ${t}² = ${y} m입니다. 같은 높이에서 가만히 놓은 물체도 ${t}초 뒤 땅에 닿습니다.`};}}
-};
-$('#gtype').innerHTML=Object.entries(GEN).map(([k,g])=>`<option value="${k}">${g.n}</option>`).join('');
+/* ---------- 생성기 ---------- */
+$('#gtype').innerHTML=GEN.map((g,i)=>`<option value="${i}">${esc(g.name)}</option>`).join('');
 let gCur=null;
-function makeQ(){
-  const g=GEN[$('#gtype').value],p=g.f(+$('#glv').value);gCur=p;
+function makeQ(){const g=GEN[+$('#gtype').value],p=g.make(+$('#glv').value);gCur=p;const c=byId(g.concept);
   $('#gq').className='gq';
-  $('#gq').innerHTML=`<span class="chip">${g.n} · ${$('#glv').selectedOptions[0].text}</span><p style="font-size:18px;font-weight:500;margin:12px 0 0">${p.q}</p><div class="data">${p.data}</div>
-  <div class="opts">${p.o.map((o,j)=>`<button type="button" data-o="${j}">${'①②③'[j]} ${o}</button>`).join('')}</div><div class="exp" aria-live="polite"><b>해설</b> ${p.e}</div>`;
-}
+  $('#gq').innerHTML=`<span class="chip">${esc(g.name)} · ${$('#glv').selectedOptions[0].text}</span><p style="font-size:18px;font-weight:500;margin:12px 0 0">${esc(p.q)}</p><div class="data">${esc(p.data)}</div><div class="opts">${p.options.map((o,j)=>`<button type="button" data-o="${j}">${'①②③④'[j]} ${esc(o)}</button>`).join('')}</div><div class="exp" aria-live="polite"><b>해설</b> ${esc(p.explain)}${c?` <a class="lk" href="#c-${c.id}">${esc(c.term)} 개념 보기</a>`:''}</div>`;}
 $('#gform').addEventListener('submit',e=>{e.preventDefault();makeQ();});
-$('#gq').addEventListener('click',e=>{const b=e.target.closest('button[data-o]');if(!b||!gCur)return;$('#gq').querySelectorAll('button[data-o]').forEach((x,j)=>{x.classList.remove('ok','no');if(j===gCur.a)x.classList.add('ok');});if(+b.dataset.o!==gCur.a)b.classList.add('no');$('#gq').classList.add('done');});
+$('#gq').addEventListener('click',e=>{const b=e.target.closest('button[data-o]');if(!b||!gCur)return;$('#gq').querySelectorAll('button[data-o]').forEach((x,j)=>{x.classList.remove('ok','no');if(j===gCur.answer)x.classList.add('ok');});if(+b.dataset.o!==gCur.answer)b.classList.add('no');$('#gq').classList.add('done');});
 
 /* ---------- 출제 범위 ---------- */
-$('#scopeg').innerHTML=['물','화','생','지','공'].map(f=>`<div class="sbox ${f}"><h3 class="f-${f}">${f==='공'?'공통 (측정·정보·미래 사회)':F[f]+(f==='생'||f==='지'?'과학':'')}</h3><ul>${STD.filter(s=>s[1]===f).map(s=>`<li><code>${s[0]}</code><span>${s[2]}<span class="from">← ${s[3]}</span></span></li>`).join('')}</ul></div>`).join('');
+$('#scopeg').innerHTML=['물','화','생','지','공'].map(f=>`<div class="sb ${f}"><h3 class="f-${f}">${{물:'물리',화:'화학',생:'생명과학',지:'지구과학',공:'공통 (측정·정보·미래 사회)'}[f]}</h3><ul>${STD.filter(s=>s.field===f).map(s=>{const cs=C.filter(c=>c.code===s.code);return `<li><code>${s.code}</code><span>${esc(s.title)}<span class="from">← ${esc(s.from)}</span>${cs.length?`<span class="back" style="margin-top:4px">${cs.map(c=>`<a href="#c-${c.id}" style="min-height:32px;font-size:13px">${esc(c.term)}</a>`).join('')}</span>`:''}</span></li>`;}).join('')}</ul></div>`).join('');
 
-/* ---------- 홈 검색, 강조색 ---------- */
-const goDict=q=>{dQ=q;dF='전체';$('#dq').value=q;location.hash='dict';drawDict();};
-$('#homeSearch').addEventListener('submit',e=>{e.preventDefault();goDict($('#hq').value);});
-document.querySelector('.pop').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b)goDict(b.dataset.s);});
+/* ---------- 로그인 시안, 기록 지우기, 강조색 ---------- */
+const dlg=$('#login');
+$('#loginBtn').onclick=()=>{if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');};
+$('#lgX').onclick=()=>dlg.close();
+$('#lgForm').addEventListener('submit',e=>{e.preventDefault();$('#lgMsg').textContent='아직 로그인할 수 없어요. 회원 기능은 서버 연결 후 열립니다. 입력한 내용은 어디에도 전송되지 않았습니다.';});
+document.querySelectorAll('.lgSoc').forEach(b=>b.onclick=()=>{$('#lgMsg').textContent='소셜 로그인도 서버 연결 후 열립니다. 지금은 시제품 화면입니다.';});
+$('#reset').onclick=()=>{st={recent:[],bm:[],seen:[],cz:{ok:0,no:0,best:0}};save();drawSide();drawMap();};
 const sw=[...document.querySelectorAll('.sw button')];
 function setAc(b){const r=document.documentElement.style;r.setProperty('--ac',b.dataset.ac);r.setProperty('--ac-ink',`light-dark(${b.dataset.ink},${b.dataset.ac})`);r.setProperty('--ac-bg',`light-dark(${b.dataset.bgc},color-mix(in srgb,${b.dataset.ac} 14%,#0e120c))`);sw.forEach(x=>x.setAttribute('aria-pressed',x===b));try{localStorage.setItem('1q25-ac',b.dataset.ac);}catch(e){}}
 sw.forEach(b=>b.onclick=()=>setAc(b));
@@ -474,15 +468,20 @@ try{const s=localStorage.getItem('1q25-ac');const b=sw.find(x=>x.dataset.ac===s)
 /* ---------- 라우팅 ---------- */
 const views=[...document.querySelectorAll('.view')];
 function route(){
-  let v=(location.hash||'#home').slice(1); if(!views.some(x=>x.dataset.view===v)) v='home';
+  let h=(location.hash||'#home').slice(1),v=h;
+  if(h.startsWith('c-')){v='dict';drawEntry(h.slice(2));}
+  else if(h==='dict'){drawList();if(!cur)drawEntry(null);}
+  else if(!views.some(x=>x.dataset.view===h))v='home';
+  if(v==='home'){drawMap();drawSide();}
+  if(v==='me')drawSide();
+  if(v==='cloze'&&(!cCur||czOne))nextCloze();
+  if(v==='gen'&&!gCur)makeQ();
   views.forEach(x=>x.hidden=x.dataset.view!==v);
   document.querySelectorAll('nav.main a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
-  if(v==='cloze'&&!cCur) nextCloze();
-  if(v==='gen'&&!gCur) makeQ();
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
-drawDict(); drawEssay(); drawPast(); route();
+drawSubj();drawList();drawEssay();drawPast();route();
 }
 </script>
 </body>
