@@ -1,0 +1,15 @@
+{
+  "name": "tonggwa-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "2028 수능 통합과학 공부의 A to Z",
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}
