@@ -14,6 +14,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const byId = id => C.find(c => c.id === id);
 const stdName = c => (STD.find(s => s.code === c) || {}).title || '';
+const subjOf = n => SUBJ.find(s => s.name === n) || {};
+const unitsOf = n => subjOf(n).units || [];
 const unitOf = c => { const s = SUBJ.find(x => x.name === c.subject); const u = s && s.units && s.units.find(u => c.code.startsWith(u[0])); return u ? u[1] : (c.unit || ''); };
 
 /* ================= 저장: 이 기기 + (로그인 시) Supabase ================= */
@@ -163,10 +165,11 @@ const mentions = id => C.filter(c => { if (c.id === id) return false; const used
 /* ================= 첫 화면 ================= */
 let subj = (SUBJ.find(s => s.ready) || { name: '통합과학' }).name;
 function drawSubj() {
-  $('#subj').innerHTML = SUBJ.map(s => `<button type="button" data-s="${esc(s.name)}" aria-pressed="${s.name === subj}"${s.ready ? '' : ' disabled'}>${esc(s.name)}${s.ready ? '' : ' <small>준비 중</small>'}</button>`).join('');
+  $('#subj').innerHTML = uniq(SUBJ.map(s => s.group || '')).map(g => `<div class="sg"><span>${esc(g)}</span><div>${SUBJ.filter(s => (s.group || '') === g).map(s =>
+    `<button type="button" class="b-${s.field || '공'}" data-s="${esc(s.name)}" aria-pressed="${s.name === subj}"${s.ready ? '' : ' disabled'}>${esc(s.name)}${s.ready ? '' : ' <small>준비 중</small>'}</button>`).join('')}</div></div>`).join('');
 }
 $('#subj').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (b && !b.disabled) { subj = b.dataset.s; drawSubj(); drawMap(); } });
-const chip = c => `<a href="#c-${c.id}" class="f-${c.field}${st.seen.includes(c.id) ? ' seen' : ''}"><i></i><span style="color:var(--ink)">${esc(c.term)}</span></a>`;
+const chip = c => `<a href="#c-${c.id}" class="b-${c.field} f-${c.field}${st.seen.includes(c.id) ? ' seen' : ''}"><i></i><span style="color:var(--ink)">${esc(c.term)}</span></a>`;
 function drawMap() {
   const s = SUBJ.find(x => x.name === subj) || {};
   const list = C.filter(c => c.subject === subj);
@@ -212,7 +215,7 @@ document.addEventListener('click', e => { if (!e.target.closest('.sbox')) $('#su
 
 /* ================= 개념 사전 ================= */
 let dF = '전체', dQ = '', cur = null;
-const fbar = (el, v, on, extra) => { el.innerHTML = ['전체', '물', '화', '생', '지', '공', '실', ...(extra || [])].map(k => `<button type="button" data-f="${k}" aria-pressed="${k === v}">${F[k] || k}</button>`).join(''); el.onclick = e => { const b = e.target.closest('button'); if (b) on(b.dataset.f); }; };
+const fbar = (el, v, on, keys) => { el.innerHTML = (keys || ['전체', '물', '화', '생', '지', '공', '실']).map(k => `<button type="button" data-f="${k}" aria-pressed="${k === v}">${F[k] || k}</button>`).join(''); el.onclick = e => { const b = e.target.closest('button'); if (b) on(b.dataset.f); }; };
 function drawList() {
   fbar($('#dfil'), dF, f => { dF = f; drawList(); });
   const q = dQ.trim();
@@ -244,26 +247,44 @@ $('#dq').addEventListener('input', e => { dQ = e.target.value; drawList(); });
 
 /* ================= 빈칸 ================= */
 let cF = '전체', cCur = null, cAns = '', cs = { ok: 0, no: 0, st: 0 }, cDone = false, czOne = null;
-function clozePool() { return C.filter(c => c.blank && (cF === '전체' || (cF === '오답' ? st.wrong.includes(c.id) : c.field === cF))); }
+function clozePool() {
+  let base = (track === '수능' ? C.filter(c => c.subject === '통합과학') : C.filter(c => c.subject === nSubj && (!nUnit || c.code.startsWith(nUnit)))).filter(c => c.blank);
+  if (cF === '오답') return base.filter(c => st.wrong.includes(c.id));
+  if (cF !== '전체') return base.filter(c => c.field === cF);
+  return base;
+}
 function nextCloze() {
-  fbar($('#cfil'), cF, f => { cF = f; nextCloze(); }, ['오답']);
+  fbar($('#cfil'), cF, f => { cF = f; cCur = null; nextCloze(); }, track === '수능' ? ['전체', '물', '화', '생', '지', '공', '오답'] : ['전체', '오답']);
   let d;
   if (czOne) { d = byId(czOne); czOne = null; $('#cnum').textContent = '고른 개념'; }
   else {
     const pool = clozePool();
-    if (!pool.length) { $('#cz').innerHTML = `<span class="mute">${cF === '오답' ? '틀린 문장이 없어요. 잘하고 있어요!' : '이 영역에는 아직 빈칸 문장이 없어요.'}</span>`; $('#ctag').textContent = ''; $('#cnum').textContent = ''; cCur = null; cDone = true; return; }
+    if (!pool.length) { $('#cz').innerHTML = `<span class="mute">${cF === '오답' ? '틀린 문장이 없어요. 잘하고 있어요!' : '여기에는 아직 빈칸 문장이 없어요. 콘텐츠를 준비하고 있습니다.'}</span>`; $('#ctag').textContent = ''; $('#cnum').textContent = ''; cCur = null; cDone = true; return; }
     d = pick(pool); if (pool.length > 1) while (d === cCur) d = pick(pool);
     $('#cnum').textContent = cF === '오답' ? `오답 ${pool.length}개 중` : `${pool.length}개 문장 중 무작위`;
   }
   cCur = d; cDone = false;
-  const m = d.blank.match(/\[(.+?)\]/); cAns = m[1]; const parts = d.blank.split(m[0]);
-  $('#cz').innerHTML = `${esc(parts[0])}<label for="cin" class="sr">빈칸 답</label><input id="cin" autocomplete="off" size="${Math.max(4, cAns.length + 1)}">${esc(parts[1])}`;
+  const m = d.blank.match(/\[(.+?)\]/); cAns = m[1].split('|').map(x => x.trim()); const parts = d.blank.split(m[0]);
+  $('#cz').innerHTML = `${esc(parts[0])}<label for="cin" class="sr">빈칸 답</label><input id="cin" autocomplete="off" size="${Math.max(4, cAns[0].length + 1)}">${esc(parts[1])}`;
   $('#ctag').textContent = `${F[d.field]} · ${d.code} ${d.term} →`; $('#ctag').className = 'chip f-' + d.field; $('#ctag').href = '#c-' + d.id;
   $('#cres').textContent = '';
   const inp = $('#cin'); inp.focus({ preventScroll: true });
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); cDone ? nextCloze() : checkCloze(); } });
 }
-const norm = s => s.replace(/\s|[·:]/g, '').toLowerCase();
+/* 유사 답 인정: 띄어쓰기·기호 무시, 정답을 포함하거나 자모 단위로 80% 이상 같으면 맞음 (숫자가 든 답은 정확히) */
+const norm = s => s.normalize('NFC').toLowerCase().replace(/[\s·:,.()\-'"`~]/g, '');
+function jamo(s) { const o = []; for (const ch of s) { const c = ch.charCodeAt(0); if (c >= 0xAC00 && c <= 0xD7A3) { const i = c - 0xAC00; o.push('c' + Math.floor(i / 588), 'v' + Math.floor(i % 588 / 28)); if (i % 28) o.push('j' + (i % 28)); } else o.push(ch); } return o; }
+function lev(a, b) { let p = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; } return p[b.length]; }
+function judge(input, answers) {
+  const n = norm(input); if (!n) return 'empty'; let best = 'no';
+  for (const a0 of answers) {
+    const a = norm(a0); if (n === a) return 'exact';
+    if (/\d/.test(a) || a.length < 2) continue;
+    if (n.length >= 2 && (n.includes(a) || (a.includes(n) && n.length / a.length >= 0.6))) best = 'near';
+    const ja = jamo(a), jn = jamo(n); if (1 - lev(ja, jn) / Math.max(ja.length, jn.length) >= 0.8) best = 'near';
+  }
+  return best;
+}
 function tally(ok) {
   if (ok) { cs.ok++; cs.st++; st.cz.ok++; st.cz.best = Math.max(st.cz.best, cs.st); st.wrong = st.wrong.filter(x => x !== cCur.id); }
   else { cs.no++; cs.st = 0; st.cz.no++; if (!st.wrong.includes(cCur.id)) st.wrong.push(cCur.id); }
@@ -271,16 +292,23 @@ function tally(ok) {
 }
 function checkCloze() {
   if (cDone || !cCur) return; const inp = $('#cin'), v = inp.value; if (!v.trim()) { $('#cres').textContent = '답을 입력하세요.'; return; }
-  cDone = true; const ok = norm(v) === norm(cAns); inp.className = ok ? 'ok' : 'no';
-  $('#cres').textContent = ok ? '정답입니다. Enter를 누르면 다음 문장으로 넘어갑니다.' : `정답은 "${cAns}" 입니다. 오답에 모아 둘게요.`; tally(ok);
+  cDone = true; const r = judge(v, cAns), ok = r !== 'no'; inp.className = ok ? 'ok' : 'no';
+  $('#cres').className = r === 'near' ? 'near' : '';
+  $('#cres').textContent = r === 'exact' ? '정답입니다. Enter를 누르면 다음 문장으로 넘어갑니다.' : r === 'near' ? `거의 맞았어요, 정답으로 인정할게요. 정확한 표현은 "${cAns[0]}"입니다.` : `정답은 "${cAns[0]}" 입니다. 오답에 모아 둘게요.`; tally(ok);
 }
 $('#cchk').onclick = checkCloze; $('#cnext').onclick = nextCloze;
-$('#cshow').onclick = () => { if (!cDone && cCur) { $('#cin').value = cAns; cDone = true; tally(false); $('#cres').textContent = `정답: ${cAns}`; } };
+$('#cshow').onclick = () => { if (!cDone && cCur) { $('#cin').value = cAns[0]; cDone = true; tally(false); $('#cres').textContent = `정답: ${cAns.join(' 또는 ')}`; } };
 
 /* ================= 서술형 ================= */
-$('#eq').innerHTML = ES.map((e, i) => `<option value="${i}">${F[e.field]} · ${esc(e.code)} ${esc(stdName(e.code))}</option>`).join('');
+const essayPool = () => ES.map((e, i) => [e, i]).filter(([e]) => (e.subject || '통합과학') === (track === '수능' ? '통합과학' : nSubj));
+function drawEssayList() {
+  const pool = essayPool();
+  $('#eq').innerHTML = pool.map(([e, i]) => `<option value="${i}">${esc(e.subject || '통합과학')} · ${F[e.field]} · ${esc(e.code)} ${esc(stdName(e.code) || unitName(e))}</option>`).join('') || '<option value="">이 과목 서술형은 준비 중입니다</option>';
+  drawEssay();
+}
+const unitName = c => { const u = unitsOf(c.subject || '통합과학').find(u => c.code.startsWith(u[0])); return u ? u[1] : ''; };
 const blankFb = '<h3>첨삭 결과</h3><p class="mute">답안을 쓰고 채점 버튼을 누르면 여기에 결과가 나옵니다.</p>';
-function drawEssay() { const e = ES[+$('#eq').value]; if (!e) return; $('#etag').textContent = `${F[e.field]} · ${e.code}`; $('#etag').className = 'chip f-' + e.field; $('#eprompt').textContent = e.question; $('#ea').value = ''; $('#ecount').textContent = ''; $('#efb').innerHTML = blankFb; }
+function drawEssay() { const e = ES[$('#eq').value === '' ? -1 : +$('#eq').value]; ['#ego', '#eai', '#emodel'].forEach(x => $(x).disabled = !e); if (!e) { $('#etag').textContent = ''; $('#eprompt').textContent = '이 과목의 서술형 문항을 준비하고 있습니다. 다른 과목을 골라 보세요.'; $('#efb').innerHTML = blankFb; return; } $('#etag').textContent = `${F[e.field]} · ${e.code}`; $('#etag').className = 'chip f-' + e.field; $('#eprompt').textContent = e.question; $('#ea').value = ''; $('#ecount').textContent = ''; $('#efb').innerHTML = blankFb; }
 $('#eq').onchange = drawEssay;
 $('#ea').addEventListener('input', () => { $('#ecount').textContent = `${$('#ea').value.length}/1200자`; });
 const tooShort = a => a.trim().length < 10;
@@ -306,19 +334,24 @@ $('#eai').onclick = async () => {
 $('#emodel').onclick = () => { const e = ES[+$('#eq').value]; $('#efb').insertAdjacentHTML('beforeend', `<div class="deep" style="margin-top:14px"><b>모범 답안</b><br>${esc(e.model)}</div>`); };
 
 /* ================= 기출 ================= */
-$('#exam').innerHTML = EX.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
+function drawExamList() {
+  const list = EX.filter(x => (x.track || '수능') === track && (track === '수능' || x.subject === nSubj));
+  $('#exam').innerHTML = list.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('') || '<option value="">이 과목 기출 유형은 준비 중입니다</option>';
+  pSel = 1; drawPast();
+}
 const STATUS = { ready: '해설 공개', working: '해설 작업 중', planned: '예정' };
 let pSel = 1;
 function drawPast() {
-  const ex = EX.find(x => x.id === $('#exam').value); if (!ex) { $('#sol').innerHTML = '<p class="mute">시험이 없습니다.</p>'; return; }
+  const ex = EX.find(x => x.id === $('#exam').value); if (!ex) { $('#exst').textContent = ''; $('#g25').innerHTML = ''; $('#sol').innerHTML = '<p class="mute">이 과목의 기출 유형 분석을 준비하고 있습니다.</p>'; return; }
   $('#exst').textContent = STATUS[ex.status] || '';
   const items = PA.filter(p => p.exam === ex.id), has = n => items.find(p => p.no === n);
   if (!ex.count) { $('#g25').innerHTML = ''; $('#sol').innerHTML = '<p class="mute">아직 해설을 준비하지 않은 시험입니다.</p>'; return; }
   if (pSel > ex.count) pSel = 1;
   $('#g25').innerHTML = Array.from({ length: ex.count }, (_, i) => i + 1).map(n => `<button type="button" data-n="${n}" class="${has(n) ? 'has' : ''}" aria-current="${n === pSel}" aria-label="${n}번">${n}</button>`).join('');
   const p = has(pSel);
-  $('#sol').innerHTML = p ? `<div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(ex.name)} ${p.no}번</h3>${p.sample ? '<span class="chip">견본 해설</span>' : ''}</div><dl style="margin-top:16px"><dt>유형</dt><dd>${esc(p.type)}</dd><dt>성취기준</dt><dd>${esc(p.codes)}</dd><dt>핵심 개념</dt><dd>${linkify(p.key, '', new Set())}</dd><dt>구조 요약</dt><dd>${linkify(p.summary, '', new Set())}</dd><dt>함정 보기</dt><dd>${esc(p.trap)}</dd><dt>체감 난이도</dt><dd>${esc(p.level)}</dd></dl>`
-    : `<h3>${pSel}번</h3><p class="mute">아직 해설이 없습니다.</p>`;
+  const lab = (ex.track || '수능') === '내신' ? `유형 ${p ? p.no : pSel}` : `${p ? p.no : pSel}번`;
+  $('#sol').innerHTML = p ? `<div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(ex.name)} · ${lab}</h3>${p.sample ? '<span class="chip">견본 해설</span>' : ''}</div><dl style="margin-top:16px"><dt>유형</dt><dd>${esc(p.type)}</dd><dt>성취기준</dt><dd>${esc(p.codes)}</dd><dt>핵심 개념</dt><dd>${linkify(p.key, '', new Set())}</dd><dt>구조 요약</dt><dd>${linkify(p.summary, '', new Set())}</dd><dt>함정 보기</dt><dd>${esc(p.trap)}</dd><dt>체감 난이도</dt><dd>${esc(p.level)}</dd></dl>`
+    : `<h3>${lab}</h3><p class="mute">아직 해설이 없습니다.</p>`;
 }
 $('#exam').onchange = () => { pSel = 1; drawPast(); };
 $('#g25').addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (b) { pSel = +b.dataset.n; drawPast(); } });
@@ -352,11 +385,52 @@ $('#gq').addEventListener('click', e => { const b = e.target.closest('button[dat
 /* ================= 출제 범위 ================= */
 $('#scopeg').innerHTML = ['물', '화', '생', '지', '공'].map(f => `<div class="sb ${f}"><h3 class="f-${f}">${{ 물: '물리', 화: '화학', 생: '생명과학', 지: '지구과학', 공: '공통 (측정·정보·미래 사회)' }[f]}</h3><ul>${STD.filter(s => s.field === f).map(s => { const cs = C.filter(c => c.code === s.code); return `<li><code>${esc(s.code)}</code><span>${esc(s.title)}<span class="from">← ${esc(s.from)}</span>${cs.length ? `<span class="back" style="margin-top:4px">${cs.map(c => `<a href="#c-${c.id}" style="min-height:32px;font-size:13px">${esc(c.term)}</a>`).join('')}</span>` : ''}</span></li>`; }).join('')}</ul></div>`).join('');
 
-/* ================= 강조색 ================= */
-const sw = [...document.querySelectorAll('.sw button')];
-function setAc(b) { const r = document.documentElement.style; r.setProperty('--ac', b.dataset.ac); r.setProperty('--ac-ink', `light-dark(${b.dataset.ink},${b.dataset.ac})`); r.setProperty('--ac-bg', `light-dark(${b.dataset.bgc},color-mix(in srgb,${b.dataset.ac} 14%,#0e120c))`); sw.forEach(x => x.setAttribute('aria-pressed', x === b)); try { localStorage.setItem('1q25-ac', b.dataset.ac); } catch (e) { } }
-sw.forEach(b => b.onclick = () => setAc(b));
-try { const s = localStorage.getItem('1q25-ac'); const b = sw.find(x => x.dataset.ac === s); if (b) setAc(b); } catch (e) { }
+$('#allsubj').innerHTML = uniq(SUBJ.map(s => s.group || '')).map(g => SUBJ.filter(s => (s.group || '') === g).map(s => {
+  const cs = C.filter(c => c.subject === s.name);
+  return `<div class="sb ${s.field === '공' ? '공' : s.field}" style="border-top-color:var(--${{ 물: 'phy', 화: 'che', 생: 'bio', 지: 'ear', 실: 'lab' }[s.field] || 'com'})"><span class="chip">${esc(g)}</span><h3 style="margin-top:8px">${esc(s.name)}</h3><ul>${(s.units || []).map(([p, n]) => { const k = cs.filter(c => c.code.startsWith(p)).length; return `<li><code>${esc(p)}</code><span><a href="#home" data-open="${esc(s.name)}" style="color:var(--ink)">${esc(n)}</a><span class="from">개념 ${k}개</span></span></li>`; }).join('')}</ul></div>`;
+}).join('')).join('');
+$('#allsubj').addEventListener('click', e => { const a = e.target.closest('a[data-open]'); if (a) { subj = a.dataset.open; drawSubj(); } });
+
+/* ================= 강조색 스펙트럼, 라이트/다크 ================= */
+function setHue(h) { document.documentElement.style.setProperty('--h', h); $('#hue').value = h; try { localStorage.setItem('1q25-hue', h); } catch (e) { } }
+$('#hue').addEventListener('input', e => setHue(e.target.value));
+document.querySelector('.pre').addEventListener('click', e => { const b = e.target.closest('button[data-h]'); if (b) setHue(b.dataset.h); });
+try { const h = localStorage.getItem('1q25-hue'); if (h) setHue(h); } catch (e) { }
+const THEMES = ['system', 'light', 'dark'], THEME_NAME = { system: '기기 설정 따라가기', light: '라이트', dark: '다크' };
+const ICON = {
+  system: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>',
+  light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>',
+  dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
+};
+let theme = 'system'; try { theme = localStorage.getItem('1q25-theme') || 'system'; } catch (e) { }
+function applyTheme() {
+  const r = document.documentElement; if (theme === 'system') delete r.dataset.theme; else r.dataset.theme = theme;
+  const b = $('#themeBtn'); b.innerHTML = ICON[theme]; b.title = `화면: ${THEME_NAME[theme]} (누르면 바뀜)`; b.setAttribute('aria-label', b.title);
+}
+$('#themeBtn').onclick = () => { theme = THEMES[(THEMES.indexOf(theme) + 1) % 3]; try { localStorage.setItem('1q25-theme', theme); } catch (e) { } applyTheme(); };
+applyTheme();
+
+/* ================= 수능 / 내신 ================= */
+let track = '수능'; try { track = localStorage.getItem('1q25-track') || '수능'; } catch (e) { }
+let nSubj = '통합과학', nUnit = '';
+const TNOTE = { 수능: '수능은 통합과학1·2 한 과목입니다. 영역(물·화·생·지)별로 골라 연습하세요.', 내신: '학교 시험 대비입니다. 지금 듣는 과목을 골라 연습하세요.' };
+const subjSel = id => `<label class="sr" for="${id}">과목</label><select class="sel" id="${id}" data-role="subj">${SUBJ.filter(s => s.ready).map(s => `<option${s.name === nSubj ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}</select>`;
+function drawTrack() {
+  document.querySelectorAll('.track button').forEach(b => b.setAttribute('aria-pressed', b.dataset.track === track));
+  document.querySelectorAll('[data-tnote]').forEach(p => p.textContent = TNOTE[track]);
+  const on = track === '내신';
+  $('#cpick').innerHTML = on ? subjSel('cps') + `<label class="sr" for="cpu">단원</label><select class="sel" id="cpu" data-role="unit"><option value="">전체 단원</option>${unitsOf(nSubj).map(u => `<option value="${esc(u[0])}"${u[0] === nUnit ? ' selected' : ''}>${esc(u[1])}</option>`).join('')}</select>` : '';
+  $('#epick').innerHTML = on ? subjSel('eps') : '';
+  $('#ppick').innerHTML = on ? subjSel('pps') : '';
+}
+function refreshTrack() { cF = '전체'; cCur = null; drawTrack(); if (viewNow() === 'cloze') nextCloze(); drawEssayList(); drawExamList(); }
+document.querySelectorAll('.track').forEach(t => t.addEventListener('click', e => { const b = e.target.closest('button[data-track]'); if (!b) return; track = b.dataset.track; try { localStorage.setItem('1q25-track', track); } catch (e) { } refreshTrack(); }));
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.role === 'subj') { nSubj = t.value; nUnit = ''; refreshTrack(); }
+  if (t.dataset.role === 'unit') { nUnit = t.value; cCur = null; nextCloze(); }
+});
+const viewNow = () => (views.find(x => !x.hidden) || {}).dataset?.view;
 
 /* ================= 라우팅 ================= */
 const views = [...document.querySelectorAll('.view')];
@@ -375,5 +449,5 @@ function route() {
 }
 function redraw() { drawMap(); drawSide(); if (cur && location.hash.startsWith('#c-')) drawEntry(cur); }
 window.addEventListener('hashchange', route);
-drawSubj(); drawList(); drawEssay(); drawPast(); setGenMode('tpl'); drawAiState(); route(); initAuth();
+drawSubj(); drawList(); drawTrack(); drawEssayList(); drawExamList(); setGenMode('tpl'); drawAiState(); route(); initAuth();
 }

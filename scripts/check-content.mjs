@@ -42,6 +42,9 @@ concepts.forEach((c, i) => {
   if (c.blank != null && !/\[[^\]]+\]/.test(c.blank)) err(w, `blank 문장에 [정답]이 없습니다`);
   if (c.blank == null) warn(w, `blank 문장이 없어 빈칸 문제에 안 나옵니다`);
   if (c.subject === "통합과학" && c.code && !std.some(s => s.code === c.code)) err(w, `code "${c.code}"가 standards.js에 없는 성취기준입니다`);
+  const sj = subjects.find(s => s.name === c.subject);
+  if (sj && sj.units && c.code && !sj.units.some(u => c.code.startsWith(u[0]))) err(w, `code "${c.code}"가 ${c.subject}의 어느 단원(${sj.units.map(u => u[0]).join(", ")})에도 맞지 않습니다`);
+  if (c.blank && /\[\s*\||\|\s*\]|\|\|/.test(c.blank)) err(w, `blank의 [정답|다른 정답] 사이에 빈 칸이 있습니다`);
   for (const t of [c.term, ...(c.aliases || [])]) { if (words.has(t) && words.get(t) !== c.id) warn(w, `"${t}"는 "${words.get(t)}"에서도 쓰는 말이라 링크가 먼저 나온 쪽으로 갑니다`); else words.set(t, c.id); }
 });
 concepts.forEach((c, i) => (c.related || []).forEach(r => { if (!ids.has(r)) err(where("concepts", i), `related의 "${r}"라는 id가 없습니다`); }));
@@ -49,10 +52,14 @@ concepts.forEach((c, i) => (c.related || []).forEach(r => { if (!ids.has(r)) err
 (data.essays || []).forEach((e, i) => {
   const w = where("essays", i);
   if (!e.question || !e.model) err(w, "question과 model(모범 답안)이 필요합니다");
+  if (e.subject && !subjNames.has(e.subject)) err(w, `subject "${e.subject}"가 subjects.js에 없습니다`);
   if (!Array.isArray(e.rubric) || !e.rubric.length) err(w, "rubric(채점 요소)이 필요합니다");
   else e.rubric.forEach((r, j) => { if (!Array.isArray(r) || r.length !== 3 || !Array.isArray(r[1])) err(w, `rubric ${j + 1}번째는 ["요소 이름", ["핵심어"...], "빠졌을 때 피드백"] 모양이어야 합니다`); });
 });
 const exams = data.exams || [], exIds = new Set(exams.map(x => x.id));
+exams.forEach((x, i) => { const w = where("exams", i);
+  if (x.track && !["수능", "내신"].includes(x.track)) err(w, `track은 "수능" 또는 "내신"이어야 합니다`);
+  if (x.track === "내신" && !subjNames.has(x.subject)) err(w, `내신 시험은 subjects.js에 있는 subject가 필요합니다`); });
 (data.past || []).forEach((p, i) => {
   const w = where("past", i);
   if (!exIds.has(p.exam)) err(w, `exam "${p.exam}"가 exams 목록에 없습니다`);

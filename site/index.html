@@ -7,7 +7,7 @@
 <meta name="claude:search" content="2028 수능 통합과학 학습 서비스 1Q25입니다. 단원별 개념 지도와 자동완성 검색으로 개념에 바로 들어가고, 개념끼리 위키처럼 링크됩니다. 랜덤 빈칸과 오답 다시 풀기, 채점 기준표와 AI 서술형 첨삭, 기출 해설, 템플릿·AI 문제 생성기, 로그인과 학습 기록 동기화를 갖춘 연두색 학습 앱입니다.">
 <meta name="description" content="2028 수능 통합과학, 개념부터 한 큐에. 개념 사전, 랜덤 빈칸, 서술형 첨삭, 기출 해설, 문제 생성기.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <script>window.Q25={data:{},add(k,a){(this.data[k]=this.data[k]||[]).push(...a);}};</script>
 <script src="config.js"></script>
@@ -30,7 +30,7 @@
   <nav class="main" aria-label="주 메뉴">
     <a href="#dict">개념 사전</a><a href="#cloze">빈칸</a><a href="#essay">서술형</a><a href="#past">기출</a><a href="#gen">문제 생성</a><a href="#scope">출제 범위</a>
   </nav>
-  <div class="me"><a class="btn ghost" href="#me">내 학습</a><button class="btn" type="button" id="loginBtn">로그인</button></div>
+  <div class="me"><button class="tbtn" type="button" id="themeBtn" aria-label="화면 테마 바꾸기"></button><a class="btn ghost" href="#me">내 학습</a><button class="btn" type="button" id="loginBtn">로그인</button></div>
 </div></header>
 
 <main>
@@ -73,6 +73,8 @@
 
 <section class="view page" data-view="cloze" hidden><div class="wrap">
   <div class="ph"><h1>랜덤 빈칸 채우기</h1><p class="mute">개념 사전의 핵심 문장에서 무작위로 빈칸을 냅니다. 답을 입력하고 Enter를 누르세요. 틀린 문장은 '오답만' 탭에 모입니다.</p></div>
+  <div class="track" role="group" aria-label="학습 목적"><button type="button" data-track="수능">수능 대비</button><button type="button" data-track="내신">내신 대비</button></div><p class="tnote" data-tnote></p>
+  <div class="pickers" id="cpick"></div>
   <div class="filters" id="cfil"></div>
   <div class="card">
     <div class="row" style="justify-content:space-between"><a class="chip" id="ctag" style="text-decoration:none"></a><span class="mute" style="font-size:14px" id="cnum"></span></div>
@@ -85,6 +87,8 @@
 
 <section class="view page" data-view="essay" hidden><div class="wrap">
   <div class="ph"><h1>서술형 첨삭</h1><p class="mute">기준표 채점은 채점 요소의 핵심어가 들어갔는지 바로 확인합니다. <span class="ai">AI</span> 첨삭은 문장의 논리와 빠진 연결 고리까지 읽고 고쳐 쓴 예시를 줍니다.</p></div>
+  <div class="track" role="group" aria-label="학습 목적"><button type="button" data-track="수능">수능 대비</button><button type="button" data-track="내신">내신 대비</button></div><p class="tnote" data-tnote></p>
+  <div class="pickers" id="epick"></div>
   <div class="essay">
     <div>
       <label for="eq" style="font-weight:700;display:block;margin-bottom:6px">문제 고르기</label><select id="eq" class="sel"></select>
@@ -97,7 +101,9 @@
 </div></section>
 
 <section class="view page" data-view="past" hidden><div class="wrap">
-  <div class="ph"><h1>평가원 기출 해설</h1><p class="mute">문항 원문은 옮기지 않고 출처·번호와 구조 분석만 씁니다. 연두색 칸은 해설이 있는 번호입니다.</p></div>
+  <div class="ph"><h1>기출 해설</h1><p class="mute">문항 원문은 옮기지 않고 출처·번호와 구조 분석만 씁니다. 색칠된 칸은 해설이 있는 번호입니다.</p></div>
+  <div class="track" role="group" aria-label="학습 목적"><button type="button" data-track="수능">수능 대비</button><button type="button" data-track="내신">내신 대비</button></div><p class="tnote" data-tnote></p>
+  <div class="pickers" id="ppick"></div>
   <div class="exsel"><label for="exam" style="font-weight:700">시험</label><select id="exam" class="sel"></select><span class="chip" id="exst"></span></div>
   <div class="grid25" id="g25"></div>
   <div class="sol" id="sol"></div>
@@ -122,8 +128,11 @@
 </div></section>
 
 <section class="view page" data-view="scope" hidden><div class="wrap">
-  <div class="ph"><h1>출제 범위</h1><p class="mute">통합과학1·2의 31개 성취기준과, 기존 8과목 중 어디서 왔는지입니다. 성취기준 문장은 요약입니다.</p></div>
+  <div class="ph"><h1>출제 범위</h1><p class="mute">수능 출제 범위인 통합과학1·2의 31개 성취기준과, 기존 8과목 중 어디서 왔는지입니다. 성취기준 문장은 요약입니다.</p></div>
   <div class="scopeg" id="scopeg"></div>
+  <h2 style="margin-top:48px">내신 과목 전체 단원</h2>
+  <p class="mute" style="max-width:44em">2022 개정 교육과정 고등학교 과학 14과목입니다. 수능에는 통합과학만 나오고, 나머지는 학교 시험(내신) 범위입니다. 단원 이름을 누르면 첫 화면 지도에서 그 과목을 엽니다.</p>
+  <div class="scopeg" id="allsubj"></div>
 </div></section>
 
 <section class="view page" data-view="me" hidden><div class="wrap">
@@ -153,11 +162,8 @@
 
 <footer><div class="wrap">
   <div><b style="color:var(--ink)" data-brand>1Q25</b> · 2028 수능 통합과학 학습 서비스<br>학습 참고용 비공식 자료입니다. 출제 기준은 한국교육과정평가원 발표를 따르세요.</div>
-  <div class="sw" role="group" aria-label="강조색 바꿔 보기"><span>강조색</span>
-    <button type="button" style="background:#8dd13f" data-ac="#8dd13f" data-ink="#2f6a0c" data-bgc="#eef8e2" aria-label="연두" aria-pressed="true"></button>
-    <button type="button" style="background:#2ec4a6" data-ac="#2ec4a6" data-ink="#0b6b59" data-bgc="#e3f7f2" aria-label="민트" aria-pressed="false"></button>
-    <button type="button" style="background:#ffc93c" data-ac="#ffc93c" data-ink="#7a5600" data-bgc="#fff6dc" aria-label="노랑" aria-pressed="false"></button>
-    <button type="button" style="background:#7b8cff" data-ac="#7b8cff" data-ink="#2f3bb0" data-bgc="#eceeff" aria-label="보라" aria-pressed="false"></button>
+  <div class="sw" role="group" aria-label="강조색"><label for="hue">강조색</label><input class="hue" id="hue" type="range" min="0" max="359" step="1" value="88" aria-label="강조색 색상">
+    <div class="pre"><button type="button" data-h="88" style="background:hsl(88 62% 50%)" aria-label="연두"></button><button type="button" data-h="168" style="background:hsl(168 62% 50%)" aria-label="민트"></button><button type="button" data-h="45" style="background:hsl(45 62% 50%)" aria-label="노랑"></button><button type="button" data-h="230" style="background:hsl(230 62% 50%)" aria-label="파랑"></button><button type="button" data-h="330" style="background:hsl(330 62% 50%)" aria-label="분홍"></button></div>
   </div>
 </div></footer>
 
