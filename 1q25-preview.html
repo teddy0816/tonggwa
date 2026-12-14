@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- 자동 생성 파일입니다. 고치려면 site/ 폴더의 파일을 수정하세요. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1Q25 통합과학</title>
+<meta name="claude:search" content="2028 수능 통합과학 학습 서비스 1Q25입니다. 단원별 개념 지도와 자동완성 검색으로 개념에 바로 들어가고, 개념끼리 위키처럼 링크됩니다. 랜덤 빈칸과 오답 다시 풀기, 채점 기준표와 AI 서술형 첨삭, 기출 해설, 템플릿·AI 문제 생성기, 로그인과 학습 기록 동기화를 갖춘 연두색 학습 앱입니다.">
+<meta name="description" content="2028 수능 통합과학, 개념부터 한 큐에. 개념 사전, 랜덤 빈칸, 서술형 첨삭, 기출 해설, 문제 생성기.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 1Q25 스타일. 강조색은 --ac 계열, 영역색은 --phy --che --bio --ear --com --lab */
+[hidden]{display:none!important}
+/* 브랜드: 연두 강조색(바꿀 수 있음), 흰 바탕, 먹색. 영역색: 물 파랑, 화 주황, 생 초록, 지 갈색, 공통 회색, 실험 보라 */
+:root{color-scheme:light dark;--h:88;--bg:light-dark(#ffffff,#0f1210);--ink:light-dark(#151a14,#e8ede4);--mute:light-dark(#585f55,#a7b0a2);--line:light-dark(#e2e6df,#2a3029);--soft:light-dark(#f4f6f2,#181d17);--ac:hsl(var(--h) 62% 50%);--ac-ink:light-dark(hsl(var(--h) 80% 24%),hsl(var(--h) 70% 72%));--ac-bg:light-dark(hsl(var(--h) 70% 94%),hsl(var(--h) 30% 15%));--on-ac:#10180a;--phy:light-dark(#b23b3b,#f2a0a0);--phy-bg:light-dark(#f7e0df,#3a1d1d);--che:light-dark(#87680a,#e8cd6c);--che-bg:light-dark(#f3edc9,#332c12);--bio:light-dark(#2e7a34,#8cd790);--bio-bg:light-dark(#dcefdb,#17301a);--ear:light-dark(#2d5a9c,#93b7ee);--ear-bg:light-dark(#dde6f3,#172438);--com:light-dark(#4f5a6b,#b6bfcc);--com-bg:light-dark(#e3e6ec,#22262d);--lab:light-dark(#6b3fb0,#c7aaf6);--lab-bg:light-dark(#ebe3f6,#271d38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em;font-weight:900}h1{font-size:clamp(30px,4.6vw,46px)}h2{font-size:clamp(22px,2.8vw,30px)}h3{font-size:18px;font-weight:700}
+a{color:var(--ac-ink)}p{margin:0 0 1em}.wrap{max-width:1200px;margin:0 auto;padding:0 20px}.mute{color:var(--mute)}.sr{position:absolute;left:-9999px}
+button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 20px;border-radius:12px;border:0;background:var(--ac);color:var(--on-ac);font-weight:700;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}.btn.ghost:hover{border-color:var(--ac)}
+.chip{display:inline-flex;align-items:center;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.f-물{color:var(--phy)}.f-화{color:var(--che)}.f-생{color:var(--bio)}.f-지{color:var(--ear)}.f-공{color:var(--com)}.f-실{color:var(--lab)}
+.b-물{background:var(--phy-bg)}.b-화{background:var(--che-bg)}.b-생{background:var(--bio-bg)}.b-지{background:var(--ear-bg)}.b-공{background:var(--com-bg)}.b-실{background:var(--lab-bg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:900;font-size:22px}
+.logo i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--ac);color:var(--on-ac);font-style:normal;font-size:14px}
+nav.main{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--ink);text-decoration:none;padding:0 11px;min-height:44px;display:flex;align-items:center;border-radius:10px;font-weight:500;font-size:15px}
+nav.main a:hover{background:var(--soft)}nav.main a[aria-current]{background:var(--ac-bg);color:var(--ac-ink);font-weight:700}
+.me{display:flex;gap:6px}.me .btn{min-height:40px;padding:0 14px;font-size:14px}
+
+.top{background:var(--ac-bg);border-bottom:1px solid var(--line);padding-block:32px 24px}
+.top h1 b{color:var(--ac-ink)}
+.sbox{position:relative;max-width:720px;margin-top:16px}
+.sbox form{display:flex;gap:8px;background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:6px}
+.sbox input{flex:1;border:0;background:transparent;font-size:17px;padding:0 12px;min-height:50px;outline:0}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 32px -16px rgba(0,0,0,.3);overflow:hidden;z-index:5}
+.sugg a{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);min-height:48px;align-items:center}
+.sugg a:last-child{border-bottom:0}.sugg a:hover,.sugg a.on{background:var(--soft)}.sugg small{font-weight:700;font-size:12px}
+.subj{display:flex;gap:8px;overflow-x:auto;padding-block:14px 2px;scrollbar-width:thin}
+.subj button{flex:none;min-height:42px;padding:0 14px;border-radius:10px;border:1px solid transparent;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px}
+.subj button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+.subj button:disabled{cursor:not-allowed;color:var(--mute)}.subj button small{font-size:11px;font-weight:500}
+.home{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;padding-block:28px 48px}
+.map{flex:999 1 600px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.unit{border:1px solid var(--line);border-radius:18px;padding:18px}
+.unit h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:12px}.unit h3 small{font-size:12px;color:var(--mute);font-weight:500}
+.cc{display:flex;flex-wrap:wrap;gap:6px}
+.cc a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:15px;font-weight:500;border:1px solid transparent}
+.cc a:hover{border-color:currentColor}.cc a i{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.cc a.seen span{font-weight:700}.cc a.seen::after{content:"✓";font-size:12px;font-weight:900}
+.side{flex:1 1 280px;max-width:380px;display:grid;gap:14px}
+.panel{border:1px solid var(--line);border-radius:18px;padding:18px}.panel h3{margin-bottom:10px}
+.today{background:var(--ink);color:var(--bg);border:0}.today .mute{color:light-dark(#c9d2c0,#4b5544)}.today a{color:var(--ac)}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:4px}.list a{display:flex;justify-content:space-between;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}.list a:hover{background:var(--soft)}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}.mini b{display:block;font-size:24px}.mini span{font-size:12px;color:var(--mute)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;padding-bottom:48px}
+.tool{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:700}
+.tool:hover{border-color:var(--ac)}.tool svg{width:26px;height:26px;color:var(--ac-ink);flex:none}
+.soon{border:1px dashed var(--line);border-radius:18px;padding:28px;text-align:center}
+
+.page{padding-block:36px 72px}.ph{margin-bottom:20px}.ph p{font-size:17px;max-width:42em}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.filters button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search input{width:100%;min-height:50px;font-size:16px;padding:0 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}.search input:focus{border-color:var(--ac);outline:0}
+.dict{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.dlist{flex:1 1 280px;max-width:360px;border:1px solid var(--line);border-radius:16px;max-height:72vh;overflow:auto}
+.dlist a{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:50px;align-items:center}
+.dlist a:hover{background:var(--soft)}.dlist a[aria-current]{background:var(--ac-bg)}.dlist small{font-weight:700;font-size:12px;flex:none}
+.dview{flex:999 1 480px;border:1px solid var(--line);border-radius:16px;padding:26px}
+.dview h2{font-size:32px;margin:12px 0 0}.def{font-size:18px;border-radius:12px;background:var(--soft);padding:16px 18px;margin:16px 0}
+.dview ul{padding-left:1.2em;margin:0 0 16px}.dview li{margin-bottom:6px}
+a.lk{color:var(--ac-ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--ac)}a.lk:hover{background:var(--ac-bg)}
+.deep{border:1px dashed var(--ac-ink);border-radius:12px;padding:14px 16px;margin-top:16px;font-size:15px}.deep b{color:var(--ac-ink)}
+.star{min-height:44px;min-width:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font-weight:700;padding:0 14px}
+.star[aria-pressed=true]{background:var(--ac);color:var(--on-ac);border-color:var(--ac)}
+.back{display:flex;flex-wrap:wrap;gap:8px}.back a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:15px}.back a:hover{border-color:var(--ac)}
+.crumbs{font-size:14px;color:var(--mute);margin-top:18px}.crumbs a{color:var(--mute)}
+
+.card{border:1px solid var(--line);border-radius:20px;padding:28px;max-width:760px}
+.cz{font-size:clamp(19px,2.4vw,24px);font-weight:500;line-height:1.7;margin:14px 0 22px}
+.cz input{width:9em;border:0;border-bottom:3px solid var(--ac);background:var(--ac-bg);text-align:center;font-weight:700;font-size:inherit;padding:2px 6px;border-radius:6px 6px 0 0}
+.cz input.ok{border-color:var(--bio)}.cz input.no{border-color:#c0392b}
+.score{display:flex;gap:18px;font-size:15px;margin-top:20px;color:var(--mute)}.score b{color:var(--ink);font-size:20px}
+
+.essay{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}@media(max-width:880px){.essay{grid-template-columns:minmax(0,1fr)}}
+.essay textarea{width:100%;min-height:200px;border:2px solid var(--line);border-radius:14px;padding:14px;font-size:16px;background:var(--bg);resize:vertical}.essay textarea:focus{border-color:var(--ac);outline:0}
+.sel{min-height:46px;border:2px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);width:100%;font-size:16px}
+.fb{border:1px solid var(--line);border-radius:16px;padding:22px}
+.gauge{display:flex;align-items:baseline;gap:6px;margin-bottom:12px}.gauge b{font-size:44px;font-weight:900;color:var(--ac-ink)}
+.crit{list-style:none;padding:0;margin:0;display:grid;gap:8px}.crit li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:15px}.crit li.hit{background:var(--ac-bg)}.crit li span:first-child{font-weight:900}
+
+.grid25{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:8px;margin:12px 0 24px}
+.grid25 button{aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font-weight:700;font-size:17px;padding:0}
+.grid25 button.has{background:var(--ac-bg);border-color:var(--ac)}.grid25 button[aria-current=true]{background:var(--ink);color:var(--bg)}
+.sol{border:1px solid var(--line);border-radius:16px;padding:24px;max-width:860px}
+.sol dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 16px;margin:0}.sol dt{font-weight:700;color:var(--mute)}.sol dd{margin:0}
+@media(max-width:600px){.sol dl{grid-template-columns:minmax(0,1fr)}}
+
+.gen{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}@media(max-width:820px){.gen{grid-template-columns:minmax(0,1fr)}}
+.gform{border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px}.gform label{font-weight:700;font-size:14px;display:grid;gap:6px}
+.gq{border:1px solid var(--line);border-radius:16px;padding:24px}
+.opts{display:grid;gap:8px;margin:16px 0}
+.opts button{text-align:left;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;min-height:48px;font-size:16px}
+.opts button.ok{background:var(--ac-bg);border-color:var(--ac);font-weight:700}.opts button.no{border-color:#c0392b;background:light-dark(#fdecea,#2c1412)}
+.exp{display:none;background:var(--soft);border-radius:12px;padding:14px 16px;font-size:15px}.gq.done .exp{display:block}
+.data{background:var(--soft);border-radius:12px;padding:14px 16px;margin:12px 0;font-size:15px}
+
+.scopeg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.sb{border:1px solid var(--line);border-radius:16px;padding:20px;border-top-width:5px}
+.sb.물{border-top-color:var(--phy)}.sb.화{border-top-color:var(--che)}.sb.생{border-top-color:var(--bio)}.sb.지{border-top-color:var(--ear)}.sb.공{border-top-color:var(--com)}
+.sb ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px;font-size:15px}.sb li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px}.sb code{font-size:13px;color:var(--mute);font-family:inherit;font-weight:700}.sb .from{font-size:13px;color:var(--mute);display:block}
+
+dialog{border:0;border-radius:20px;padding:0;max-width:420px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(10,20,5,.45)}
+.dlg{padding:28px;display:grid;gap:12px}
+.dlg label{display:grid;gap:6px;font-weight:700;font-size:14px}.dlg input{min-height:48px;border:2px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;background:var(--bg)}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.note{background:var(--ac-bg);border-radius:12px;padding:12px 14px;font-size:14px}
+
+footer{border-top:1px solid var(--line);background:var(--soft);padding-block:28px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.sw{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* 추가: 탭, 상태, AI */
+.tabs2{display:flex;gap:6px;margin-bottom:4px}.tabs2 button{flex:1;min-height:44px;border:0;border-bottom:3px solid var(--line);background:none;font-weight:700;cursor:pointer;color:var(--mute)}
+.tabs2 button[aria-selected=true]{border-color:var(--ac);color:var(--ink)}
+.ai{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:900;padding:2px 8px;border-radius:6px;background:var(--ink);color:var(--bg);vertical-align:middle}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--ac-ink);border-radius:50%;animation:sp 1s linear infinite;vertical-align:middle;margin-right:8px}@keyframes sp{to{transform:rotate(360deg)}}
+.warn{background:light-dark(#fff4e0,#2b2210);border-radius:12px;padding:12px 14px;font-size:14px}
+.user{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.sync{font-size:12px;color:var(--mute);font-weight:500}
+.exsel{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.exsel select{max-width:360px}
+/* 휴대폰: 머리말은 한 줄 메뉴로, 개념 화면은 본문을 목록보다 먼저 */
+.unit h3 small{white-space:nowrap}
+@media(max-width:700px){
+  header{position:static}.bar{gap:8px}
+  .me{margin-left:auto}
+  nav.main{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;margin-left:0;scrollbar-width:none}
+  nav.main a{flex:none}
+  .dview{order:-1;padding:20px}.dlist{max-height:44vh;max-width:none}
+}
+
+/* 과목 탭 묶음 */
+.subj{flex-wrap:wrap;overflow:visible;gap:14px 18px;align-items:flex-start}
+.sg{display:grid;gap:6px}.sg>span{font-size:12px;font-weight:700;color:var(--mute)}.sg>div{display:flex;flex-wrap:wrap;gap:6px}
+.subj button{color:var(--ink)}
+/* 색 스펙트럼 */
+.hue{appearance:none;-webkit-appearance:none;width:220px;height:14px;border-radius:999px;background:linear-gradient(90deg,hsl(0 62% 50%),hsl(60 62% 50%),hsl(120 62% 50%),hsl(180 62% 50%),hsl(240 62% 50%),hsl(300 62% 50%),hsl(360 62% 50%));cursor:pointer}
+.hue::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--ac);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--ink)}
+.hue::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--ac);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--ink)}
+.pre{display:flex;gap:6px}.pre button{width:28px;height:28px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+/* 테마 버튼 */
+.tbtn{min-width:44px;min-height:40px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.tbtn svg{width:20px;height:20px}
+/* 수능/내신 전환 */
+.track{display:inline-flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px;margin-bottom:10px}
+.track button{min-height:42px;padding:0 18px;border:0;border-radius:10px;background:none;font-weight:700;cursor:pointer;color:var(--mute)}
+.track button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tnote{font-size:14px;color:var(--mute);margin:0 0 14px}
+.pickers{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.pickers .sel{width:auto;min-width:180px}
+.near{color:var(--ac-ink)}
+#allsubj .sb li{grid-template-columns:96px minmax(0,1fr)}
+
+</style>
+<script>window.Q25={data:{},add(k,a){(this.data[k]=this.data[k]||[]).push(...a);}};</script>
+<script>
+/* config.js */
+// 사이트 설정. 비워 두면 로그인·AI 없이 "이 기기 저장" 모드로 동작합니다.
+// supabaseAnonKey는 공개용 키라서 여기에 적어도 안전합니다. (service_role 키는 절대 넣지 마세요)
+// 설정 방법은 저장소의 SETUP.md를 보세요.
+window.Q25_CONFIG = {
+  brand: "1Q25",
+  supabaseUrl: "",        // 예: "https://abcdefgh.supabase.co"
+  supabaseAnonKey: "",    // Supabase › Project Settings › API › anon public
+  loginProviders: ["kakao", "google"], // Supabase에서 켠 소셜 로그인만 남기세요. 이메일 로그인은 항상 있음
+  ai: true                // Edge Function "ai"를 배포했다면 true
+};
+
+</script>
+<script>
+/* content/subjects.js */
+// 과목 목록 (2022 개정 교육과정, 2025년 고1부터).
+// group: 탭 묶음 이름, field: 영역 색(물·화·생·지·실), ready: false면 "준비 중"으로 잠김
+// units: [코드 앞부분, 단원 이름]. 개념의 code가 이 앞부분으로 시작하면 그 단원 칸에 들어갑니다.
+//   통합과학은 성취기준 코드(1-02-05), 나머지는 교육과정 코드(12물리01, 12물리01-03 등)를 씁니다.
+Q25.add("subjects", [
+  { name: "통합과학", group: "공통", field: "공", ready: true, exam: true,
+    units: [["1-01", "통합과학1 · 과학의 기초"], ["1-02", "통합과학1 · 물질과 규칙성"], ["1-03", "통합과학1 · 시스템과 상호작용"],
+            ["2-01", "통합과학2 · 변화와 다양성"], ["2-02", "통합과학2 · 환경과 에너지"], ["2-03", "통합과학2 · 과학과 미래 사회"]] },
+  { name: "과학탐구실험", group: "공통", field: "실", ready: true,
+    units: [["10과탐1-01", "과학탐구실험1 · 과학의 본성과 역사 속의 과학 탐구"], ["10과탐1-02", "과학탐구실험1 · 과학 탐구의 과정과 절차"],
+            ["10과탐2-01", "과학탐구실험2 · 생활 속의 과학 탐구"], ["10과탐2-02", "과학탐구실험2 · 미래 사회와 첨단 과학 탐구"]] },
+
+  { name: "물리학", group: "일반 선택", field: "물", ready: true,
+    units: [["12물리01", "힘과 에너지"], ["12물리02", "전기와 자기"], ["12물리03", "빛과 물질"]] },
+  { name: "화학", group: "일반 선택", field: "화", ready: true,
+    units: [["12화학01", "화학의 언어"], ["12화학02", "물질의 구조와 성질"], ["12화학03", "화학 평형"], ["12화학04", "역동적인 화학 반응"]] },
+  { name: "생명과학", group: "일반 선택", field: "생", ready: true,
+    units: [["12생과01", "생명 시스템의 구성"], ["12생과02", "항상성과 몸의 조절"], ["12생과03", "생명의 연속성과 다양성"]] },
+  { name: "지구과학", group: "일반 선택", field: "지", ready: true,
+    units: [["12지구01", "대기와 해양의 상호작용"], ["12지구02", "지구의 역사와 한반도의 암석"], ["12지구03", "태양계 천체와 별과 우주의 진화"]] },
+
+  { name: "역학과 에너지", group: "진로 선택", field: "물", ready: true,
+    units: [["12역학01", "시공간과 운동"], ["12역학02", "열과 에너지"], ["12역학03", "탄성파와 소리"]] },
+  { name: "전자기와 양자", group: "진로 선택", field: "물", ready: true,
+    units: [["12전자01", "전자기적 상호작용"], ["12전자02", "빛과 정보 통신"], ["12전자03", "양자와 미시세계"]] },
+  { name: "물질과 에너지", group: "진로 선택", field: "화", ready: true,
+    units: [["12물에01", "물질의 세 가지 상태"], ["12물에02", "용액의 성질"], ["12물에03", "화학 변화의 자발성"], ["12물에04", "반응 속도"]] },
+  { name: "화학 반응의 세계", group: "진로 선택", field: "화", ready: true,
+    units: [["12반응01", "산 염기 평형"], ["12반응02", "산화·환원 반응"], ["12반응03", "탄소 화합물과 반응"]] },
+  { name: "세포와 물질대사", group: "진로 선택", field: "생", ready: true,
+    units: [["12세포01", "세포"], ["12세포02", "물질대사와 에너지"], ["12세포03", "세포호흡과 광합성"]] },
+  { name: "생물의 유전", group: "진로 선택", field: "생", ready: true,
+    units: [["12유전01", "유전자와 유전물질"], ["12유전02", "유전자의 발현"], ["12유전03", "생명공학기술"]] },
+  { name: "지구시스템과학", group: "진로 선택", field: "지", ready: true,
+    units: [["12지시01", "지구 탄생과 생동하는 지구"], ["12지시02", "해수의 운동"], ["12지시03", "강수 과정과 대기의 운동"]] },
+  { name: "행성우주과학", group: "진로 선택", field: "지", ready: true,
+    units: [["12행우01", "우주탐사와 행성계"], ["12행우02", "태양과 별의 관측"], ["12행우03", "은하와 우주"]] }
+]);
+
+</script>
+<script>
+/* content/standards.js */
+// 통합과학1·2 성취기준 31개: code, field(물·화·생·지·공), title(요약), from(기존 과목)
+Q25.add("standards", [
+  { code: "1-01-01", field: "공", title: "시간과 공간, 다양한 규모의 측정", from: "신설" },
+  { code: "1-01-02", field: "공", title: "기본량과 단위", from: "신설" },
+  { code: "1-01-03", field: "공", title: "측정과 어림, 측정 표준", from: "신설" },
+  { code: "1-01-04", field: "물", title: "정보와 신호, 디지털 변환", from: "물Ⅰ 파동과 정보통신" },
+  { code: "1-02-01", field: "지", title: "스펙트럼과 우주 초기 원소", from: "지Ⅰ 외부 은하와 우주 팽창" },
+  { code: "1-02-02", field: "지", title: "별의 진화와 원소 형성", from: "지Ⅰ 별과 외계행성계" },
+  { code: "1-02-03", field: "화", title: "원소의 주기성과 결합의 이유", from: "화Ⅰ 원자의 세계" },
+  { code: "1-02-04", field: "화", title: "이온 결합과 공유 결합", from: "화Ⅰ 화학 결합과 분자의 세계" },
+  { code: "1-02-05", field: "생", title: "광물·단백질·핵산의 단위체", from: "생Ⅱ, 지Ⅱ 지구의 구성 물질" },
+  { code: "1-02-06", field: "물", title: "물질의 전기적 성질", from: "물Ⅰ 물질과 전자기장" },
+  { code: "1-03-01", field: "지", title: "지구시스템과 탄소 순환", from: "지Ⅰ 전반" },
+  { code: "1-03-02", field: "지", title: "판 구조론과 지각 변동", from: "지Ⅰ 고체 지구의 변화" },
+  { code: "1-03-03", field: "물", title: "중력장 안의 운동", from: "물Ⅰ·Ⅱ 역학" },
+  { code: "1-03-04", field: "물", title: "충격량과 운동량", from: "물Ⅰ 역학과 에너지" },
+  { code: "1-03-05", field: "생", title: "세포막, 효소, 물질대사", from: "생Ⅱ 세포와 물질대사" },
+  { code: "1-03-06", field: "생", title: "유전 정보의 흐름", from: "생Ⅱ 유전자의 발현" },
+  { code: "2-01-01", field: "지", title: "지질 시대와 환경 변화", from: "지Ⅰ 지구의 역사" },
+  { code: "2-01-02", field: "생", title: "변이, 자연선택, 생물다양성", from: "생Ⅱ 진화와 다양성" },
+  { code: "2-01-03", field: "화", title: "산화와 환원", from: "화Ⅰ 역동적인 화학 반응" },
+  { code: "2-01-04", field: "화", title: "산·염기와 중화 반응", from: "화Ⅰ 역동적인 화학 반응" },
+  { code: "2-01-05", field: "화", title: "물질 변화와 에너지 출입", from: "화Ⅰ·Ⅱ 반응열" },
+  { code: "2-02-01", field: "생", title: "생태계 구성 요소와 환경", from: "생Ⅰ 생태계와 상호작용" },
+  { code: "2-02-02", field: "생", title: "먹이 관계와 생태계 평형", from: "생Ⅰ 생태계와 상호작용" },
+  { code: "2-02-03", field: "지", title: "온난화, 엘니뇨, 사막화", from: "지Ⅰ 대기와 해양, 기후 변화" },
+  { code: "2-02-04", field: "물", title: "태양의 수소 핵융합", from: "물Ⅰ 역학과 에너지" },
+  { code: "2-02-05", field: "물", title: "발전기와 전자기 유도", from: "물Ⅰ 물질과 전자기장" },
+  { code: "2-02-06", field: "물", title: "에너지 효율과 신재생 에너지", from: "물Ⅰ 열역학" },
+  { code: "2-03-01", field: "생", title: "감염병 진단과 과학", from: "생Ⅰ 항상성과 몸의 기능" },
+  { code: "2-03-02", field: "공", title: "빅데이터와 인공지능", from: "신설" },
+  { code: "2-03-03", field: "공", title: "로봇·사물인터넷의 유용성", from: "신설" },
+  { code: "2-03-04", field: "공", title: "과학 쟁점과 과학 윤리", from: "신설" }
+]);
+
+</script>
+<script>
+/* content/concepts-common.js */
+// 개념 사전 · 공통
+// 항목 하나 = 개념 하나. id는 영문 소문자와 - 만 (주소에 쓰임), related에는 다른 개념의 id.
+// aliases: 본문에서 이 낱말이 나오면 이 개념으로 자동 링크됩니다 (같은 뜻·하위 용어).
+// blank 문장의 [대괄호] 부분이 빈칸 문제의 정답이 됩니다.
+Q25.add("concepts", [
+  {
+    id: "measurement-standard",
+    term: "측정 표준",
+    aliases: ["물리 상수","측정의 기준"],
+    subject: "통합과학",
+    field: "공",
+    code: "1-01-03",
+    def: "측정의 기준. 현재 국제단위계(SI)는 변하지 않는 물리 상수로 정의된다.",
+    points: ["킬로그램도 지금은 금속 원기가 아니라 플랑크 상수로 정의된다","무역, 의료, 위성 항법처럼 같은 기준이 필요한 곳에서 쓰임새를 논증할 수 있어야 한다"],
+    blank: "현재 SI 단위는 변하지 않는 [물리 상수]로 정의된다.",
+    related: ["base-quantity","estimation"]
+  },
+  {
+    id: "base-quantity",
+    term: "기본량",
+    aliases: ["SI","유도량","국제단위계"],
+    subject: "통합과학",
+    field: "공",
+    code: "1-01-02",
+    def: "다른 물리량을 나타내는 바탕이 되는 7개의 양.",
+    points: ["시간 s, 길이 m, 질량 kg, 전류 A, 온도 K, 물질량 mol, 광도 cd","기본량을 조합하면 유도량이 된다. 1 N = 1 kg·m/s²"],
+    blank: "힘의 단위 1 N은 기본 단위로 1 [kg·m/s²]이다.",
+    related: ["measurement-standard"]
+  },
+  {
+    id: "estimation",
+    term: "어림",
+    aliases: ["오차"],
+    subject: "통합과학",
+    field: "공",
+    code: "1-01-03",
+    def: "정확한 측정 없이 대략적인 크기를 짐작하는 것.",
+    points: ["규모 감각이 있으면 보기의 숫자가 말이 되는지 바로 판단할 수 있다","세포 약 10⁻⁵ m, 판 이동 연간 수 cm"],
+    blank: "측정값에는 항상 [오차]가 있어 반복 측정과 평균으로 줄인다.",
+    related: ["measurement-standard"]
+  },
+  {
+    id: "big-data",
+    term: "빅데이터",
+    aliases: ["데이터 분석"],
+    subject: "통합과학",
+    field: "공",
+    code: "2-03-02",
+    def: "양이 많고 빠르게 생성되며 형태가 다양한 데이터.",
+    points: ["센서 → 수집 → 분석(인공지능) → 의사 결정","장점: 예측과 맞춤 서비스 / 문제점: 개인정보, 데이터 편향"],
+    blank: "데이터가 [치우쳐] 있으면 양이 많아도 결론이 틀릴 수 있다.",
+    related: ["digital","ai"]
+  },
+  {
+    id: "ai",
+    term: "인공지능",
+    aliases: ["사물인터넷","로봇"],
+    subject: "통합과학",
+    field: "공",
+    code: "2-03-03",
+    def: "데이터에서 규칙을 학습해 판단이나 예측을 하는 기술.",
+    points: ["과학 탐구에서 패턴 발견, 예측에 쓰인다","로봇·사물인터넷과 결합해 생활을 바꾼다","판단의 책임, 일자리 변화 같은 문제가 따른다"],
+    blank: "사물에 센서와 통신 기능을 넣어 서로 정보를 주고받게 하는 기술을 [사물인터넷]이라 한다.",
+    related: ["big-data","ethics"]
+  },
+  {
+    id: "ethics",
+    term: "과학 윤리",
+    aliases: ["가치 판단","연구 윤리"],
+    subject: "통합과학",
+    field: "공",
+    code: "2-03-04",
+    def: "과학 연구와 기술 활용에서 지켜야 할 도덕적 기준.",
+    points: ["연구 윤리: 데이터 위조·변조, 표절 금지","쟁점에서는 근거가 과학적 사실인지 가치 판단인지 구별한다"],
+    blank: "과학 관련 쟁점에서는 근거가 과학적 사실인지 [가치 판단]인지 구별해야 한다.",
+    related: ["ai"]
+  }
+]);
+
+</script>
+<script>
+/* content/concepts-phy.js */
+// 개념 사전 · 물리
+// 항목 하나 = 개념 하나. id는 영문 소문자와 - 만 (주소에 쓰임), related에는 다른 개념의 id.
+// aliases: 본문에서 이 낱말이 나오면 이 개념으로 자동 링크됩니다 (같은 뜻·하위 용어).
+// blank 문장의 [대괄호] 부분이 빈칸 문제의 정답이 됩니다.
+Q25.add("concepts", [
+  {
+    id: "digital",
+    term: "디지털 변환",
+    aliases: ["센서","디지털 정보","아날로그 신호"],
+    subject: "통합과학",
+    field: "물",
+    code: "1-01-04",
+    def: "아날로그 신호를 일정 간격으로 재고(표본화) 숫자로 나타내는(양자화) 과정.",
+    points: ["센서가 빛·소리·온도를 전기 신호로 바꾼다","디지털 정보는 복제·저장·전송할 때 잘 손상되지 않는다"],
+    blank: "아날로그 신호를 일정한 시간 간격으로 측정하는 과정을 [표본화]라 한다.",
+    deep: "물Ⅰ 파동과 정보통신: 빛의 전반사와 광통신, 정보 저장 장치",
+    related: ["big-data"]
+  },
+  {
+    id: "semiconductor",
+    term: "반도체",
+    aliases: ["도핑","태양 전지","다이오드"],
+    subject: "통합과학",
+    field: "물",
+    code: "1-02-06",
+    def: "도체와 절연체의 중간 정도로 전기가 통하는 물질.",
+    points: ["불순물을 넣는 도핑으로 전기적 성질을 조절한다","다이오드, 트랜지스터, 태양 전지에 쓰인다"],
+    blank: "반도체에 불순물을 넣어 전기적 성질을 조절하는 것을 [도핑]이라 한다.",
+    deep: "물Ⅰ 물질과 전자기장: 에너지띠, p-n 접합",
+    related: ["renewable"]
+  },
+  {
+    id: "free-fall",
+    term: "자유 낙하",
+    aliases: ["중력 가속도","수평으로 던진"],
+    subject: "통합과학",
+    field: "물",
+    code: "1-03-03",
+    def: "중력만 받아 정지 상태에서 떨어지는 운동.",
+    points: ["질량과 관계없이 중력 가속도(약 9.8 m/s²)로 속력이 증가한다","수평으로 던진 물체는 수평 등속 + 연직 자유 낙하"],
+    blank: "수평으로 던진 물체는 수평 방향으로 [등속] 운동을 한다.",
+    deep: "물Ⅱ 역학적 상호작용: 포물선 운동, 원운동",
+    related: ["impulse"]
+  },
+  {
+    id: "impulse",
+    term: "충격량",
+    aliases: ["운동량","충돌 시간"],
+    subject: "통합과학",
+    field: "물",
+    code: "1-03-04",
+    def: "물체가 받은 힘과 그 힘이 작용한 시간의 곱. 운동량의 변화량과 같다.",
+    points: ["I = FΔt = Δp, 단위 N·s","같은 충격량이면 충돌 시간이 길수록 받는 힘이 작다: 에어백, 범퍼"],
+    blank: "충격량이 같을 때 충돌 [시간]이 길수록 물체가 받는 힘은 작아진다.",
+    deep: "물Ⅰ 역학과 에너지: 운동량 보존, 힘-시간 그래프 넓이",
+    related: ["free-fall"]
+  },
+  {
+    id: "fusion",
+    term: "핵융합",
+    aliases: ["수소 원자핵"],
+    subject: "통합과학",
+    field: "물",
+    code: "2-02-04",
+    def: "가벼운 원자핵이 합쳐져 무거운 원자핵이 되며 에너지를 내는 반응.",
+    points: ["태양에서는 수소 원자핵이 융합해 헬륨이 된다","줄어든 질량만큼 에너지가 나온다"],
+    blank: "태양 에너지는 [수소] 원자핵이 융합해 헬륨이 되는 과정에서 생긴다.",
+    deep: "물Ⅰ 역학과 에너지: 질량-에너지 등가 E=mc²",
+    related: ["stellar-evolution","renewable"]
+  },
+  {
+    id: "induction",
+    term: "전자기 유도",
+    aliases: ["발전기","유도 전류","송전"],
+    subject: "통합과학",
+    field: "물",
+    code: "2-02-05",
+    def: "코일 속을 지나는 자기장이 변할 때 코일에 유도 전류가 흐르는 현상.",
+    points: ["발전기의 원리","화력·수력·풍력·원자력 발전 모두 터빈으로 발전기를 돌린다","송전 시 전압을 높이면 전류가 줄어 손실(I²R)이 준다"],
+    blank: "발전기는 [전자기 유도]를 이용해 역학적 에너지를 전기 에너지로 바꾼다.",
+    deep: "물Ⅰ 물질과 전자기장: 패러데이 법칙, 렌츠 법칙",
+    related: ["efficiency"]
+  },
+  {
+    id: "efficiency",
+    term: "에너지 효율",
+    aliases: ["열에너지","에너지 보존","에너지 전환"],
+    subject: "통합과학",
+    field: "물",
+    code: "2-02-06",
+    def: "공급한 에너지 중 유용하게 쓰인 에너지의 비율.",
+    points: ["효율(%) = 유용한 에너지 ÷ 공급한 에너지 × 100","에너지는 보존되지만, 전환될 때마다 일부가 쓰기 어려운 열로 흩어진다"],
+    blank: "에너지는 전환될 때마다 일부가 다시 쓰기 어려운 [열에너지]로 흩어진다.",
+    deep: "물Ⅰ 열역학: 열기관의 열효율",
+    related: ["induction","renewable"]
+  },
+  {
+    id: "renewable",
+    term: "신재생 에너지",
+    aliases: ["태양광","풍력"],
+    subject: "통합과학",
+    field: "물",
+    code: "2-02-06",
+    def: "고갈되지 않거나 다시 쓸 수 있는 에너지. 태양광, 풍력, 수력, 지열, 조력, 수소 연료 전지 등.",
+    points: ["장점: 고갈 걱정이 적고 오염 물질이 적다","단점: 날씨·지형의 영향, 큰 초기 비용"],
+    blank: "태양 전지는 [반도체]를 이용해 빛에너지를 전기 에너지로 바꾼다.",
+    related: ["semiconductor","fusion"]
+  },
+  {
+    id: "torque",
+    term: "돌림힘",
+    aliases: ["알짜힘"],
+    subject: "물리학",
+    field: "물",
+    code: "12물리01",
+    def: "물체를 회전시키는 힘의 효과. 힘의 크기와 회전축에서 힘의 작용선까지의 수직 거리를 곱한 값이다.",
+    points: ["물체가 평형을 이루려면 알짜힘과 돌림힘이 모두 0이어야 한다", "같은 힘이라도 회전축에서 멀리 작용할수록 돌림힘이 크다(문손잡이, 지렛대)", "구조물의 안정성은 무게 중심과 받침점의 위치로 판단한다"],
+    blank: "물체가 평형을 이루려면 알짜힘과 [돌림힘]이 모두 0이어야 한다.",
+    related: ["impulse"]
+  },
+  {
+    id: "photoelectric",
+    term: "광전 효과",
+    aliases: ["빛의 입자성", "광자"],
+    subject: "물리학",
+    field: "물",
+    code: "12물리03",
+    def: "금속에 특정 진동수 이상의 빛을 비추면 전자가 튀어나오는 현상. 빛이 입자(광자)처럼 행동한다는 증거다.",
+    points: ["문턱 진동수보다 낮은 빛은 아무리 세게 비춰도 전자가 나오지 않는다", "빛의 세기가 클수록 튀어나오는 전자의 수가 많아진다", "광자 하나의 에너지는 진동수에 비례한다(E = hf)"],
+    blank: "광전 효과에서 전자가 튀어나오려면 빛의 진동수가 [문턱 진동수|한계 진동수]보다 커야 한다.",
+    related: ["semiconductor", "spectrum"]
+  },
+  {
+    id: "heat-engine",
+    term: "열기관",
+    aliases: ["열효율", "영구기관"],
+    subject: "역학과 에너지",
+    field: "물",
+    code: "12역학02",
+    def: "고열원에서 열을 받아 일부를 일로 바꾸고 나머지를 저열원으로 내보내는 장치.",
+    points: ["열효율 = 한 일 ÷ 공급받은 열 = 1 − (방출한 열 ÷ 공급받은 열)", "열의 일부는 반드시 저열원으로 빠져나가므로 열효율은 1(100%)이 될 수 없다", "자연 현상은 무질서도가 커지는 방향으로 일어난다(비가역 과정)"],
+    blank: "열기관은 받은 열의 일부를 반드시 버려야 하므로 열효율이 [100%|1]가 될 수 없다.",
+    related: ["efficiency"]
+  },
+  {
+    id: "doppler",
+    term: "도플러 효과",
+    aliases: ["음원"],
+    subject: "역학과 에너지",
+    field: "물",
+    code: "12역학03",
+    def: "음원과 관찰자가 서로 가까워지거나 멀어질 때 관찰되는 소리의 진동수가 달라지는 현상.",
+    points: ["가까워지면 진동수가 커져 높은 소리로, 멀어지면 낮은 소리로 들린다", "구급차 사이렌, 스피드건, 초음파 혈류 측정에 쓰인다", "별빛의 적색 편이도 같은 원리로 해석한다"],
+    blank: "음원이 관찰자에게 다가오면 관찰되는 소리의 [진동수]가 커진다.",
+    related: ["spectrum"]
+  },
+  {
+    id: "lorentz",
+    term: "로런츠 힘",
+    aliases: ["자기력"],
+    subject: "전자기와 양자",
+    field: "물",
+    code: "12전자01",
+    def: "자기장 속에서 움직이는 전하가 받는 힘. 힘의 방향은 전하의 속도와 자기장 모두에 수직이다.",
+    points: ["전하가 자기장에 수직으로 들어가면 크기는 qvB이다", "힘이 속도에 수직이라 일을 하지 않고, 전하는 원운동을 한다", "질량 분석기, 입자 가속기, 오로라 현상에 쓰이거나 나타난다"],
+    blank: "자기장에 수직으로 들어간 전하는 로런츠 힘을 받아 [원운동]을 한다.",
+    related: ["induction"]
+  },
+  {
+    id: "tunneling",
+    term: "터널 효과",
+    aliases: ["양자 터널링"],
+    subject: "전자기와 양자",
+    field: "물",
+    code: "12전자03",
+    def: "입자가 넘을 수 없을 만큼 높은 에너지 장벽을 일정한 확률로 통과하는 양자 현상.",
+    points: ["입자를 확률 파동으로 보기 때문에 나타나는 현상이다", "장벽이 얇을수록 통과할 확률이 커진다", "주사 터널링 현미경, 플래시 메모리에 활용된다"],
+    blank: "입자가 에너지 장벽을 확률적으로 통과하는 현상을 [터널 효과|터널링]라 한다.",
+    related: ["semiconductor"]
+  }
+]);
+
+</script>
+<script>
+/* content/concepts-che.js */
+// 개념 사전 · 화학
+// 항목 하나 = 개념 하나. id는 영문 소문자와 - 만 (주소에 쓰임), related에는 다른 개념의 id.
+// aliases: 본문에서 이 낱말이 나오면 이 개념으로 자동 링크됩니다 (같은 뜻·하위 용어).
+// blank 문장의 [대괄호] 부분이 빈칸 문제의 정답이 됩니다.
+Q25.add("concepts", [
+  {
+    id: "valence-electron",
+    term: "원자가 전자",
+    aliases: ["주기율표","전자 배치","비활성 기체"],
+    subject: "통합과학",
+    field: "화",
+    code: "1-02-03",
+    def: "가장 바깥 전자 껍질에 있는 전자. 원소의 화학적 성질을 결정한다.",
+    points: ["같은 족 원소는 원자가 전자 수가 같아 성질이 비슷하다","1족 알칼리 금속은 반응성이 크고, 18족은 안정하다"],
+    blank: "같은 족 원소는 [원자가 전자] 수가 같아 화학적 성질이 비슷하다.",
+    deep: "화Ⅰ 원자의 세계: 이온화 에너지, 원자 반지름의 주기성",
+    related: ["ionic-bond","covalent-bond"]
+  },
+  {
+    id: "ionic-bond",
+    term: "이온 결합",
+    aliases: ["양이온","음이온"],
+    subject: "통합과학",
+    field: "화",
+    code: "1-02-04",
+    def: "금속 원자가 잃은 전자를 비금속 원자가 얻어 생긴 양이온과 음이온이 정전기적 인력으로 결합한 것.",
+    points: ["예: NaCl","고체에서는 전기가 통하지 않고, 녹이거나 수용액이 되면 통한다"],
+    blank: "이온 결합 물질은 고체 상태에서는 전기가 통하지 않지만 [수용액] 상태에서는 통한다.",
+    deep: "화Ⅰ 화학 결합: 이온 결합의 에너지와 이온 사이 거리",
+    related: ["covalent-bond","oxidation","valence-electron"]
+  },
+  {
+    id: "covalent-bond",
+    term: "공유 결합",
+    aliases: ["전자쌍"],
+    subject: "통합과학",
+    field: "화",
+    code: "1-02-04",
+    def: "비금속 원자끼리 전자쌍을 공유하는 결합.",
+    points: ["H₂는 단일, O₂는 이중, N₂는 삼중 결합","물(H₂O)도 공유 결합 물질이다"],
+    blank: "산소 분자(O₂)는 두 원자가 전자쌍 2개를 공유하는 [이중] 결합을 한다.",
+    deep: "화Ⅰ 분자의 세계: 결합의 극성, 분자 구조",
+    related: ["ionic-bond"]
+  },
+  {
+    id: "oxidation",
+    term: "산화",
+    aliases: ["환원","제련","부식"],
+    subject: "통합과학",
+    field: "화",
+    code: "2-01-03",
+    def: "물질이 산소를 얻거나 전자를 잃는 반응. 환원과 항상 동시에 일어난다.",
+    points: ["환원: 산소를 잃거나 전자를 얻음","예: 광합성과 세포 호흡, 철의 제련과 부식, 연소"],
+    blank: "산화와 환원은 항상 [동시에] 일어난다.",
+    deep: "화Ⅰ 역동적인 화학 반응: 산화수, 산화제와 환원제",
+    related: ["ionic-bond","neutralization"]
+  },
+  {
+    id: "neutralization",
+    term: "중화 반응",
+    aliases: ["중화","구경꾼 이온","H⁺"],
+    subject: "통합과학",
+    field: "화",
+    code: "2-01-04",
+    def: "산의 H⁺와 염기의 OH⁻가 만나 물이 되는 반응.",
+    points: ["H⁺ + OH⁻ → H₂O, 열이 발생한다","반응하지 않는 구경꾼 이온은 그대로 남는다","넣은 부피에 따른 이온 수 그래프가 단골"],
+    blank: "중화 반응에서 반응에 참여하지 않는 이온을 [구경꾼] 이온이라 한다.",
+    deep: "화Ⅰ 역동적인 화학 반응: 중화 적정, 몰 농도 계산",
+    related: ["oxidation","exothermic"]
+  },
+  {
+    id: "exothermic",
+    term: "발열 반응",
+    aliases: ["흡열","광합성","세포 호흡","연소"],
+    subject: "통합과학",
+    field: "화",
+    code: "2-01-05",
+    def: "반응하면서 주위로 에너지를 내보내는 반응.",
+    points: ["예: 연소, 중화, 세포 호흡","흡열 반응: 광합성, 열분해, 냉각 팩"],
+    blank: "광합성은 빛에너지를 흡수하는 [흡열] 반응이다.",
+    deep: "화Ⅱ 반응엔탈피, 헤스 법칙",
+    related: ["neutralization","fusion"]
+  },
+  {
+    id: "mole",
+    term: "몰",
+    aliases: ["몰질량", "아보가드로 수"],
+    subject: "화학",
+    field: "화",
+    code: "12화학01",
+    def: "입자 6.02×10²³개를 한 묶음으로 세는 단위. 화학 반응의 양적 관계를 나타낼 때 쓴다.",
+    points: ["물질 1몰의 질량을 몰질량(g/mol)이라 한다", "화학 반응식의 계수비는 반응하는 물질의 몰수비와 같다", "기체는 같은 온도·압력에서 같은 부피에 같은 몰수가 들어 있다"],
+    blank: "입자 6.02×10²³개의 묶음을 1 [몰]이라 한다.",
+    related: ["covalent-bond"]
+  },
+  {
+    id: "le-chatelier",
+    term: "르샤틀리에 원리",
+    aliases: ["평형 이동", "화학 평형"],
+    subject: "화학",
+    field: "화",
+    code: "12화학03",
+    def: "평형 상태에 있는 반응에 농도·압력·온도 변화를 주면, 그 변화를 줄이는 방향으로 평형이 이동한다는 원리.",
+    points: ["반응물을 더 넣으면 정반응 쪽으로 이동한다", "온도를 높이면 흡열 반응 쪽으로 이동한다", "기체 반응에서 압력을 높이면 기체 몰수가 줄어드는 쪽으로 이동한다"],
+    blank: "평형 상태에서 온도를 높이면 [흡열] 반응 쪽으로 평형이 이동한다.",
+    related: ["exothermic"]
+  },
+  {
+    id: "ideal-gas",
+    term: "이상 기체 방정식",
+    aliases: ["PV=nRT"],
+    subject: "물질과 에너지",
+    field: "화",
+    code: "12물에01",
+    def: "기체의 압력(P), 부피(V), 몰수(n), 절대 온도(T) 사이의 관계식 PV = nRT.",
+    points: ["온도가 일정하면 압력과 부피는 반비례한다", "압력이 일정하면 부피는 절대 온도에 비례한다", "실제 기체는 높은 온도·낮은 압력일수록 이상 기체에 가깝다"],
+    blank: "이상 기체 방정식은 PV = [nRT]이다.",
+    related: ["mole"]
+  },
+  {
+    id: "hess",
+    term: "헤스 법칙",
+    aliases: ["반응 엔탈피", "엔탈피"],
+    subject: "물질과 에너지",
+    field: "화",
+    code: "12물에03",
+    def: "화학 반응의 엔탈피 변화는 반응 경로와 관계없이 처음 상태와 나중 상태로만 정해진다는 법칙.",
+    points: ["직접 측정하기 어려운 반응열을 다른 반응식의 합으로 구할 수 있다", "반응식을 뒤집으면 엔탈피 변화의 부호가 바뀐다", "반응식에 계수를 곱하면 엔탈피 변화에도 같은 수를 곱한다"],
+    blank: "반응 엔탈피는 [경로]와 관계없이 처음과 나중 상태로만 결정된다.",
+    related: ["exothermic"]
+  },
+  {
+    id: "bronsted",
+    term: "브뢴스테드-라우리 산 염기",
+    aliases: ["짝산", "짝염기", "양성자 주개"],
+    subject: "화학 반응의 세계",
+    field: "화",
+    code: "12반응01",
+    def: "H⁺(양성자)를 내주는 물질을 산, 받는 물질을 염기로 정의하는 산 염기 개념.",
+    points: ["산이 H⁺를 내주고 남은 것이 그 산의 짝염기다", "물은 상대에 따라 산도 되고 염기도 되는 양쪽성 물질이다", "물에 녹지 않은 상태의 반응까지 산 염기로 설명할 수 있다"],
+    blank: "브뢴스테드-라우리 정의에서 산은 H⁺를 [내주는] 물질이다.",
+    related: ["neutralization"]
+  },
+  {
+    id: "functional-group",
+    term: "작용기",
+    aliases: ["알코올", "카복실산"],
+    subject: "화학 반응의 세계",
+    field: "화",
+    code: "12반응03",
+    def: "탄소 화합물의 성질을 결정하는 특정 원자 묶음.",
+    points: ["알코올은 -OH, 알데하이드는 -CHO, 카복실산은 -COOH를 가진다", "작용기가 바뀌면 화합물의 성질도 바뀐다", "에탄올이 산화되면 아세트알데하이드를 거쳐 아세트산이 된다"],
+    blank: "카복실산의 작용기는 [-COOH|COOH]이다.",
+    related: ["oxidation"]
+  }
+]);
+
+</script>
+<script>
+/* content/concepts-bio.js */
+// 개념 사전 · 생명과학
+// 항목 하나 = 개념 하나. id는 영문 소문자와 - 만 (주소에 쓰임), related에는 다른 개념의 id.
+// aliases: 본문에서 이 낱말이 나오면 이 개념으로 자동 링크됩니다 (같은 뜻·하위 용어).
+// blank 문장의 [대괄호] 부분이 빈칸 문제의 정답이 됩니다.
+Q25.add("concepts", [
+  {
+    id: "protein",
+    term: "단백질",
+    aliases: ["아미노산","펩타이드 결합"],
+    subject: "통합과학",
+    field: "생",
+    code: "1-02-05",
+    def: "아미노산이 펩타이드 결합으로 연결된 뒤 접혀 입체 구조를 이룬 물질.",
+    points: ["입체 구조가 기능을 결정한다","효소, 항체, 호르몬 등이 단백질이다"],
+    blank: "단백질의 기본 단위체는 [아미노산]이다.",
+    deep: "생Ⅱ 세포의 구성 물질: 단백질의 1~4차 구조",
+    related: ["nucleic-acid","enzyme","silicate"]
+  },
+  {
+    id: "nucleic-acid",
+    term: "핵산",
+    aliases: ["뉴클레오타이드","DNA"],
+    subject: "통합과학",
+    field: "생",
+    code: "1-02-05",
+    def: "뉴클레오타이드(인산+당+염기)가 연결된 물질. DNA와 RNA가 있다.",
+    points: ["DNA는 A-T, G-C가 상보적으로 짝을 이루는 이중 나선","유전 정보를 저장하고 전달한다"],
+    blank: "핵산의 기본 단위체인 뉴클레오타이드는 인산, 당, [염기]로 이루어진다.",
+    deep: "생Ⅱ 유전자의 발현: DNA 복제",
+    related: ["transcription","protein"]
+  },
+  {
+    id: "virus",
+    term: "바이러스",
+    aliases: ["숙주"],
+    subject: "통합과학",
+    field: "생",
+    code: "1-02-05",
+    def: "단백질 껍질과 핵산으로 이루어진, 숙주 세포 안에서만 증식하는 병원체.",
+    points: ["스스로 물질대사를 하지 못한다","핵산과 단백질이라는 생명체 구성 물질을 가진다"],
+    blank: "바이러스는 [숙주 세포] 안에서만 증식할 수 있다.",
+    deep: "생Ⅰ 항상성과 몸의 기능: 병원체의 종류",
+    related: ["infection","nucleic-acid"]
+  },
+  {
+    id: "enzyme",
+    term: "효소",
+    aliases: ["활성화 에너지","생체 촉매"],
+    subject: "통합과학",
+    field: "생",
+    code: "1-03-05",
+    def: "생명체에서 화학 반응을 빠르게 하는 생체 촉매.",
+    points: ["활성화 에너지를 낮춘다","기질 특이성이 있고, 온도와 pH의 영향을 받는다","반응 전후에 변하지 않아 반복해 쓰인다"],
+    blank: "효소는 반응의 [활성화 에너지]를 낮춰 반응 속도를 높인다.",
+    deep: "생Ⅱ 세포와 물질대사: 효소 저해제, 기질 농도와 반응 속도",
+    related: ["protein","cell-membrane"]
+  },
+  {
+    id: "cell-membrane",
+    term: "세포막",
+    aliases: ["삼투","인지질"],
+    subject: "통합과학",
+    field: "생",
+    code: "1-03-05",
+    def: "인지질 2중층과 막단백질로 된, 세포 안팎의 물질 출입을 조절하는 막.",
+    points: ["확산: 농도가 높은 곳에서 낮은 곳으로","삼투: 반투과성 막을 통해 물이 이동"],
+    blank: "세포막은 인지질 [2중층]과 막단백질로 이루어져 있다.",
+    deep: "생Ⅱ 세포와 물질대사: 능동 수송, 세포내 섭취",
+    related: ["enzyme"]
+  },
+  {
+    id: "transcription",
+    term: "전사",
+    aliases: ["번역","RNA","유전 정보"],
+    subject: "통합과학",
+    field: "생",
+    code: "1-03-06",
+    def: "DNA의 유전 정보가 RNA로 옮겨지는 과정.",
+    points: ["DNA → (전사) → RNA → (번역) → 단백질","염기 3개가 아미노산 1개를 지정한다"],
+    blank: "RNA의 정보에 따라 단백질이 합성되는 과정을 [번역]이라 한다.",
+    deep: "생Ⅱ 유전자의 발현: 유전부호, 유전자 발현 조절",
+    related: ["nucleic-acid","genome"]
+  },
+  {
+    id: "genome",
+    term: "유전체 분석",
+    aliases: ["유전체"],
+    subject: "통합과학",
+    field: "생",
+    code: "1-03-06",
+    def: "생물이 가진 유전 정보 전체(유전체)의 염기 서열을 읽고 해석하는 기술.",
+    points: ["질병 진단, 맞춤 의료, 종 분류에 쓰인다","빅데이터·인공지능 분석과 함께 쓰인다"],
+    blank: "한 생물이 가진 유전 정보 전체를 [유전체]라 한다.",
+    deep: "생Ⅱ 생명공학 기술: 유전자 재조합, PCR",
+    related: ["transcription","big-data"]
+  },
+  {
+    id: "natural-selection",
+    term: "자연선택",
+    aliases: ["변이","진화","생물 다양성","항생제 내성"],
+    subject: "통합과학",
+    field: "생",
+    code: "2-01-02",
+    def: "환경에 유리한 변이를 가진 개체가 더 많이 살아남아 자손을 남기는 과정.",
+    points: ["개체가 노력으로 얻은 형질은 유전되지 않는다","예: 항생제 내성 세균, 핀치의 부리"],
+    blank: "같은 종 안의 개체 사이에 나타나는 형질 차이를 [변이]라 한다.",
+    deep: "생Ⅱ 생물의 진화와 다양성: 하디-바인베르크 평형, 종 분화",
+    related: ["mass-extinction","virus"]
+  },
+  {
+    id: "eco-balance",
+    term: "생태계 평형",
+    aliases: ["먹이 관계","먹이 그물","생태 피라미드","생태계"],
+    subject: "통합과학",
+    field: "생",
+    code: "2-02-02",
+    def: "생태계에서 생물의 종류와 개체 수가 비교적 일정하게 유지되는 상태.",
+    points: ["먹이 관계를 통해 일시적 변화가 다시 회복된다","먹이 그물이 복잡할수록 평형이 잘 유지된다","에너지는 상위 단계로 갈수록 줄어 생태 피라미드가 생긴다"],
+    blank: "먹이 그물이 [복잡]할수록 생태계 평형이 잘 유지된다.",
+    deep: "생Ⅰ 생태계와 상호작용: 개체군 생장 곡선, 군집 천이",
+    related: ["carbon-cycle"]
+  },
+  {
+    id: "infection",
+    term: "감염병 진단",
+    aliases: ["병원체","백신","감염병"],
+    subject: "통합과학",
+    field: "생",
+    code: "2-03-01",
+    def: "병원체의 유전 물질이나 단백질을 찾아 감염 여부를 확인하는 것.",
+    points: ["유전자 증폭 검사, 항원·항체 검사","역학 데이터로 확산 경로를 추적한다"],
+    blank: "감염병 진단에는 병원체의 [유전 물질]을 증폭해 찾는 방법이 쓰인다.",
+    deep: "생Ⅰ 항상성과 몸의 기능: 특이적·비특이적 방어 작용, 백신",
+    related: ["virus","big-data"]
+  },
+  {
+    id: "population",
+    term: "개체군",
+    aliases: ["군집", "환경 저항"],
+    subject: "생명과학",
+    field: "생",
+    code: "12생과01",
+    def: "일정한 지역에서 함께 사는 같은 종 개체들의 무리.",
+    points: ["실제 개체군은 환경 저항 때문에 S자형 생장 곡선을 그린다", "환경 수용력은 그 환경에서 유지될 수 있는 최대 개체 수다", "여러 개체군이 모여 군집을 이룬다"],
+    blank: "환경 저항 때문에 실제 개체군의 생장 곡선은 [S자형]을 나타낸다.",
+    related: ["eco-balance"]
+  },
+  {
+    id: "negative-feedback",
+    term: "음성 피드백",
+    aliases: ["항상성", "인슐린"],
+    subject: "생명과학",
+    field: "생",
+    code: "12생과02",
+    def: "어떤 작용의 결과가 그 작용을 억제하는 조절 방식. 몸의 상태를 일정하게 유지하는 항상성의 핵심이다.",
+    points: ["혈당이 높아지면 인슐린이 분비되어 혈당을 낮춘다", "티록신이 많아지면 그 분비를 촉진하던 호르몬의 분비가 줄어든다", "체온 조절도 음성 피드백으로 이루어진다"],
+    blank: "결과가 원인을 억제해 상태를 일정하게 유지하는 조절을 [음성 피드백]이라 한다.",
+    related: ["enzyme"]
+  },
+  {
+    id: "atp",
+    term: "ATP",
+    aliases: ["ADP"],
+    subject: "세포와 물질대사",
+    field: "생",
+    code: "12세포02",
+    def: "세포에서 에너지를 저장하고 전달하는 물질. 아데노신에 인산 3개가 붙어 있다.",
+    points: ["ATP가 ADP와 무기 인산으로 분해될 때 에너지가 방출된다", "세포 호흡으로 얻은 에너지로 ADP에서 ATP를 만든다", "근육 수축, 능동 수송, 물질 합성에 쓰인다"],
+    blank: "ATP가 ADP와 무기 인산으로 [분해]될 때 에너지가 방출된다.",
+    related: ["enzyme"]
+  },
+  {
+    id: "calvin",
+    term: "캘빈 회로",
+    aliases: ["탄소 고정", "명반응"],
+    subject: "세포와 물질대사",
+    field: "생",
+    code: "12세포03",
+    def: "엽록체의 스트로마에서 CO₂를 고정해 포도당 같은 유기물을 만드는 광합성 과정.",
+    points: ["명반응에서 만든 ATP와 NADPH를 사용한다", "CO₂가 유기물에 결합되는 것을 탄소 고정이라 한다", "빛이 직접 필요하지 않지만 명반응 산물이 있어야 진행된다"],
+    blank: "캘빈 회로는 엽록체의 [스트로마]에서 일어난다.",
+    related: ["exothermic", "carbon-cycle"]
+  },
+  {
+    id: "semi-conservative",
+    term: "반보존적 복제",
+    aliases: ["DNA 복제"],
+    subject: "생물의 유전",
+    field: "생",
+    code: "12유전01",
+    def: "DNA가 복제될 때 원래 두 가닥이 각각 주형이 되어, 새 DNA는 옛 가닥 하나와 새 가닥 하나로 이루어지는 방식.",
+    points: ["상보적 염기쌍(A-T, G-C)에 따라 새 가닥이 만들어진다", "메셀슨과 스탈의 질소 동위원소 실험으로 증명되었다", "유전 정보가 정확하게 다음 세대 세포로 전달되는 바탕이다"],
+    blank: "복제된 DNA가 옛 가닥 하나와 새 가닥 하나로 이루어지는 방식을 [반보존적] 복제라 한다.",
+    related: ["nucleic-acid", "transcription"]
+  },
+  {
+    id: "monoclonal",
+    term: "단일클론항체",
+    aliases: ["항체", "항원"],
+    subject: "생물의 유전",
+    field: "생",
+    code: "12유전03",
+    def: "한 종류의 항원 결정 부위에만 결합하는, 한 가지 B 림프구 계통에서 만든 동일한 항체.",
+    points: ["임신·감염병 진단 키트에 쓰인다", "암세포만 골라 약물을 전달하는 표적 치료에 쓰인다", "B 림프구와 암세포를 융합한 세포로 대량 생산한다"],
+    blank: "한 종류의 항원에만 결합하는 동일한 항체를 [단일클론항체]라 한다.",
+    related: ["infection", "genome"]
+  }
+]);
+
+</script>
+<script>
+/* content/concepts-ear.js */
+// 개념 사전 · 지구과학
+// 항목 하나 = 개념 하나. id는 영문 소문자와 - 만 (주소에 쓰임), related에는 다른 개념의 id.
+// aliases: 본문에서 이 낱말이 나오면 이 개념으로 자동 링크됩니다 (같은 뜻·하위 용어).
+// blank 문장의 [대괄호] 부분이 빈칸 문제의 정답이 됩니다.
+Q25.add("concepts", [
+  {
+    id: "spectrum",
+    term: "스펙트럼",
+    aliases: ["흡수선","선 스펙트럼"],
+    subject: "통합과학",
+    field: "지",
+    code: "1-02-01",
+    def: "빛을 파장에 따라 나눈 띠. 흡수선·방출선의 위치로 원소를 알 수 있다.",
+    points: ["원소마다 고유한 선 스펙트럼을 가진다","별빛의 흡수선으로 별의 구성 원소를 추론한다"],
+    blank: "별빛의 [흡수선] 위치를 보면 별을 이루는 원소를 알 수 있다.",
+    deep: "지Ⅰ 별과 외계행성계: 분광형과 표면 온도",
+    related: ["big-bang","fusion"]
+  },
+  {
+    id: "big-bang",
+    term: "빅뱅",
+    aliases: ["우주배경복사"],
+    subject: "통합과학",
+    field: "지",
+    code: "1-02-01",
+    def: "우주가 매우 뜨겁고 밀도 높은 상태에서 팽창하며 식어 왔다는 이론.",
+    points: ["기본 입자 → 양성자·중성자 → 수소·헬륨 원자핵 → 원자 순으로 생성","증거: 우주배경복사, 수소와 헬륨의 질량비 약 3:1"],
+    blank: "빅뱅 우주론의 증거로 우주배경복사와 수소:헬륨 질량비 약 [3:1]이 있다.",
+    deep: "지Ⅰ 외부 은하와 우주 팽창: 허블 법칙, 암흑 에너지",
+    related: ["spectrum","stellar-evolution"]
+  },
+  {
+    id: "stellar-evolution",
+    term: "별의 진화",
+    aliases: ["초신성","무거운 별"],
+    subject: "통합과학",
+    field: "지",
+    code: "1-02-02",
+    def: "별이 질량에 따라 핵융합 단계를 거치며 일생을 마치는 과정.",
+    points: ["질량이 큰 별일수록 중심에서 더 무거운 원소까지 만든다(최대 철)","철보다 무거운 원소는 초신성 폭발에서 생긴다","이렇게 만들어진 원소가 지구와 생명체의 재료가 되었다"],
+    blank: "철보다 무거운 원소는 [초신성] 폭발 과정에서 만들어진다.",
+    deep: "지Ⅰ 별과 외계행성계: H-R도, 주계열성, 백색왜성·중성자별",
+    related: ["fusion","big-bang"]
+  },
+  {
+    id: "silicate",
+    term: "규산염 광물",
+    aliases: ["SiO₄","광물"],
+    subject: "통합과학",
+    field: "지",
+    code: "1-02-05",
+    def: "규소 1개와 산소 4개로 된 SiO₄ 사면체가 기본 단위인 광물.",
+    points: ["사면체가 연결되는 방식(독립·단사슬·복사슬·판상·망상)에 따라 성질이 달라진다","지각을 이루는 광물의 대부분이다"],
+    blank: "규산염 광물의 기본 단위는 [SiO₄ 사면체]이다.",
+    deep: "지Ⅱ 지구의 구성 물질: 광물의 결정 구조와 쪼개짐",
+    related: ["protein","nucleic-acid"]
+  },
+  {
+    id: "earth-system",
+    term: "지구시스템",
+    aliases: ["권역","기권","지권","수권","생물권"],
+    subject: "통합과학",
+    field: "지",
+    code: "1-03-01",
+    def: "지권·수권·기권·생물권·외권이 에너지와 물질을 주고받는 체계.",
+    points: ["에너지원: 태양 에너지(가장 큼), 지구 내부 에너지, 조력 에너지","물과 탄소가 권역 사이를 순환한다"],
+    blank: "지구시스템의 에너지원 중 가장 큰 것은 [태양 에너지]이다.",
+    related: ["carbon-cycle","plate-tectonics"]
+  },
+  {
+    id: "carbon-cycle",
+    term: "탄소 순환",
+    aliases: ["화석 연료"],
+    subject: "통합과학",
+    field: "지",
+    code: "1-03-01",
+    def: "탄소가 기권·수권·생물권·지권 사이를 이동하는 과정.",
+    points: ["광합성은 기권 → 생물권, 호흡은 생물권 → 기권","화석 연료 연소는 지권의 탄소를 짧은 시간에 기권으로 옮긴다"],
+    blank: "화석 연료를 태우면 [지권]에 저장된 탄소가 기권으로 이동한다.",
+    related: ["earth-system","global-warming"]
+  },
+  {
+    id: "plate-tectonics",
+    term: "판 구조론",
+    aliases: ["판의 경계","맨틀 대류","판 이동","판게아"],
+    subject: "통합과학",
+    field: "지",
+    code: "1-03-02",
+    def: "지각과 상부 맨틀로 된 판이 맨틀 대류로 움직이며 지각 변동을 일으킨다는 이론.",
+    points: ["발산형: 해령, 열곡대","수렴형: 해구, 습곡 산맥, 호상 열도","보존형: 변환 단층"],
+    blank: "해령은 판의 [발산형] 경계에서 만들어진다.",
+    deep: "지Ⅰ 고체 지구의 변화: 고지자기, 플룸 구조론",
+    related: ["earth-system","mass-extinction"]
+  },
+  {
+    id: "mass-extinction",
+    term: "대멸종",
+    aliases: ["지질 시대","화석"],
+    subject: "통합과학",
+    field: "지",
+    code: "2-01-01",
+    def: "짧은 시간에 많은 생물 종이 한꺼번에 사라진 사건. 지질 시대를 나누는 기준이 된다.",
+    points: ["원인: 대륙 분포 변화, 대규모 화산 활동, 운석 충돌, 급격한 기후 변화","고생대 말 판게아 형성, 중생대 말 운석 충돌"],
+    blank: "지질 시대는 화석에 나타난 생물의 급격한 변화, 즉 [대멸종]을 기준으로 나눈다.",
+    deep: "지Ⅰ 지구의 역사: 지층의 상대 연령, 방사성 동위 원소 절대 연령",
+    related: ["plate-tectonics","natural-selection"]
+  },
+  {
+    id: "el-nino",
+    term: "엘니뇨",
+    aliases: ["무역풍","용승","라니냐"],
+    subject: "통합과학",
+    field: "지",
+    code: "2-02-03",
+    def: "무역풍이 약해져 적도 부근 동태평양의 표층 수온이 평소보다 높아지는 현상.",
+    points: ["동태평양 용승 약화 → 수온 상승 → 강수 증가","라니냐는 반대로 무역풍이 강해진다"],
+    blank: "엘니뇨는 [무역풍]이 약해지면서 동태평양 수온이 높아지는 현상이다.",
+    deep: "지Ⅰ 대기와 해양의 상호작용: 워커 순환, 남방 진동",
+    related: ["global-warming"]
+  },
+  {
+    id: "global-warming",
+    term: "지구 온난화",
+    aliases: ["온실 효과","온실 기체","온난화","기후 변화","사막화"],
+    subject: "통합과학",
+    field: "지",
+    code: "2-02-03",
+    def: "온실 기체가 늘어 온실 효과가 강해지면서 지구 평균 기온이 오르는 현상.",
+    points: ["온실 효과 자체는 생명이 살 수 있는 온도를 유지해 준다","결과: 해수면 상승, 빙하 감소, 생물 분포 변화, 사막화 확대"],
+    blank: "대기 중 [온실 기체] 농도가 높아지면 지구 온난화가 일어난다.",
+    deep: "지Ⅰ 기후 변화: 지구 열수지, 기후 변화의 요인",
+    related: ["carbon-cycle","el-nino"]
+  },
+  {
+    id: "seawater-density",
+    term: "해수의 밀도",
+    aliases: ["심층 순환", "염분"],
+    subject: "지구과학",
+    field: "지",
+    code: "12지구01",
+    def: "해수의 밀도는 수온이 낮고 염분이 높을수록 커진다.",
+    points: ["수온·염분 관계를 나타낸 T-S도로 수괴를 구분한다", "극지방에서 차갑고 짠 물이 가라앉아 심층 순환이 시작된다", "심층 순환은 열을 고위도로 운반해 기후에 영향을 준다"],
+    blank: "해수의 밀도는 수온이 [낮고] 염분이 높을수록 커진다.",
+    related: ["el-nino", "global-warming"]
+  },
+  {
+    id: "hr-diagram",
+    term: "H-R도",
+    aliases: ["주계열성", "백색왜성"],
+    subject: "지구과학",
+    field: "지",
+    code: "12지구03",
+    def: "별의 표면 온도(또는 분광형)를 가로축, 광도(또는 절대 등급)를 세로축으로 별을 나타낸 그림.",
+    points: ["대부분의 별은 왼쪽 위에서 오른쪽 아래로 이어진 주계열에 있다", "주계열성은 중심에서 수소 핵융합을 한다", "거성은 오른쪽 위, 백색왜성은 왼쪽 아래에 있다"],
+    blank: "중심에서 수소 핵융합을 하는 별을 [주계열성]이라 한다.",
+    related: ["stellar-evolution", "fusion"]
+  },
+  {
+    id: "seismic-wave",
+    term: "지진파",
+    aliases: ["P파", "S파", "암영대"],
+    subject: "지구시스템과학",
+    field: "지",
+    code: "12지시01",
+    def: "지진이 일어날 때 퍼져 나가는 파동. 지구 내부를 통과하며 내부 구조를 알려 준다.",
+    points: ["P파는 종파로 고체·액체·기체를 모두 통과하고 가장 빠르다", "S파는 횡파로 고체만 통과한다", "S파가 외핵을 통과하지 못하는 것으로 외핵이 액체임을 알아냈다"],
+    blank: "S파는 [고체]만 통과하므로 외핵이 액체라는 근거가 된다.",
+    related: ["plate-tectonics", "earth-system"]
+  },
+  {
+    id: "tide",
+    term: "조석",
+    aliases: ["기조력", "사리", "조금"],
+    subject: "지구시스템과학",
+    field: "지",
+    code: "12지시02",
+    def: "달과 태양의 기조력 때문에 해수면이 주기적으로 오르내리는 현상.",
+    points: ["달에 의한 기조력이 태양에 의한 기조력보다 약 2배 크다", "태양·지구·달이 일직선일 때 조차가 큰 사리, 직각일 때 작은 조금이 된다", "조력 발전에 이용된다"],
+    blank: "달에 의한 기조력은 태양에 의한 기조력보다 약 [2배] 크다.",
+    related: ["renewable"]
+  },
+  {
+    id: "kepler",
+    term: "케플러 법칙",
+    aliases: ["타원 궤도", "공전 주기"],
+    subject: "행성우주과학",
+    field: "지",
+    code: "12행우01",
+    def: "행성 운동에 관한 세 법칙: 타원 궤도, 면적 속도 일정, 공전 주기의 제곱이 긴반지름의 세제곱에 비례.",
+    points: ["행성은 태양을 한 초점으로 하는 타원 궤도를 돈다", "행성이 태양에 가까울수록 빠르게 움직인다", "태양계를 지배하는 힘이 태양의 중력임을 보여 준다"],
+    blank: "공전 주기의 제곱은 궤도 긴반지름의 [세제곱]에 비례한다.",
+    related: ["free-fall"]
+  },
+  {
+    id: "parallax",
+    term: "연주 시차",
+    aliases: ["시차", "파섹"],
+    subject: "행성우주과학",
+    field: "지",
+    code: "12행우02",
+    def: "지구가 공전하면서 가까운 별의 위치가 달라 보이는 각도의 절반.",
+    points: ["거리(pc) = 1 ÷ 연주 시차(″)", "별이 멀수록 연주 시차가 작다", "지구가 공전한다는 직접적인 증거다"],
+    blank: "별까지의 거리(pc)는 연주 시차(″)의 [역수]이다.",
+    related: ["hr-diagram"]
+  }
+]);
+
+</script>
+<script>
+/* content/concepts-lab.js */
+// 개념 사전 · 과학탐구실험 (확장 샘플)
+// subject를 "과학탐구실험"으로 두면 과목 탭에서 따로 모입니다. code는 교육과정 코드(10과탐1-02 등)를 씁니다.
+Q25.add("concepts", [
+  {
+    id: "hypothesis",
+    term: "가설",
+    aliases: ["탐구 문제"],
+    subject: "과학탐구실험",
+    field: "실",
+    code: "10과탐1-02",
+    def: "탐구 문제에 대해 실험으로 확인할 수 있게 세운 잠정적인 답.",
+    points: ["\"~하면 ~할 것이다\"처럼 원인과 결과가 드러나게 쓴다","실험 결과가 가설과 다르면 가설을 고치고 다시 탐구한다"],
+    blank: "탐구 문제에 대해 실험으로 검증할 수 있게 세운 잠정적인 답을 [가설]이라 한다.",
+    related: ["variables", "control-group"]
+  },
+  {
+    id: "variables",
+    term: "변인 통제",
+    aliases: ["조작 변인","종속 변인","통제 변인"],
+    subject: "과학탐구실험",
+    field: "실",
+    code: "10과탐1-02",
+    def: "실험에서 확인하려는 조건 하나만 바꾸고 나머지 조건은 같게 유지하는 것.",
+    points: ["조작 변인: 일부러 바꾸는 조건","종속 변인: 조작 변인 때문에 달라져서 측정하는 값","통제 변인: 같게 유지하는 조건"],
+    blank: "실험에서 일부러 바꾸는 조건을 [조작 변인]이라 한다.",
+    related: ["hypothesis", "enzyme"]
+  },
+  {
+    id: "control-group",
+    term: "대조 실험",
+    aliases: ["대조군","실험군"],
+    subject: "과학탐구실험",
+    field: "실",
+    code: "10과탐1-02",
+    def: "조작 변인만 다르게 한 실험군과 대조군을 비교해 결과의 원인을 확인하는 실험.",
+    points: ["대조군은 조작을 하지 않은 비교 기준이다","대조군이 없으면 결과가 조작 때문인지 알 수 없다"],
+    blank: "실험군과 비교하기 위해 조작을 하지 않은 집단을 [대조군]이라 한다.",
+    related: ["variables"]
+  },
+  {
+    id: "repeat-error",
+    term: "반복 측정",
+    subject: "과학탐구실험",
+    field: "실",
+    code: "10과탐1-02",
+    def: "같은 조건에서 여러 번 측정해 평균을 내어 우연한 오차를 줄이는 방법.",
+    points: ["측정값의 흩어진 정도로 결과를 얼마나 믿을 수 있는지 판단한다","체계적인 오차(기구 문제)는 반복해도 줄지 않는다"],
+    blank: "같은 조건에서 여러 번 측정해 [평균]을 내면 우연한 오차를 줄일 수 있다.",
+    related: ["estimation", "measurement-standard"]
+  }
+]);
+
+</script>
+<script>
+/* content/essay.js */
+// 서술형 첨삭 문항. subject: 과목 이름(수능 모드는 통합과학만, 내신 모드는 고른 과목)
+// rubric: [채점 요소, 인정 핵심어 목록, 빠졌을 때 피드백]
+Q25.add("essays", [
+  {
+    subject: "통합과학",
+    field: "물",
+    code: "1-03-04",
+    question: "자동차의 에어백이 탑승자를 보호하는 원리를 충격량과 힘의 관계를 이용해 서술하시오.",
+    rubric: [["충격량이 같다는 점",["충격량","운동량"],"충돌 전후 운동량 변화(충격량)는 에어백이 있든 없든 같다는 점을 써야 합니다."],["충돌 시간이 늘어남",["시간"],"에어백이 충돌 시간을 길게 한다는 점이 핵심입니다."],["받는 힘이 줄어듦",["힘","줄"],"그 결과 탑승자가 받는 평균 힘이 작아진다는 결론까지 이어 주세요."]],
+    model: "에어백이 있어도 탑승자의 운동량 변화량, 즉 충격량은 같다. 에어백은 충돌 시간을 길게 하므로, 충격량 = 힘 × 시간에 따라 탑승자가 받는 평균 힘이 작아진다."
+  },
+  {
+    subject: "통합과학",
+    field: "화",
+    code: "2-01-04",
+    question: "묽은 염산에 수산화 나트륨 수용액을 조금씩 넣을 때, 용액 속 Na⁺와 Cl⁻의 수는 각각 어떻게 변하는지 이유와 함께 서술하시오.",
+    rubric: [["구경꾼 이온이라는 점",["구경꾼","반응하지","참여하지"],"Na⁺와 Cl⁻는 반응에 참여하지 않는 구경꾼 이온이라는 점을 밝혀야 합니다."],["Na⁺는 증가",["증가","늘어"],"넣어 주는 만큼 Na⁺는 계속 늘어난다는 점을 쓰세요."],["Cl⁻는 일정",["일정","변하지","그대로"],"Cl⁻는 처음 양 그대로 유지된다는 점을 쓰세요."]],
+    model: "Na⁺와 Cl⁻는 중화 반응에 참여하지 않는 구경꾼 이온이다. 따라서 Cl⁻의 수는 처음 그대로 일정하고, Na⁺의 수는 넣어 준 수산화 나트륨 수용액의 양만큼 계속 증가한다."
+  },
+  {
+    subject: "통합과학",
+    field: "지",
+    code: "2-02-03",
+    question: "엘니뇨가 발생했을 때 적도 부근 동태평양에서 나타나는 변화를 무역풍, 용승, 수온을 포함해 서술하시오.",
+    rubric: [["무역풍 약화",["무역풍"],"출발점은 무역풍이 약해지는 것입니다."],["용승 약화",["용승"],"동태평양의 용승이 약해진다는 연결 고리가 필요합니다."],["수온 상승",["수온","높아","상승"],"결과로 표층 수온이 평소보다 높아진다는 점을 쓰세요."]],
+    model: "엘니뇨가 발생하면 무역풍이 약해져 동태평양에서 차가운 심층수가 올라오는 용승이 약해진다. 그 결과 동태평양 표층 수온이 평소보다 높아지고, 강수량이 늘어나는 등 기상이 변한다."
+  },
+  {
+    subject: "통합과학",
+    field: "생",
+    code: "2-01-02",
+    question: "항생제를 자주 사용하면 항생제 내성 세균의 비율이 높아지는 까닭을 자연선택으로 서술하시오.",
+    rubric: [["원래 있던 변이",["변이","원래","이미"],"내성은 항생제 때문에 생긴 것이 아니라, 원래 집단에 있던 변이라는 점이 핵심입니다."],["내성균이 살아남음",["살아남","생존"],"항생제 환경에서 내성 세균이 더 많이 살아남는다는 점을 쓰세요."],["자손에게 전달",["번식","자손","증식","퍼"],"살아남은 세균이 증식해 내성 비율이 높아진다는 결론까지 써야 합니다."]],
+    model: "세균 집단에는 원래 항생제에 내성을 가진 변이가 있다. 항생제를 쓰면 내성이 없는 세균은 죽고 내성 세균이 더 많이 살아남아 증식하므로, 집단에서 내성 세균의 비율이 높아진다."
+  },
+  {
+    subject: "물리학",
+    field: "물",
+    code: "12물리01",
+    question: "두 수레가 마찰 없는 수평면에서 충돌했다. 충돌 전후에 두 수레의 운동량의 합이 보존되는 이유를 작용 반작용과 충격량을 이용해 서술하시오.",
+    rubric: [["외력이 없다는 조건", ["외력", "알짜힘", "마찰"], "두 수레 바깥에서 작용하는 힘(외력)이 없다는 조건을 먼저 밝혀야 합니다."], ["작용 반작용", ["작용", "반작용"], "충돌하는 동안 두 수레가 주고받는 힘은 크기가 같고 방향이 반대라는 점을 쓰세요."], ["충격량의 합이 0", ["충격량", "합", "상쇄"], "같은 시간 동안 작용하므로 두 수레가 받은 충격량의 합이 0이고, 그래서 운동량의 합이 변하지 않는다는 결론까지 이어 주세요."]],
+    model: "두 수레에 외력이 작용하지 않으므로, 충돌하는 동안 두 수레가 주고받는 힘은 작용 반작용 관계로 크기가 같고 방향이 반대이다. 두 힘이 같은 시간 동안 작용하므로 두 수레가 받은 충격량의 합은 0이고, 따라서 운동량의 합은 충돌 전후에 같다."
+  },
+  {
+    subject: "화학",
+    field: "화",
+    code: "12화학03",
+    question: "N₂(g) + 3H₂(g) ⇌ 2NH₃(g) 반응은 정반응이 발열 반응이다. 평형 상태에서 온도를 높이면 NH₃의 양이 어떻게 변하는지 르샤틀리에 원리로 서술하시오.",
+    rubric: [["흡열 방향으로 이동", ["흡열", "역반응"], "온도를 높이면 그 효과를 줄이는 흡열 방향, 즉 역반응 쪽으로 평형이 이동한다는 점이 핵심입니다."], ["NH₃ 감소", ["감소", "줄어"], "그 결과 NH₃의 양이 줄어든다는 결론을 쓰세요."], ["변화를 줄이는 방향이라는 원리", ["줄이는", "상쇄", "완화"], "르샤틀리에 원리의 내용(가해진 변화를 줄이는 방향으로 이동)을 근거로 밝혀 주세요."]],
+    model: "르샤틀리에 원리에 따라 평형은 가해진 변화를 줄이는 방향으로 이동한다. 온도를 높이면 열을 흡수하는 흡열 방향, 즉 역반응 쪽으로 평형이 이동하므로 NH₃의 양은 감소한다."
+  },
+  {
+    subject: "생명과학",
+    field: "생",
+    code: "12생과02",
+    question: "식사 후 혈당이 높아졌을 때 혈당이 다시 정상 범위로 돌아오는 과정을 호르몬과 피드백 방식을 포함해 서술하시오.",
+    rubric: [["인슐린 분비", ["인슐린"], "이자에서 인슐린이 분비된다는 점이 출발점입니다."], ["포도당 흡수·글리코젠 합성", ["글리코젠", "흡수", "저장"], "인슐린이 세포의 포도당 흡수와 간의 글리코젠 합성을 촉진해 혈당을 낮춘다는 작용을 쓰세요."], ["음성 피드백", ["음성 피드백", "피드백"], "혈당이 낮아지면 인슐린 분비가 줄어드는 음성 피드백으로 조절된다는 점까지 써야 합니다."]],
+    model: "혈당이 높아지면 이자에서 인슐린이 분비되어 세포의 포도당 흡수와 간에서의 글리코젠 합성을 촉진하므로 혈당이 낮아진다. 혈당이 정상으로 돌아오면 인슐린 분비가 줄어드는 음성 피드백으로 혈당이 일정하게 유지된다."
+  },
+  {
+    subject: "지구과학",
+    field: "지",
+    code: "12지구01",
+    question: "북대서양 그린란드 부근에서 표층 해수가 가라앉아 심층 순환이 시작되는 까닭을 해수의 밀도와 관련지어 서술하시오.",
+    rubric: [["수온이 낮음", ["수온", "차갑", "냉각"], "고위도에서 해수가 냉각되어 수온이 낮다는 점을 쓰세요."], ["염분이 높아짐", ["염분", "결빙", "얼"], "해수가 얼 때 염분이 빠져나와 주변 해수의 염분이 높아진다는 점이 필요합니다."], ["밀도가 커져 침강", ["밀도", "가라앉", "침강"], "수온이 낮고 염분이 높아 밀도가 커진 해수가 가라앉는다는 결론까지 이어 주세요."]],
+    model: "그린란드 부근의 표층 해수는 냉각되어 수온이 낮고, 해수가 얼 때 염분이 빠져나와 주변 해수의 염분이 높아진다. 수온이 낮고 염분이 높은 해수는 밀도가 커서 가라앉으며, 이것이 심층 순환의 시작이 된다."
+  }
+]);
+
+</script>
+<script>
+/* content/past.js */
+// 기출 해설. 시험 목록(exams)과 문항별 해설(past)로 나뉩니다. 문항 원문은 넣지 않습니다.
+// track: "수능"(평가원 시험) 또는 "내신"(학교 시험 유형). 내신은 subject로 과목을 정합니다.
+// status: "ready"(해설 공개) / "working"(작성 중) / "planned"(예정). count: 문항 수 (모르면 0, 해설을 쓸 때 채우기)
+// 내신 기출은 학교 시험지를 옮기지 않고, 자주 나오는 유형을 문항 번호 대신 "유형 1, 2…"로 정리합니다.
+Q25.add("exams", [
+  { id: "2028-sample-2504", track: "수능", name: "2025.4. 수능 예시문항", count: 25, status: "working" },
+  { id: "2028-sample-2409", track: "수능", name: "2024.9. 통합과학 예시문항", count: 0, status: "planned" },
+  { id: "2028-mock-2706", track: "수능", name: "2027.6. 평가원 모의평가", count: 25, status: "planned" },
+  { id: "naesin-tg1-mid", track: "내신", subject: "통합과학", name: "통합과학1 · 1학기 중간고사 자주 나오는 유형", count: 10, status: "working" },
+  { id: "naesin-phy-mid", track: "내신", subject: "물리학", name: "물리학 · 힘과 에너지 단원 자주 나오는 유형", count: 10, status: "planned" },
+  { id: "naesin-che-mid", track: "내신", subject: "화학", name: "화학 · 화학의 언어 단원 자주 나오는 유형", count: 10, status: "planned" },
+  { id: "naesin-bio-mid", track: "내신", subject: "생명과학", name: "생명과학 · 생명 시스템의 구성 단원 자주 나오는 유형", count: 10, status: "planned" },
+  { id: "naesin-ear-mid", track: "내신", subject: "지구과학", name: "지구과학 · 대기와 해양의 상호작용 단원 자주 나오는 유형", count: 10, status: "planned" }
+]);
+
+// 문항 해설: exam에는 위 exams의 id, sample: true는 "견본" 표시(실제 해설을 쓰면 지우기)
+Q25.add("past", [
+  {
+    exam: "2028-sample-2504",
+    no: 3,
+    sample: true,
+    type: "공통 원리형",
+    codes: "1-02-05, 1-03-06",
+    key: "단위체의 반복 결합",
+    summary: "광물과 생체 분자의 그림을 나란히 제시하고, 두 물질이 공유하는 구조 원리를 묻는 구조.",
+    trap: "단백질의 단위체를 뉴클레오타이드로 바꿔 놓은 보기",
+    level: "하"
+  },
+  {
+    exam: "2028-sample-2504",
+    no: 9,
+    sample: true,
+    type: "자료 해석형",
+    codes: "1-03-05",
+    key: "효소와 온도",
+    summary: "온도에 따른 반응 속도 그래프에서 최적 온도와 고온에서의 변화를 해석하는 구조.",
+    trap: "고온에서 느려지는 이유를 기질 부족으로 설명한 보기",
+    level: "중"
+  },
+  {
+    exam: "2028-sample-2504",
+    no: 17,
+    sample: true,
+    type: "연쇄 인과형",
+    codes: "1-03-02, 2-01-01",
+    key: "판 이동 → 대멸종",
+    summary: "대륙 분포 변화부터 생물 변화까지 이어지는 고리 중 빈칸을 채우는 구조.",
+    trap: "화살표 하나의 방향을 거꾸로 둔 보기",
+    level: "중"
+  },
+  {
+    exam: "2028-sample-2504",
+    no: 22,
+    sample: true,
+    type: "자료 해석형 + 공통 원리형",
+    codes: "2-01-04, 1-02-04",
+    key: "중화와 이온",
+    summary: "부피에 따른 이온 수 그래프와 전기 전도성을 함께 묻는 구조.",
+    trap: "구경꾼 이온의 수가 줄어든다고 쓴 보기",
+    level: "상"
+  },
+  {
+    exam: "naesin-tg1-mid",
+    no: 1,
+    sample: true,
+    type: "개념 확인 + 서술형",
+    codes: "1-01-02",
+    key: "기본량과 유도량",
+    summary: "여러 물리량을 기본량과 유도량으로 분류하고, 유도량 하나를 기본 단위로 풀어 쓰게 하는 유형. 서술형으로 단위를 풀어 쓰는 과정을 묻기도 한다.",
+    trap: "온도(K)나 물질량(mol)을 유도량으로 착각하게 만든 선지",
+    level: "하"
+  },
+  {
+    exam: "naesin-tg1-mid",
+    no: 2,
+    sample: true,
+    type: "자료 해석형",
+    codes: "1-02-04",
+    key: "이온 결합과 공유 결합",
+    summary: "고체·액체·수용액 상태의 전기 전도성 실험 결과표를 주고 물질의 결합 종류를 판단하게 하는 유형.",
+    trap: "설탕물처럼 물에 녹아도 전기가 통하지 않는 공유 결합 물질",
+    level: "중"
+  }
+]);
+
+</script>
+<script>
+/* content/generators.js */
+// 문제 생성기 템플릿. make(level)은 {q, data, options, answer, explain}을 돌려줍니다.
+// rnd(a,b): a~b 정수, pick(배열): 무작위 하나. 숫자가 매번 바뀌는 문제를 만들 때 씁니다.
+(function () {
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+
+  Q25.add("generators", [
+    {
+      id: "impulse", name: "물리 · 충격량 (1-03-04)", concept: "impulse",
+      make(lv) {
+        const m = rnd(1, 5) * (lv > 1 ? 2 : 1), v = rnd(2, 10), t1 = pick([0.02, 0.05, 0.1]), k = pick([5, 10, 20]);
+        const t2 = +(t1 * k).toFixed(2), I = m * v, F1 = Math.round(I / t1);
+        return {
+          q: `질량 ${m} kg인 수레가 ${v} m/s로 달리다 벽에 부딪혀 멈췄다. (가)는 딱딱한 벽에 ${t1}초, (나)는 완충 벽에 ${t2}초 동안 부딪혔다. 옳은 것은?`,
+          data: "운동량 변화량 = 질량 × 속력 변화 · 평균 힘 = 충격량 ÷ 충돌 시간",
+          options: [`두 수레가 받은 충격량은 ${I} N·s로 같고, (가)가 받은 평균 힘은 (나)의 ${k}배이다.`, `(나)가 받은 충격량이 (가)의 1/${k}이다.`, `(가)가 받은 평균 힘은 ${I} N이다.`],
+          answer: 0,
+          explain: `두 수레 모두 ${m} kg × ${v} m/s = ${I} kg·m/s의 운동량을 잃었으므로 충격량은 ${I} N·s로 같습니다. (가)의 평균 힘은 ${I} ÷ ${t1} = ${F1} N이고, 충돌 시간이 ${k}배 짧으니 힘은 ${k}배 큽니다.`
+        };
+      }
+    },
+    {
+      id: "efficiency", name: "물리 · 에너지 효율 (2-02-06)", concept: "efficiency",
+      make(lv) {
+        const inp = rnd(4, 20) * 100, pct = pick([20, 25, 30, 40, 45]), use = inp * pct / 100, heat = inp - use;
+        const opts = lv > 1 ? [`효율 ${pct}%, 열 ${heat} J`, `효율 ${100 - pct}%, 열 ${use} J`, `효율 ${pct}%, 열 ${inp} J`] : [`${pct}%`, `${100 - pct}%`, `${pct * 2}%`];
+        return {
+          q: `어떤 발전 장치에 ${inp} J의 에너지를 공급했더니 ${use} J이 전기 에너지로 바뀌었다. ${lv > 1 ? "나머지가 모두 열로 흩어졌다면, 효율과 열로 흩어진 에너지는?" : "이 장치의 에너지 효율은?"}`,
+          data: "효율(%) = 유용한 에너지 ÷ 공급한 에너지 × 100",
+          options: opts, answer: 0,
+          explain: `${use} ÷ ${inp} × 100 = ${pct}%입니다.${lv > 1 ? ` 에너지는 보존되므로 열로 흩어진 에너지는 ${inp} − ${use} = ${heat} J입니다.` : ""}`
+        };
+      }
+    },
+    {
+      id: "neutral", name: "화학 · 중화 이온 수 (2-01-04)", concept: "neutralization",
+      make(lv) {
+        const h = rnd(2, 6) * 2, add = rnd(1, h + 4), left = Math.max(h - add, 0), oh = Math.max(add - h, 0);
+        const ions = [["H⁺", left], ["Cl⁻", h], ["Na⁺", add], ["OH⁻", oh]];
+        const [nm, val] = pick(lv > 1 ? ions : ions.slice(0, 3));
+        const wrong = [...new Set([h, add, Math.abs(h - add), 0, h + add].filter(x => x !== val))].slice(0, 2);
+        const opts = shuffle([val, ...wrong]);
+        return {
+          q: `H⁺ ${h}개와 Cl⁻ ${h}개가 들어 있는 묽은 염산에, Na⁺와 OH⁻를 각각 ${add}개씩 포함한 수산화 나트륨 수용액을 넣었다. 반응이 끝난 뒤 용액 속 ${nm}의 수는?`,
+          data: "H⁺ + OH⁻ → H₂O · Na⁺와 Cl⁻는 구경꾼 이온",
+          options: opts.map(x => `${x}개`), answer: opts.indexOf(val),
+          explain: `H⁺와 OH⁻는 1:1로 반응해 물이 됩니다. 반응 후 H⁺ ${left}개, OH⁻ ${oh}개가 남고, 구경꾼 이온인 Cl⁻는 ${h}개, Na⁺는 ${add}개 그대로입니다. 따라서 ${nm}는 ${val}개입니다.`
+        };
+      }
+    },
+    {
+      id: "projectile", name: "물리 · 수평으로 던진 운동 (1-03-03)", concept: "free-fall",
+      make(lv) {
+        const t = rnd(1, 4), v = rnd(2, 8) * (lv > 1 ? 2 : 1), x = v * t, y = 5 * t * t;
+        return {
+          q: `높은 곳에서 물체를 수평 방향으로 ${v} m/s로 던졌더니 ${t}초 뒤 땅에 닿았다. 중력 가속도를 10 m/s²로 하고 공기 저항을 무시할 때 옳은 것은?`,
+          data: "수평: 등속 운동 · 연직: 자유 낙하 (h = ½gt²)",
+          options: [`수평 이동 거리 ${x} m, 떨어진 높이 ${y} m`, `수평 이동 거리 ${x * 2} m, 떨어진 높이 ${y} m`, `수평 이동 거리 ${x} m, 떨어진 높이 ${y * 2} m`],
+          answer: 0,
+          explain: `수평 방향은 등속이므로 ${v} × ${t} = ${x} m, 연직 방향은 자유 낙하이므로 ½ × 10 × ${t}² = ${y} m입니다.`
+        };
+      }
+    }
+  ]);
+})();
+
+</script>
+</head>
+<body>
+
+<header><div class="wrap bar">
+  <a class="logo" href="#home"><i>1Q</i><span data-brand>1Q25</span></a>
+  <nav class="main" aria-label="주 메뉴">
+    <a href="#dict">개념 사전</a><a href="#cloze">빈칸</a><a href="#essay">서술형</a><a href="#past">기출</a><a href="#gen">문제 생성</a><a href="#scope">출제 범위</a>
+  </nav>
+  <div class="me"><button class="tbtn" type="button" id="themeBtn" aria-label="화면 테마 바꾸기"></button><a class="btn ghost" href="#me">내 학습</a><button class="btn" type="button" id="loginBtn">로그인</button></div>
+</div></header>
+
+<main>
+
+<section class="view" data-view="home">
+  <div class="top"><div class="wrap">
+    <h1>통합과학, <b>개념부터 한 큐에.</b></h1>
+    <p class="mute" style="font-size:17px;margin:0">찾고 싶은 개념을 치거나, 아래 지도에서 바로 누르세요. 개념끼리는 서로 링크돼 있어 따라가며 읽을 수 있습니다.</p>
+    <div class="sbox">
+      <form id="hs" role="search" autocomplete="off"><label for="hq" class="sr">개념 검색</label><input id="hq" placeholder="개념, 용어, 성취기준 코드 (예: 충격량, 2-01-04)" aria-controls="sugg" aria-autocomplete="list"><button class="btn" type="submit">검색</button></form>
+      <div class="sugg" id="sugg" role="listbox" hidden></div>
+    </div>
+    <div class="subj" id="subj" role="group" aria-label="과목"></div>
+  </div></div>
+  <div class="wrap">
+    <div class="home">
+      <div class="map" id="map"></div>
+      <aside class="side">
+        <div class="panel today" id="today"></div>
+        <div class="panel"><h3>최근 본 개념</h3><ul class="list" id="recent"></ul></div>
+        <div class="panel"><h3>내 빈칸 기록</h3><div class="mini" id="mini"></div><p class="mute" style="font-size:13px;margin:10px 0 0" id="saveNote"></p></div>
+      </aside>
+    </div>
+    <div class="tools">
+      <a class="tool" href="#cloze"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 12h4M14 12h3"/></svg>랜덤 빈칸</a>
+      <a class="tool" href="#essay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>서술형 첨삭</a>
+      <a class="tool" href="#past"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>기출 해설</a>
+      <a class="tool" href="#gen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg>문제 생성기</a>
+      <a class="tool" href="#scope"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h12"/></svg>출제 범위</a>
+    </div>
+  </div>
+</section>
+
+<section class="view page" data-view="dict" hidden><div class="wrap">
+  <div class="ph"><h1>개념 사전</h1><p class="mute">밑줄 친 단어는 다른 개념으로 이어지는 링크입니다. 점선 상자는 기존 8과목에서 넘어온 심화 연결로, 출제 범위를 넘을 수 있습니다.</p></div>
+  <div class="search"><label for="dq" class="sr">사전 검색</label><input id="dq" type="search" placeholder="용어, 설명, 코드로 검색" autocomplete="off"></div>
+  <div class="filters" id="dfil"></div>
+  <div class="dict"><nav class="dlist" id="dlist" aria-label="개념 목록"></nav><article class="dview" id="dview" aria-live="polite"></article></div>
+</div></section>
+
+<section class="view page" data-view="cloze" hidden><div class="wrap">
+  <div class="ph"><h1>랜덤 빈칸 채우기</h1><p class="mute">개념 사전의 핵심 문장에서 무작위로 빈칸을 냅니다. 답을 입력하고 Enter를 누르세요. 틀린 문장은 '오답만' 탭에 모입니다.</p></div>
+  <div class="track" role="group" aria-label="학습 목적"><button type="button" data-track="수능">수능 대비</button><button type="button" data-track="내신">내신 대비</button></div><p class="tnote" data-tnote></p>
+  <div class="pickers" id="cpick"></div>
+  <div class="filters" id="cfil"></div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><a class="chip" id="ctag" style="text-decoration:none"></a><span class="mute" style="font-size:14px" id="cnum"></span></div>
+    <div class="cz" id="cz"></div>
+    <div class="row"><button class="btn" id="cchk" type="button">정답 확인</button><button class="btn ghost" id="cnext" type="button">다음 문장</button><button class="btn ghost" id="cshow" type="button">정답 보기</button></div>
+    <p id="cres" aria-live="polite" style="margin-top:14px;font-weight:700;min-height:28px"></p>
+    <div class="score"><span>맞힘 <b id="sOk">0</b></span><span>틀림 <b id="sNo">0</b></span><span>연속 <b id="sSt">0</b></span></div>
+  </div>
+</div></section>
+
+<section class="view page" data-view="essay" hidden><div class="wrap">
+  <div class="ph"><h1>서술형 첨삭</h1><p class="mute">기준표 채점은 채점 요소의 핵심어가 들어갔는지 바로 확인합니다. <span class="ai">AI</span> 첨삭은 문장의 논리와 빠진 연결 고리까지 읽고 고쳐 쓴 예시를 줍니다.</p></div>
+  <div class="track" role="group" aria-label="학습 목적"><button type="button" data-track="수능">수능 대비</button><button type="button" data-track="내신">내신 대비</button></div><p class="tnote" data-tnote></p>
+  <div class="pickers" id="epick"></div>
+  <div class="essay">
+    <div>
+      <label for="eq" style="font-weight:700;display:block;margin-bottom:6px">문제 고르기</label><select id="eq" class="sel"></select>
+      <div class="card" style="margin:16px 0;padding:20px;max-width:none"><span class="chip" id="etag"></span><p id="eprompt" style="font-size:18px;font-weight:500;margin:10px 0 0"></p></div>
+      <label for="ea" style="font-weight:700;display:block;margin-bottom:6px">내 답안 <span class="mute" id="ecount" style="font-weight:400;font-size:13px"></span></label><textarea id="ea" maxlength="1200" placeholder="두세 문장으로 써 보세요."></textarea>
+      <div class="row" style="margin-top:12px"><button class="btn" id="ego" type="button">기준표 채점</button><button class="btn" id="eai" type="button"><span class="ai" style="background:var(--on-ac);color:var(--ac)">AI</span> 첨삭</button><button class="btn ghost" id="emodel" type="button">모범 답안</button></div>
+    </div>
+    <div class="fb" id="efb" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="view page" data-view="past" hidden><div class="wrap">
+  <div class="ph"><h1>기출 해설</h1><p class="mute">문항 원문은 옮기지 않고 출처·번호와 구조 분석만 씁니다. 색칠된 칸은 해설이 있는 번호입니다.</p></div>
+  <div class="track" role="group" aria-label="학습 목적"><button type="button" data-track="수능">수능 대비</button><button type="button" data-track="내신">내신 대비</button></div><p class="tnote" data-tnote></p>
+  <div class="pickers" id="ppick"></div>
+  <div class="exsel"><label for="exam" style="font-weight:700">시험</label><select id="exam" class="sel"></select><span class="chip" id="exst"></span></div>
+  <div class="grid25" id="g25"></div>
+  <div class="sol" id="sol"></div>
+</div></section>
+
+<section class="view page" data-view="gen" hidden><div class="wrap">
+  <div class="ph"><h1>문제 생성기</h1><p class="mute">템플릿 문제는 숫자와 조건이 매번 바뀝니다. <span class="ai">AI</span> 문제는 고른 개념과 유형으로 새 문항을 만듭니다. 생성된 문제는 실제 시험 문항이 아닙니다.</p></div>
+  <div class="gen">
+    <form class="gform" id="gform">
+      <div class="tabs2" role="tablist"><button type="button" role="tab" id="gtT" aria-selected="true">템플릿</button><button type="button" role="tab" id="gtA" aria-selected="false">AI 생성</button></div>
+      <div id="gTpl"><label>유형<select class="sel" id="gtype"></select></label></div>
+      <div id="gAi" style="display:none;gap:14px">
+        <label>개념<select class="sel" id="gcon"></select></label>
+        <label>문항 유형<select class="sel" id="gkind"><option>개념 확인형</option><option>공통 원리형</option><option>연쇄 인과형</option><option>자료 해석형</option><option>일상·기술 맥락형</option></select></label>
+      </div>
+      <label>난이도<select class="sel" id="glv"><option value="1">기본</option><option value="2">응용</option></select></label>
+      <button class="btn" type="submit">새 문제 만들기</button>
+      <p class="mute" id="gnote" style="font-size:13px;margin:0"></p>
+    </form>
+    <div class="gq" id="gq"></div>
+  </div>
+</div></section>
+
+<section class="view page" data-view="scope" hidden><div class="wrap">
+  <div class="ph"><h1>출제 범위</h1><p class="mute">수능 출제 범위인 통합과학1·2의 31개 성취기준과, 기존 8과목 중 어디서 왔는지입니다. 성취기준 문장은 요약입니다.</p></div>
+  <div class="scopeg" id="scopeg"></div>
+  <h2 style="margin-top:48px">내신 과목 전체 단원</h2>
+  <p class="mute" style="max-width:44em">2022 개정 교육과정 고등학교 과학 14과목입니다. 수능에는 통합과학만 나오고, 나머지는 학교 시험(내신) 범위입니다. 단원 이름을 누르면 첫 화면 지도에서 그 과목을 엽니다.</p>
+  <div class="scopeg" id="allsubj"></div>
+</div></section>
+
+<section class="view page" data-view="me" hidden><div class="wrap">
+  <div class="ph"><h1>내 학습</h1><p class="mute" id="meNote"></p></div>
+  <div class="map" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+    <div class="panel"><h3>북마크한 개념</h3><ul class="list" id="bm"></ul></div>
+    <div class="panel"><h3>최근 본 개념</h3><ul class="list" id="recent2"></ul></div>
+    <div class="panel"><h3>빈칸 기록</h3><div class="mini" id="mini2"></div><p style="margin:12px 0 0"><a href="#cloze" id="wrongLink"></a></p><h3 style="margin-top:18px">단원별 읽은 진도</h3><div id="prog"></div></div>
+  </div>
+  <div class="row" style="margin-top:20px"><button class="btn ghost" type="button" id="reset">내 기록 지우기</button><button class="btn ghost" type="button" id="logout" hidden>로그아웃</button></div>
+</div></section>
+
+</main>
+
+<dialog id="login" aria-labelledby="lgT"><form class="dlg" id="lgForm">
+  <div class="row" style="justify-content:space-between"><h2 id="lgT" style="margin:0">로그인</h2><button type="button" class="star" id="lgX" aria-label="닫기">✕</button></div>
+  <div class="tabs2" role="tablist"><button type="button" role="tab" id="tIn" aria-selected="true">로그인</button><button type="button" role="tab" id="tUp" aria-selected="false">회원가입</button></div>
+  <p class="mute" style="margin:0;font-size:14px">로그인하면 북마크·빈칸 기록·읽은 진도가 모든 기기에서 이어지고, AI 첨삭과 AI 문제를 쓸 수 있습니다.</p>
+  <div id="socials" style="display:grid;gap:8px"></div>
+  <div class="or">또는 이메일</div>
+  <label>이메일<input type="email" id="lgE" autocomplete="email" required></label>
+  <label>비밀번호<input type="password" id="lgP" autocomplete="current-password" minlength="8" required></label>
+  <button class="btn" type="submit" id="lgGo">로그인</button>
+  <button type="button" class="star" id="lgForgot" style="border:0;font-weight:500;font-size:14px">비밀번호를 잊었어요</button>
+  <p class="note" id="lgMsg" aria-live="polite" hidden></p>
+</form></dialog>
+
+<footer><div class="wrap">
+  <div><b style="color:var(--ink)" data-brand>1Q25</b> · 2028 수능 통합과학 학습 서비스<br>학습 참고용 비공식 자료입니다. 출제 기준은 한국교육과정평가원 발표를 따르세요.</div>
+  <div class="sw" role="group" aria-label="강조색"><label for="hue">강조색</label><input class="hue" id="hue" type="range" min="0" max="359" step="1" value="88" aria-label="강조색 색상">
+    <div class="pre"><button type="button" data-h="88" style="background:hsl(88 62% 50%)" aria-label="연두"></button><button type="button" data-h="168" style="background:hsl(168 62% 50%)" aria-label="민트"></button><button type="button" data-h="45" style="background:hsl(45 62% 50%)" aria-label="노랑"></button><button type="button" data-h="230" style="background:hsl(230 62% 50%)" aria-label="파랑"></button><button type="button" data-h="330" style="background:hsl(330 62% 50%)" aria-label="분홍"></button></div>
+  </div>
+</div></footer>
+
+<script>
+/* assets/app.js */
+/* 1Q25 화면 코드. 콘텐츠는 content/*.js, 설정은 config.js에 있습니다. 콘텐츠 작업만 할 때는 이 파일을 고칠 필요가 없습니다. */
+{
+const CFG = Object.assign({ brand: '1Q25', supabaseUrl: '', supabaseAnonKey: '', loginProviders: [], ai: false }, window.Q25_CONFIG || {});
+const BRAND = CFG.brand;
+document.querySelectorAll('[data-brand]').forEach(e => e.textContent = BRAND);
+document.title = BRAND + ' 통합과학';
+
+const Q = window.Q25.data;
+const C = Q.concepts || [], STD = Q.standards || [], ES = Q.essays || [], PA = Q.past || [], EX = Q.exams || [], GEN = Q.generators || [], SUBJ = Q.subjects || [];
+const F = { 물: '물리', 화: '화학', 생: '생명', 지: '지구', 공: '공통', 실: '실험' };
+const UNITS = (SUBJ.find(s => s.name === '통합과학') || {}).units || [];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const byId = id => C.find(c => c.id === id);
+const stdName = c => (STD.find(s => s.code === c) || {}).title || '';
+const subjOf = n => SUBJ.find(s => s.name === n) || {};
+const unitsOf = n => subjOf(n).units || [];
+const unitOf = c => { const s = SUBJ.find(x => x.name === c.subject); const u = s && s.units && s.units.find(u => c.code.startsWith(u[0])); return u ? u[1] : (c.unit || ''); };
+
+/* ================= 저장: 이 기기 + (로그인 시) Supabase ================= */
+const EMPTY = () => ({ recent: [], bm: [], seen: [], wrong: [], cz: { ok: 0, no: 0, best: 0 } });
+let st = EMPTY();
+try { st = Object.assign(st, JSON.parse(localStorage.getItem('1q25-me') || '{}')); } catch (e) { }
+let sb = null, user = null, syncTimer = null, syncState = '';
+function save() {
+  try { localStorage.setItem('1q25-me', JSON.stringify(st)); } catch (e) { }
+  if (sb && user) { clearTimeout(syncTimer); syncState = '저장 중…'; drawSaveNote(); syncTimer = setTimeout(pushCloud, 1500); }
+}
+async function pushCloud() {
+  const { error } = await sb.from('progress').upsert({ user_id: user.id, data: st, updated_at: new Date().toISOString() });
+  syncState = error ? '동기화 실패: 잠시 후 다시 시도합니다' : '모든 기기에 저장됨';
+  if (error) syncTimer = setTimeout(pushCloud, 10000);
+  drawSaveNote();
+}
+const uniq = a => a.filter((x, i) => a.indexOf(x) === i);
+function merge(a, b) {
+  return { recent: uniq([...a.recent, ...b.recent]).slice(0, 12), bm: uniq([...a.bm, ...b.bm]), seen: uniq([...a.seen, ...b.seen]), wrong: uniq([...a.wrong, ...b.wrong]),
+    cz: { ok: Math.max(a.cz.ok, b.cz.ok), no: Math.max(a.cz.no, b.cz.no), best: Math.max(a.cz.best, b.cz.best) } };
+}
+async function pullCloud() {
+  const { data, error } = await sb.from('progress').select('data').eq('user_id', user.id).maybeSingle();
+  if (error) { syncState = '기록을 불러오지 못했습니다'; drawSaveNote(); return; }
+  if (data && data.data) st = merge(Object.assign(EMPTY(), data.data), st);
+  save(); redraw();
+}
+function drawSaveNote() {
+  const t = user ? `${esc(user.email || '로그인됨')} · ${syncState || '모든 기기에 저장됨'}` : '이 기기에만 저장됩니다. 로그인하면 모든 기기에서 이어집니다.';
+  $('#saveNote').innerHTML = t + ' <a href="#me">내 학습</a>';
+  $('#meNote').innerHTML = user ? `${esc(user.email || '')} 계정으로 로그인했습니다. <span class="sync">${esc(syncState)}</span>` : (sb ? '지금은 이 브라우저에만 저장됩니다. 로그인하면 휴대폰과 컴퓨터에서 같은 기록을 이어 볼 수 있습니다.' : '이 브라우저에만 저장됩니다.');
+  $('#logout').hidden = !user;
+}
+
+/* ================= 로그인 (Supabase Auth) ================= */
+const PROV = { kakao: '카카오로 시작하기', google: '구글로 시작하기' };
+let lgMode = 'in';
+async function initAuth() {
+  if (!CFG.supabaseUrl || !CFG.supabaseAnonKey) { drawSaveNote(); drawUser(); return; }
+  try {
+    const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm');
+    sb = createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true } });
+    const { data } = await sb.auth.getSession();
+    setUser(data.session ? data.session.user : null);
+    sb.auth.onAuthStateChange((ev, s) => { setUser(s ? s.user : null); if (ev === 'PASSWORD_RECOVERY') openLogin('reset'); });
+    if (location.search.includes('code=')) history.replaceState(null, '', location.pathname + location.hash);
+  } catch (e) { sb = null; console.warn('Supabase를 불러오지 못했습니다', e); }
+  drawSaveNote(); drawUser(); drawAiState();
+}
+function setUser(u) {
+  const changed = (u && u.id) !== (user && user.id);
+  user = u; drawUser(); drawAiState(); drawSaveNote();
+  if (u && changed) pullCloud();
+}
+function drawUser() {
+  const b = $('#loginBtn');
+  if (user) { b.textContent = (user.email || '내 계정').split('@')[0]; b.classList.add('ghost'); }
+  else { b.textContent = '로그인'; b.classList.remove('ghost'); }
+}
+const dlg = $('#login');
+function lgMsg(t) { $('#lgMsg').hidden = !t; $('#lgMsg').textContent = t || ''; }
+function setLgMode(m) {
+  lgMode = m;
+  $('#tIn').setAttribute('aria-selected', m === 'in'); $('#tUp').setAttribute('aria-selected', m === 'up');
+  $('#lgT').textContent = m === 'up' ? '회원가입' : m === 'reset' ? '새 비밀번호' : '로그인';
+  $('#lgGo').textContent = m === 'up' ? '가입하기' : m === 'reset' ? '비밀번호 바꾸기' : '로그인';
+  $('#lgP').autocomplete = m === 'in' ? 'current-password' : 'new-password';
+  $('#lgE').closest('label').hidden = m === 'reset'; $('#lgE').required = m !== 'reset';
+  $('#lgForgot').hidden = m !== 'in'; lgMsg('');
+}
+function openLogin(m) {
+  if (user && m !== 'reset') { location.hash = 'me'; return; }
+  $('#socials').innerHTML = (CFG.loginProviders || []).filter(p => PROV[p]).map(p => `<button type="button" class="btn ghost" data-p="${p}">${PROV[p]}</button>`).join('');
+  setLgMode(m || 'in');
+  if (!sb) lgMsg('아직 회원 기능이 설정되지 않았습니다. 관리자가 config.js에 Supabase 정보를 넣으면 열립니다.');
+  dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', '');
+}
+$('#loginBtn').onclick = () => openLogin();
+$('#lgX').onclick = () => dlg.close();
+$('#tIn').onclick = () => setLgMode('in'); $('#tUp').onclick = () => setLgMode('up');
+const redirect = () => location.origin + location.pathname;
+$('#socials').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-p]'); if (!b) return;
+  if (!sb) return lgMsg('아직 회원 기능이 설정되지 않았습니다.');
+  const { error } = await sb.auth.signInWithOAuth({ provider: b.dataset.p, options: { redirectTo: redirect() } });
+  if (error) lgMsg('소셜 로그인을 시작하지 못했습니다: ' + error.message);
+});
+$('#lgForgot').onclick = async () => {
+  if (!sb) return lgMsg('아직 회원 기능이 설정되지 않았습니다.');
+  const em = $('#lgE').value.trim(); if (!em) return lgMsg('이메일을 먼저 입력하세요.');
+  const { error } = await sb.auth.resetPasswordForEmail(em, { redirectTo: redirect() });
+  lgMsg(error ? '메일을 보내지 못했습니다: ' + error.message : '비밀번호 재설정 메일을 보냈습니다. 메일함을 확인하세요.');
+};
+$('#lgForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!sb) return lgMsg('아직 회원 기능이 설정되지 않았습니다.');
+  const email = $('#lgE').value.trim(), password = $('#lgP').value;
+  $('#lgGo').disabled = true; lgMsg('처리 중…');
+  let r;
+  if (lgMode === 'up') r = await sb.auth.signUp({ email, password, options: { emailRedirectTo: redirect() } });
+  else if (lgMode === 'reset') r = await sb.auth.updateUser({ password });
+  else r = await sb.auth.signInWithPassword({ email, password });
+  $('#lgGo').disabled = false;
+  if (r.error) return lgMsg(korErr(r.error.message));
+  if (lgMode === 'up' && !r.data.session) return lgMsg('가입 확인 메일을 보냈습니다. 메일의 링크를 누르면 로그인됩니다.');
+  lgMsg(''); $('#lgP').value = ''; dlg.close();
+});
+function korErr(m) {
+  if (/Invalid login/i.test(m)) return '이메일 또는 비밀번호가 맞지 않습니다.';
+  if (/already registered/i.test(m)) return '이미 가입된 이메일입니다. 로그인 탭을 이용하세요.';
+  if (/Email not confirmed/i.test(m)) return '메일 인증이 아직 안 됐습니다. 가입 확인 메일의 링크를 눌러 주세요.';
+  if (/at least/i.test(m)) return '비밀번호는 8자 이상이어야 합니다.';
+  return '문제가 생겼습니다: ' + m;
+}
+$('#logout').onclick = async () => { if (sb) await sb.auth.signOut(); st = EMPTY(); save(); redraw(); location.hash = 'home'; };
+$('#reset').onclick = () => { st = EMPTY(); save(); redraw(); };
+
+/* ================= AI (Supabase Edge Function "ai") ================= */
+const aiReady = () => !!(sb && CFG.ai);
+function drawAiState() {
+  const on = aiReady();
+  $('#eai').hidden = !on; $('#gtA').hidden = !on;
+  $('#gnote').textContent = on ? (user ? 'AI 생성은 하루 사용 횟수가 정해져 있습니다.' : 'AI 생성은 로그인 후 쓸 수 있습니다.') : '';
+}
+async function callAI(body) {
+  if (!aiReady()) throw new Error('AI 기능이 아직 설정되지 않았습니다.');
+  if (!user) { openLogin(); throw new Error('AI 기능은 로그인 후 쓸 수 있습니다.'); }
+  const { data, error } = await sb.functions.invoke('ai', { body });
+  if (error) {
+    let msg = 'AI 응답을 받지 못했습니다. 잠시 후 다시 시도하세요.';
+    try { const j = await error.context.json(); if (j && j.error) msg = j.error; } catch (e) { }
+    throw new Error(msg);
+  }
+  return data;
+}
+
+/* ================= 개념 자동 링크 ================= */
+const WORD = new Map(); C.forEach(c => [c.term, ...(c.aliases || [])].forEach(w => { if (!WORD.has(w)) WORD.set(w, c); }));
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const termRe = new RegExp([...WORD.keys()].sort((a, b) => b.length - a.length).map(t => (t === '산화' ? '(?<!이)' : '') + reEsc(esc(t))).join('|'), 'g');
+function linkify(text, self, used) {
+  return esc(text).replace(termRe, m => { const c = WORD.get(m.replace(/&amp;/g, '&')); if (!c || c.id === self || used.has(c.id)) return m; used.add(c.id); return `<a class="lk" href="#c-${c.id}" title="${esc(c.term)}">${m}</a>`; });
+}
+const mentions = id => C.filter(c => { if (c.id === id) return false; const used = new Set(); [c.def, ...c.points].forEach(x => linkify(x, c.id, used)); return used.has(id); });
+
+/* ================= 첫 화면 ================= */
+let subj = (SUBJ.find(s => s.ready) || { name: '통합과학' }).name;
+function drawSubj() {
+  $('#subj').innerHTML = uniq(SUBJ.map(s => s.group || '')).map(g => `<div class="sg"><span>${esc(g)}</span><div>${SUBJ.filter(s => (s.group || '') === g).map(s =>
+    `<button type="button" class="b-${s.field || '공'}" data-s="${esc(s.name)}" aria-pressed="${s.name === subj}"${s.ready ? '' : ' disabled'}>${esc(s.name)}${s.ready ? '' : ' <small>준비 중</small>'}</button>`).join('')}</div></div>`).join('');
+}
+$('#subj').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (b && !b.disabled) { subj = b.dataset.s; drawSubj(); drawMap(); } });
+const chip = c => `<a href="#c-${c.id}" class="b-${c.field} f-${c.field}${st.seen.includes(c.id) ? ' seen' : ''}"><i></i><span style="color:var(--ink)">${esc(c.term)}</span></a>`;
+function drawMap() {
+  const s = SUBJ.find(x => x.name === subj) || {};
+  const list = C.filter(c => c.subject === subj);
+  let groups;
+  if (s.units) groups = s.units.map(([p, n]) => [n, list.filter(c => c.code.startsWith(p))]);
+  else { const names = uniq(list.map(c => c.unit || subj)); groups = names.map(n => [n, list.filter(c => (c.unit || subj) === n)]); }
+  $('#map').innerHTML = groups.map(([n, cs]) => { const seen = cs.filter(c => st.seen.includes(c.id)).length; const [a, b] = n.includes(' · ') ? n.split(' · ') : ['', n];
+    return `<div class="unit"><h3><span>${a ? `<span class="mute" style="font-size:14px">${esc(a)} · </span>` : ''}${esc(b)}</span><small>${seen}/${cs.length} 읽음</small></h3><div class="cc">${cs.map(chip).join('') || '<span class="mute" style="font-size:14px">개념 준비 중</span>'}</div></div>`; }).join('')
+    || '<div class="soon">이 과목의 개념을 준비하고 있습니다.</div>';
+}
+const li = c => `<li><a href="#c-${c.id}"><span>${esc(c.term)}</span><small class="f-${c.field}" style="font-weight:700">${F[c.field]}</small></a></li>`;
+function drawSide() {
+  const pool = C.filter(c => c.subject === '통합과학'); const t = pool[Math.floor(Date.now() / 864e5) % pool.length];
+  if (t) $('#today').innerHTML = `<span class="mute" style="font-size:13px;font-weight:700">오늘의 개념</span><h3 style="font-size:24px;margin:6px 0">${esc(t.term)}</h3><p style="font-size:15px;margin:0 0 10px">${esc(t.def)}</p><a href="#c-${t.id}" style="font-weight:700">읽으러 가기 →</a>`;
+  const rec = st.recent.map(byId).filter(Boolean).slice(0, 6);
+  $('#recent').innerHTML = rec.length ? rec.map(li).join('') : '<li class="mute" style="font-size:14px">아직 없어요. 지도에서 개념을 하나 눌러 보세요.</li>';
+  $('#recent2').innerHTML = $('#recent').innerHTML;
+  const bm = st.bm.map(byId).filter(Boolean);
+  $('#bm').innerHTML = bm.length ? bm.map(li).join('') : '<li class="mute" style="font-size:14px">개념 화면의 ☆ 버튼으로 북마크할 수 있어요.</li>';
+  const m = `<div><b>${st.cz.ok}</b><span>맞힘</span></div><div><b>${st.cz.no}</b><span>틀림</span></div><div><b>${st.cz.best}</b><span>최고 연속</span></div>`;
+  $('#mini').innerHTML = m; $('#mini2').innerHTML = m;
+  $('#wrongLink').textContent = st.wrong.length ? `틀린 문장 ${st.wrong.length}개 다시 풀기 →` : '';
+  $('#prog').innerHTML = UNITS.map(([u, n]) => { const cs = C.filter(c => c.code.startsWith(u)); const p = cs.length ? Math.round(cs.filter(c => st.seen.includes(c.id)).length / cs.length * 100) : 0;
+    return `<div style="font-size:14px;margin-bottom:8px">${esc(n)} <span class="mute">${p}%</span><div style="height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:4px"><i style="display:block;height:100%;width:${p}%;background:var(--ac)"></i></div></div>`; }).join('');
+  drawSaveNote();
+}
+$('#wrongLink').onclick = () => { cF = '오답'; cCur = null; };
+
+/* 자동완성 */
+const findC = q => { q = q.trim(); if (!q) return []; const a = C.filter(c => [c.term, ...(c.aliases || [])].some(w => w.includes(q)) || c.code.includes(q) || stdName(c.code).includes(q)); const b = C.filter(c => !a.includes(c) && c.def.includes(q)); return [...a, ...b].slice(0, 8); };
+let sIdx = -1;
+function drawSugg() {
+  const r = findC($('#hq').value); sIdx = -1; $('#sugg').hidden = !r.length;
+  $('#sugg').innerHTML = r.map(c => `<a href="#c-${c.id}" role="option"><span><b>${esc(c.term)}</b> <span class="mute" style="font-size:14px">${esc(c.def.slice(0, 34))}…</span></span><small class="f-${c.field}">${F[c.field]} · ${esc(c.code)}</small></a>`).join('');
+}
+$('#hq').addEventListener('input', drawSugg);
+$('#hq').addEventListener('keydown', e => { const a = [...$('#sugg').querySelectorAll('a')]; if (!a.length) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sIdx = (sIdx + (e.key === 'ArrowDown' ? 1 : -1) + a.length) % a.length; a.forEach((x, i) => x.classList.toggle('on', i === sIdx)); }
+  if (e.key === 'Escape') $('#sugg').hidden = true; });
+$('#hs').addEventListener('submit', e => { e.preventDefault(); const r = findC($('#hq').value); $('#sugg').hidden = true;
+  if (r.length) location.hash = 'c-' + (sIdx >= 0 ? r[sIdx] : r[0]).id; else { dQ = $('#hq').value; $('#dq').value = dQ; location.hash = 'dict'; } });
+document.addEventListener('click', e => { if (!e.target.closest('.sbox')) $('#sugg').hidden = true; });
+
+/* ================= 개념 사전 ================= */
+let dF = '전체', dQ = '', cur = null;
+const fbar = (el, v, on, keys) => { el.innerHTML = (keys || ['전체', '물', '화', '생', '지', '공', '실']).map(k => `<button type="button" data-f="${k}" aria-pressed="${k === v}">${F[k] || k}</button>`).join(''); el.onclick = e => { const b = e.target.closest('button'); if (b) on(b.dataset.f); }; };
+function drawList() {
+  fbar($('#dfil'), dF, f => { dF = f; drawList(); });
+  const q = dQ.trim();
+  const list = C.filter(c => (dF === '전체' || c.field === dF) && (!q || [c.term, ...(c.aliases || [])].some(w => w.includes(q)) || c.def.includes(q) || c.code.includes(q)));
+  $('#dlist').innerHTML = list.map(c => `<a href="#c-${c.id}"${c.id === cur ? ' aria-current="page"' : ''}><span><b>${esc(c.term)}</b></span><small class="f-${c.field}">${F[c.field]} · ${esc(c.code)}</small></a>`).join('') || '<p class="mute" style="padding:16px">찾는 용어가 없습니다.</p>';
+}
+function drawEntry(id) {
+  const c = byId(id);
+  if (!c) { $('#dview').innerHTML = '<p class="mute">왼쪽 목록이나 첫 화면 지도에서 개념을 고르세요.</p>'; drawList(); return; }
+  cur = id;
+  if (!st.seen.includes(id)) st.seen.push(id);
+  st.recent = [id, ...st.recent.filter(x => x !== id)].slice(0, 12); save();
+  const used = new Set(), ment = mentions(id), rel = (c.related || []).map(byId).filter(Boolean), isBm = st.bm.includes(id), unit = unitOf(c);
+  document.title = `${c.term} · ${BRAND}`;
+  $('#dview').innerHTML = `<div class="row" style="justify-content:space-between"><div class="row"><span class="chip f-${c.field}">${F[c.field]}</span><span class="chip">${esc(c.subject)} · ${esc(c.code)} ${esc(stdName(c.code))}</span></div><button type="button" class="star" id="bmBtn" aria-pressed="${isBm}">${isBm ? '★ 북마크됨' : '☆ 북마크'}</button></div>
+  <h2>${esc(c.term)}</h2><p class="def">${linkify(c.def, id, used)}</p>
+  <h3>핵심</h3><ul>${c.points.map(p => `<li>${linkify(p, id, used)}</li>`).join('')}</ul>
+  ${c.deep ? `<div class="deep"><b>심화 연결</b> · 기존 ${esc(c.deep)}<br><span class="mute">출제 범위를 넘을 수 있어요. 이해를 넓히는 참고용입니다.</span></div>` : ''}
+  ${rel.length ? `<h3 style="margin-top:22px">이어서 읽기</h3><div class="back">${rel.map(r => `<a href="#c-${r.id}"><span class="f-${r.field}" style="margin-right:6px">●</span>${esc(r.term)}</a>`).join('')}</div>` : ''}
+  ${ment.length ? `<h3 style="margin-top:22px">이 개념이 나오는 곳</h3><div class="back">${ment.map(r => `<a href="#c-${r.id}">${esc(r.term)}</a>`).join('')}</div>` : ''}
+  <div class="row" style="margin-top:22px">${c.blank ? '<button class="btn ghost" type="button" id="toCz">이 개념 빈칸 풀기</button>' : ''}${aiReady() ? '<button class="btn ghost" type="button" id="toGen"><span class="ai">AI</span> 이 개념으로 문제 만들기</button>' : ''}</div>
+  <p class="crumbs"><a href="#home">홈</a> › ${esc(c.subject)}${unit ? ' › ' + esc(unit) : ''} › ${esc(c.term)}</p>`;
+  $('#bmBtn').onclick = () => { st.bm = st.bm.includes(id) ? st.bm.filter(x => x !== id) : [id, ...st.bm]; save(); drawEntry(id); };
+  if ($('#toCz')) $('#toCz').onclick = () => { czOne = id; location.hash = 'cloze'; };
+  if ($('#toGen')) $('#toGen').onclick = () => { setGenMode('ai'); $('#gcon').value = id; location.hash = 'gen'; makeQ(); };
+  drawList();
+}
+$('#dq').addEventListener('input', e => { dQ = e.target.value; drawList(); });
+
+/* ================= 빈칸 ================= */
+let cF = '전체', cCur = null, cAns = '', cs = { ok: 0, no: 0, st: 0 }, cDone = false, czOne = null;
+function clozePool() {
+  let base = (track === '수능' ? C.filter(c => c.subject === '통합과학') : C.filter(c => c.subject === nSubj && (!nUnit || c.code.startsWith(nUnit)))).filter(c => c.blank);
+  if (cF === '오답') return base.filter(c => st.wrong.includes(c.id));
+  if (cF !== '전체') return base.filter(c => c.field === cF);
+  return base;
+}
+function nextCloze() {
+  fbar($('#cfil'), cF, f => { cF = f; cCur = null; nextCloze(); }, track === '수능' ? ['전체', '물', '화', '생', '지', '공', '오답'] : ['전체', '오답']);
+  let d;
+  if (czOne) { d = byId(czOne); czOne = null; $('#cnum').textContent = '고른 개념'; }
+  else {
+    const pool = clozePool();
+    if (!pool.length) { $('#cz').innerHTML = `<span class="mute">${cF === '오답' ? '틀린 문장이 없어요. 잘하고 있어요!' : '여기에는 아직 빈칸 문장이 없어요. 콘텐츠를 준비하고 있습니다.'}</span>`; $('#ctag').textContent = ''; $('#cnum').textContent = ''; cCur = null; cDone = true; return; }
+    d = pick(pool); if (pool.length > 1) while (d === cCur) d = pick(pool);
+    $('#cnum').textContent = cF === '오답' ? `오답 ${pool.length}개 중` : `${pool.length}개 문장 중 무작위`;
+  }
+  cCur = d; cDone = false;
+  const m = d.blank.match(/\[(.+?)\]/); cAns = m[1].split('|').map(x => x.trim()); const parts = d.blank.split(m[0]);
+  $('#cz').innerHTML = `${esc(parts[0])}<label for="cin" class="sr">빈칸 답</label><input id="cin" autocomplete="off" size="${Math.max(4, cAns[0].length + 1)}">${esc(parts[1])}`;
+  $('#ctag').textContent = `${F[d.field]} · ${d.code} ${d.term} →`; $('#ctag').className = 'chip f-' + d.field; $('#ctag').href = '#c-' + d.id;
+  $('#cres').textContent = '';
+  const inp = $('#cin'); inp.focus({ preventScroll: true });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); cDone ? nextCloze() : checkCloze(); } });
+}
+/* 유사 답 인정: 띄어쓰기·기호 무시, 정답을 포함하거나 자모 단위로 80% 이상 같으면 맞음 (숫자가 든 답은 정확히) */
+const norm = s => s.normalize('NFC').toLowerCase().replace(/[\s·:,.()\-'"`~]/g, '');
+function jamo(s) { const o = []; for (const ch of s) { const c = ch.charCodeAt(0); if (c >= 0xAC00 && c <= 0xD7A3) { const i = c - 0xAC00; o.push('c' + Math.floor(i / 588), 'v' + Math.floor(i % 588 / 28)); if (i % 28) o.push('j' + (i % 28)); } else o.push(ch); } return o; }
+function lev(a, b) { let p = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; } return p[b.length]; }
+function judge(input, answers) {
+  const n = norm(input); if (!n) return 'empty'; let best = 'no';
+  for (const a0 of answers) {
+    const a = norm(a0); if (n === a) return 'exact';
+    if (/\d/.test(a) || a.length < 2) continue;
+    if (n.length >= 2 && (n.includes(a) || (a.includes(n) && n.length / a.length >= 0.6))) best = 'near';
+    const ja = jamo(a), jn = jamo(n); if (1 - lev(ja, jn) / Math.max(ja.length, jn.length) >= 0.8) best = 'near';
+  }
+  return best;
+}
+function tally(ok) {
+  if (ok) { cs.ok++; cs.st++; st.cz.ok++; st.cz.best = Math.max(st.cz.best, cs.st); st.wrong = st.wrong.filter(x => x !== cCur.id); }
+  else { cs.no++; cs.st = 0; st.cz.no++; if (!st.wrong.includes(cCur.id)) st.wrong.push(cCur.id); }
+  save(); $('#sOk').textContent = cs.ok; $('#sNo').textContent = cs.no; $('#sSt').textContent = cs.st;
+}
+function checkCloze() {
+  if (cDone || !cCur) return; const inp = $('#cin'), v = inp.value; if (!v.trim()) { $('#cres').textContent = '답을 입력하세요.'; return; }
+  cDone = true; const r = judge(v, cAns), ok = r !== 'no'; inp.className = ok ? 'ok' : 'no';
+  $('#cres').className = r === 'near' ? 'near' : '';
+  $('#cres').textContent = r === 'exact' ? '정답입니다. Enter를 누르면 다음 문장으로 넘어갑니다.' : r === 'near' ? `거의 맞았어요, 정답으로 인정할게요. 정확한 표현은 "${cAns[0]}"입니다.` : `정답은 "${cAns[0]}" 입니다. 오답에 모아 둘게요.`; tally(ok);
+}
+$('#cchk').onclick = checkCloze; $('#cnext').onclick = nextCloze;
+$('#cshow').onclick = () => { if (!cDone && cCur) { $('#cin').value = cAns[0]; cDone = true; tally(false); $('#cres').textContent = `정답: ${cAns.join(' 또는 ')}`; } };
+
+/* ================= 서술형 ================= */
+const essayPool = () => ES.map((e, i) => [e, i]).filter(([e]) => (e.subject || '통합과학') === (track === '수능' ? '통합과학' : nSubj));
+function drawEssayList() {
+  const pool = essayPool();
+  $('#eq').innerHTML = pool.map(([e, i]) => `<option value="${i}">${esc(e.subject || '통합과학')} · ${F[e.field]} · ${esc(e.code)} ${esc(stdName(e.code) || unitName(e))}</option>`).join('') || '<option value="">이 과목 서술형은 준비 중입니다</option>';
+  drawEssay();
+}
+const unitName = c => { const u = unitsOf(c.subject || '통합과학').find(u => c.code.startsWith(u[0])); return u ? u[1] : ''; };
+const blankFb = '<h3>첨삭 결과</h3><p class="mute">답안을 쓰고 채점 버튼을 누르면 여기에 결과가 나옵니다.</p>';
+function drawEssay() { const e = ES[$('#eq').value === '' ? -1 : +$('#eq').value]; ['#ego', '#eai', '#emodel'].forEach(x => $(x).disabled = !e); if (!e) { $('#etag').textContent = ''; $('#eprompt').textContent = '이 과목의 서술형 문항을 준비하고 있습니다. 다른 과목을 골라 보세요.'; $('#efb').innerHTML = blankFb; return; } $('#etag').textContent = `${F[e.field]} · ${e.code}`; $('#etag').className = 'chip f-' + e.field; $('#eprompt').textContent = e.question; $('#ea').value = ''; $('#ecount').textContent = ''; $('#efb').innerHTML = blankFb; }
+$('#eq').onchange = drawEssay;
+$('#ea').addEventListener('input', () => { $('#ecount').textContent = `${$('#ea').value.length}/1200자`; });
+const tooShort = a => a.trim().length < 10;
+$('#ego').onclick = () => {
+  const e = ES[+$('#eq').value], a = $('#ea').value;
+  if (tooShort(a)) { $('#efb').innerHTML = '<h3>첨삭 결과</h3><p>답안이 너무 짧아요. 두세 문장으로 써 보세요.</p>'; return; }
+  const hits = e.rubric.map(r => r[1].some(k => a.includes(k))), n = hits.filter(Boolean).length, sc = Math.round(n / e.rubric.length * 10);
+  $('#efb').innerHTML = `<h3>기준표 채점</h3><div class="gauge"><b>${sc}</b><span class="mute">/ 10점 (채점 요소 ${n}/${e.rubric.length})</span></div><ul class="crit">${e.rubric.map((r, i) => `<li class="${hits[i] ? 'hit' : ''}"><span>${hits[i] ? '✓' : '✗'}</span><span><b>${esc(r[0])}</b><br>${hits[i] ? '답안에 들어 있어요.' : esc(r[2])}</span></li>`).join('')}</ul><p class="mute" style="font-size:13px;margin:12px 0 0">핵심어가 들어갔는지만 봅니다. 문장 논리까지 보려면 AI 첨삭을 쓰세요.</p>`;
+};
+$('#eai').onclick = async () => {
+  const e = ES[+$('#eq').value], a = $('#ea').value;
+  if (tooShort(a)) { $('#efb').innerHTML = '<h3>AI 첨삭</h3><p>답안이 너무 짧아요. 두세 문장으로 써 보세요.</p>'; return; }
+  $('#efb').innerHTML = '<h3>AI 첨삭</h3><p><span class="spin"></span>답안을 읽고 있어요…</p>'; $('#eai').disabled = true;
+  try {
+    const r = await callAI({ task: 'essay', question: e.question, rubric: e.rubric.map(x => ({ name: x[0], keywords: x[1] })), model: e.model, answer: a });
+    $('#efb').innerHTML = `<h3><span class="ai">AI</span> 첨삭</h3><div class="gauge"><b>${esc(r.score)}</b><span class="mute">/ 10점</span></div>
+      <ul class="crit">${(r.criteria || []).map(c => `<li class="${c.met ? 'hit' : ''}"><span>${c.met ? '✓' : '✗'}</span><span><b>${esc(c.name)}</b><br>${esc(c.comment)}</span></li>`).join('')}</ul>
+      ${r.overall ? `<p style="margin:14px 0 0">${esc(r.overall)}</p>` : ''}${r.improved ? `<div class="deep" style="margin-top:14px"><b>이렇게 고쳐 써 보세요</b><br>${esc(r.improved)}</div>` : ''}
+      <p class="mute" style="font-size:13px;margin:12px 0 0">AI 첨삭은 틀릴 수 있습니다. 채점 기준과 모범 답안도 함께 확인하세요.${r.remaining != null ? ` 오늘 남은 AI 사용: ${esc(r.remaining)}회` : ''}</p>`;
+  } catch (err) { $('#efb').innerHTML = `<h3>AI 첨삭</h3><p class="warn">${esc(err.message)}</p>`; }
+  $('#eai').disabled = false;
+};
+$('#emodel').onclick = () => { const e = ES[+$('#eq').value]; $('#efb').insertAdjacentHTML('beforeend', `<div class="deep" style="margin-top:14px"><b>모범 답안</b><br>${esc(e.model)}</div>`); };
+
+/* ================= 기출 ================= */
+function drawExamList() {
+  const list = EX.filter(x => (x.track || '수능') === track && (track === '수능' || x.subject === nSubj));
+  $('#exam').innerHTML = list.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('') || '<option value="">이 과목 기출 유형은 준비 중입니다</option>';
+  pSel = 1; drawPast();
+}
+const STATUS = { ready: '해설 공개', working: '해설 작업 중', planned: '예정' };
+let pSel = 1;
+function drawPast() {
+  const ex = EX.find(x => x.id === $('#exam').value); if (!ex) { $('#exst').textContent = ''; $('#g25').innerHTML = ''; $('#sol').innerHTML = '<p class="mute">이 과목의 기출 유형 분석을 준비하고 있습니다.</p>'; return; }
+  $('#exst').textContent = STATUS[ex.status] || '';
+  const items = PA.filter(p => p.exam === ex.id), has = n => items.find(p => p.no === n);
+  if (!ex.count) { $('#g25').innerHTML = ''; $('#sol').innerHTML = '<p class="mute">아직 해설을 준비하지 않은 시험입니다.</p>'; return; }
+  if (pSel > ex.count) pSel = 1;
+  $('#g25').innerHTML = Array.from({ length: ex.count }, (_, i) => i + 1).map(n => `<button type="button" data-n="${n}" class="${has(n) ? 'has' : ''}" aria-current="${n === pSel}" aria-label="${n}번">${n}</button>`).join('');
+  const p = has(pSel);
+  const lab = (ex.track || '수능') === '내신' ? `유형 ${p ? p.no : pSel}` : `${p ? p.no : pSel}번`;
+  $('#sol').innerHTML = p ? `<div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(ex.name)} · ${lab}</h3>${p.sample ? '<span class="chip">견본 해설</span>' : ''}</div><dl style="margin-top:16px"><dt>유형</dt><dd>${esc(p.type)}</dd><dt>성취기준</dt><dd>${esc(p.codes)}</dd><dt>핵심 개념</dt><dd>${linkify(p.key, '', new Set())}</dd><dt>구조 요약</dt><dd>${linkify(p.summary, '', new Set())}</dd><dt>함정 보기</dt><dd>${esc(p.trap)}</dd><dt>체감 난이도</dt><dd>${esc(p.level)}</dd></dl>`
+    : `<h3>${lab}</h3><p class="mute">아직 해설이 없습니다.</p>`;
+}
+$('#exam').onchange = () => { pSel = 1; drawPast(); };
+$('#g25').addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (b) { pSel = +b.dataset.n; drawPast(); } });
+
+/* ================= 문제 생성기 ================= */
+$('#gtype').innerHTML = GEN.map((g, i) => `<option value="${i}">${esc(g.name)}</option>`).join('');
+$('#gcon').innerHTML = C.map(c => `<option value="${c.id}">${F[c.field]} · ${esc(c.term)}</option>`).join('');
+let gMode = 'tpl', gCur = null;
+function setGenMode(m) { gMode = m; $('#gtT').setAttribute('aria-selected', m === 'tpl'); $('#gtA').setAttribute('aria-selected', m === 'ai'); $('#gTpl').style.display = m === 'tpl' ? '' : 'none'; $('#gAi').style.display = m === 'ai' ? 'grid' : 'none'; }
+$('#gtT').onclick = () => setGenMode('tpl'); $('#gtA').onclick = () => setGenMode('ai');
+function showQ(label, p, conceptId) {
+  gCur = p; const c = byId(conceptId);
+  $('#gq').className = 'gq';
+  $('#gq').innerHTML = `<span class="chip">${label}</span><p style="font-size:18px;font-weight:500;margin:12px 0 0">${esc(p.q)}</p>${p.data ? `<div class="data">${esc(p.data)}</div>` : ''}<div class="opts">${p.options.map((o, j) => `<button type="button" data-o="${j}">${'①②③④⑤'[j]} ${esc(o)}</button>`).join('')}</div><div class="exp" aria-live="polite"><b>해설</b> ${esc(p.explain)}${c ? ` <a class="lk" href="#c-${c.id}">${esc(c.term)} 개념 보기</a>` : ''}</div>`;
+}
+async function makeQ() {
+  const lv = +$('#glv').value, lvName = $('#glv').selectedOptions[0].text;
+  if (gMode === 'tpl') { const g = GEN[+$('#gtype').value]; if (g) showQ(`${esc(g.name)} · ${lvName}`, g.make(lv), g.concept); return; }
+  const c = byId($('#gcon').value), kind = $('#gkind').value;
+  $('#gq').className = 'gq'; $('#gq').innerHTML = '<p><span class="spin"></span>문제를 만들고 있어요…</p>';
+  try {
+    const r = await callAI({ task: 'generate', concept: { term: c.term, def: c.def, points: c.points, code: c.code, deep: c.deep || '' }, kind, level: lvName });
+    if (!r || !Array.isArray(r.options) || typeof r.answer !== 'number') throw new Error('AI가 만든 문제 형식이 올바르지 않습니다. 다시 시도하세요.');
+    showQ(`<span class="ai">AI</span> ${esc(c.term)} · ${esc(kind)} · ${lvName}`, { q: r.question, data: r.data, options: r.options, answer: r.answer, explain: r.explain }, c.id);
+    if (r.remaining != null) $('#gnote').textContent = `오늘 남은 AI 사용: ${r.remaining}회`;
+  } catch (err) { $('#gq').innerHTML = `<p class="warn">${esc(err.message)}</p>`; }
+}
+$('#gform').addEventListener('submit', e => { e.preventDefault(); makeQ(); });
+$('#gq').addEventListener('click', e => { const b = e.target.closest('button[data-o]'); if (!b || !gCur) return; $('#gq').querySelectorAll('button[data-o]').forEach((x, j) => { x.classList.remove('ok', 'no'); if (j === gCur.answer) x.classList.add('ok'); }); if (+b.dataset.o !== gCur.answer) b.classList.add('no'); $('#gq').classList.add('done'); });
+
+/* ================= 출제 범위 ================= */
+$('#scopeg').innerHTML = ['물', '화', '생', '지', '공'].map(f => `<div class="sb ${f}"><h3 class="f-${f}">${{ 물: '물리', 화: '화학', 생: '생명과학', 지: '지구과학', 공: '공통 (측정·정보·미래 사회)' }[f]}</h3><ul>${STD.filter(s => s.field === f).map(s => { const cs = C.filter(c => c.code === s.code); return `<li><code>${esc(s.code)}</code><span>${esc(s.title)}<span class="from">← ${esc(s.from)}</span>${cs.length ? `<span class="back" style="margin-top:4px">${cs.map(c => `<a href="#c-${c.id}" style="min-height:32px;font-size:13px">${esc(c.term)}</a>`).join('')}</span>` : ''}</span></li>`; }).join('')}</ul></div>`).join('');
+
+$('#allsubj').innerHTML = uniq(SUBJ.map(s => s.group || '')).map(g => SUBJ.filter(s => (s.group || '') === g).map(s => {
+  const cs = C.filter(c => c.subject === s.name);
+  return `<div class="sb ${s.field === '공' ? '공' : s.field}" style="border-top-color:var(--${{ 물: 'phy', 화: 'che', 생: 'bio', 지: 'ear', 실: 'lab' }[s.field] || 'com'})"><span class="chip">${esc(g)}</span><h3 style="margin-top:8px">${esc(s.name)}</h3><ul>${(s.units || []).map(([p, n]) => { const k = cs.filter(c => c.code.startsWith(p)).length; return `<li><code>${esc(p)}</code><span><a href="#home" data-open="${esc(s.name)}" style="color:var(--ink)">${esc(n)}</a><span class="from">개념 ${k}개</span></span></li>`; }).join('')}</ul></div>`;
+}).join('')).join('');
+$('#allsubj').addEventListener('click', e => { const a = e.target.closest('a[data-open]'); if (a) { subj = a.dataset.open; drawSubj(); } });
+
+/* ================= 강조색 스펙트럼, 라이트/다크 ================= */
+function setHue(h) { document.documentElement.style.setProperty('--h', h); $('#hue').value = h; try { localStorage.setItem('1q25-hue', h); } catch (e) { } }
+$('#hue').addEventListener('input', e => setHue(e.target.value));
+document.querySelector('.pre').addEventListener('click', e => { const b = e.target.closest('button[data-h]'); if (b) setHue(b.dataset.h); });
+try { const h = localStorage.getItem('1q25-hue'); if (h) setHue(h); } catch (e) { }
+const THEMES = ['system', 'light', 'dark'], THEME_NAME = { system: '기기 설정 따라가기', light: '라이트', dark: '다크' };
+const ICON = {
+  system: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>',
+  light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>',
+  dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
+};
+let theme = 'system'; try { theme = localStorage.getItem('1q25-theme') || 'system'; } catch (e) { }
+function applyTheme() {
+  const r = document.documentElement; if (theme === 'system') delete r.dataset.theme; else r.dataset.theme = theme;
+  const b = $('#themeBtn'); b.innerHTML = ICON[theme]; b.title = `화면: ${THEME_NAME[theme]} (누르면 바뀜)`; b.setAttribute('aria-label', b.title);
+}
+$('#themeBtn').onclick = () => { theme = THEMES[(THEMES.indexOf(theme) + 1) % 3]; try { localStorage.setItem('1q25-theme', theme); } catch (e) { } applyTheme(); };
+applyTheme();
+
+/* ================= 수능 / 내신 ================= */
+let track = '수능'; try { track = localStorage.getItem('1q25-track') || '수능'; } catch (e) { }
+let nSubj = '통합과학', nUnit = '';
+const TNOTE = { 수능: '수능은 통합과학1·2 한 과목입니다. 영역(물·화·생·지)별로 골라 연습하세요.', 내신: '학교 시험 대비입니다. 지금 듣는 과목을 골라 연습하세요.' };
+const subjSel = id => `<label class="sr" for="${id}">과목</label><select class="sel" id="${id}" data-role="subj">${SUBJ.filter(s => s.ready).map(s => `<option${s.name === nSubj ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}</select>`;
+function drawTrack() {
+  document.querySelectorAll('.track button').forEach(b => b.setAttribute('aria-pressed', b.dataset.track === track));
+  document.querySelectorAll('[data-tnote]').forEach(p => p.textContent = TNOTE[track]);
+  const on = track === '내신';
+  $('#cpick').innerHTML = on ? subjSel('cps') + `<label class="sr" for="cpu">단원</label><select class="sel" id="cpu" data-role="unit"><option value="">전체 단원</option>${unitsOf(nSubj).map(u => `<option value="${esc(u[0])}"${u[0] === nUnit ? ' selected' : ''}>${esc(u[1])}</option>`).join('')}</select>` : '';
+  $('#epick').innerHTML = on ? subjSel('eps') : '';
+  $('#ppick').innerHTML = on ? subjSel('pps') : '';
+}
+function refreshTrack() { cF = '전체'; cCur = null; drawTrack(); if (viewNow() === 'cloze') nextCloze(); drawEssayList(); drawExamList(); }
+document.querySelectorAll('.track').forEach(t => t.addEventListener('click', e => { const b = e.target.closest('button[data-track]'); if (!b) return; track = b.dataset.track; try { localStorage.setItem('1q25-track', track); } catch (e) { } refreshTrack(); }));
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.role === 'subj') { nSubj = t.value; nUnit = ''; refreshTrack(); }
+  if (t.dataset.role === 'unit') { nUnit = t.value; cCur = null; nextCloze(); }
+});
+const viewNow = () => (views.find(x => !x.hidden) || {}).dataset?.view;
+
+/* ================= 라우팅 ================= */
+const views = [...document.querySelectorAll('.view')];
+function route() {
+  let h = (location.hash || '#home').slice(1), v = h;
+  document.title = BRAND + ' 통합과학';
+  if (h.startsWith('c-')) { v = 'dict'; drawEntry(h.slice(2)); }
+  else if (h === 'dict') { drawList(); if (!cur) drawEntry(null); }
+  else if (!views.some(x => x.dataset.view === h)) v = 'home';
+  if (v === 'home' || v === 'me') { drawMap(); drawSide(); }
+  if (v === 'cloze' && (!cCur || czOne || cF === '오답')) nextCloze();
+  if (v === 'gen' && !gCur) makeQ();
+  views.forEach(x => x.hidden = x.dataset.view !== v);
+  document.querySelectorAll('nav.main a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + v));
+  window.scrollTo(0, 0);
+}
+function redraw() { drawMap(); drawSide(); if (cur && location.hash.startsWith('#c-')) drawEntry(cur); }
+window.addEventListener('hashchange', route);
+drawSubj(); drawList(); drawTrack(); drawEssayList(); drawExamList(); setGenMode('tpl'); drawAiState(); route(); initAuth();
+}
+
+</script>
+</body>
+</html>
