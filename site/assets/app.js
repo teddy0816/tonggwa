@@ -6,6 +6,7 @@ document.querySelectorAll('[data-brand]').forEach(e => e.textContent = BRAND);
 document.title = BRAND + ' 통합과학';
 
 const Q = window.Q25.data;
+const KW = Q.keywords || [];
 const C = Q.concepts || [], STD = Q.standards || [], ES = Q.essays || [], PA = Q.past || [], EX = Q.exams || [], GEN = Q.generators || [], SUBJ = Q.subjects || [];
 const F = { 물: '물리', 화: '화학', 생: '생명', 지: '지구', 공: '공통', 실: '실험' };
 const UNITS = (SUBJ.find(s => s.name === '통합과학') || {}).units || [];
@@ -19,7 +20,7 @@ const unitsOf = n => subjOf(n).units || [];
 const unitOf = c => { const s = SUBJ.find(x => x.name === c.subject); const u = s && s.units && s.units.find(u => c.code.startsWith(u[0])); return u ? u[1] : (c.unit || ''); };
 
 /* ================= 저장: 이 기기 + (로그인 시) Supabase ================= */
-const EMPTY = () => ({ recent: [], bm: [], seen: [], wrong: [], cz: { ok: 0, no: 0, best: 0 } });
+const EMPTY = () => ({ recent: [], bm: [], seen: [], wrong: [], searches: [], cz: { ok: 0, no: 0, best: 0 } });
 let st = EMPTY();
 try { st = Object.assign(st, JSON.parse(localStorage.getItem('1q25-me') || '{}')); } catch (e) { }
 let sb = null, user = null, syncTimer = null, syncState = '';
@@ -35,7 +36,7 @@ async function pushCloud() {
 }
 const uniq = a => a.filter((x, i) => a.indexOf(x) === i);
 function merge(a, b) {
-  return { recent: uniq([...a.recent, ...b.recent]).slice(0, 12), bm: uniq([...a.bm, ...b.bm]), seen: uniq([...a.seen, ...b.seen]), wrong: uniq([...a.wrong, ...b.wrong]),
+  return { searches: uniq([...(a.searches || []), ...(b.searches || [])]).slice(0, 8), recent: uniq([...a.recent, ...b.recent]).slice(0, 12), bm: uniq([...a.bm, ...b.bm]), seen: uniq([...a.seen, ...b.seen]), wrong: uniq([...a.wrong, ...b.wrong]),
     cz: { ok: Math.max(a.cz.ok, b.cz.ok), no: Math.max(a.cz.no, b.cz.no), best: Math.max(a.cz.best, b.cz.best) } };
 }
 async function pullCloud() {
@@ -198,6 +199,19 @@ function drawSide() {
 }
 $('#wrongLink').onclick = () => { cF = '오답'; cCur = null; };
 
+/* 인기 키워드 · 최근 검색어 */
+function drawKw() {
+  const pop = KW.map(byId).filter(Boolean);
+  const rec = (st.searches || []).slice(0, 6);
+  $('#kw').innerHTML = (pop.length ? `<div class="kwrow"><b>인기 키워드</b>${pop.map((c, i) => `<a href="#c-${c.id}"><em>${i + 1}</em>${esc(c.term)}</a>`).join('')}</div>` : '')
+    + (rec.length ? `<div class="kwrow"><b>최근 검색어</b>${rec.map(q => `<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('')}<button type="button" class="clr" id="kwClr">지우기</button></div>` : '');
+}
+function remember(q) { q = (q || '').trim(); if (!q) return; st.searches = [q, ...(st.searches || []).filter(x => x !== q)].slice(0, 8); save(); }
+$('#kw').addEventListener('click', e => {
+  if (e.target.closest('#kwClr')) { st.searches = []; save(); drawKw(); return; }
+  const b = e.target.closest('button[data-q]'); if (b) { $('#hq').value = b.dataset.q; drawSugg(); $('#hq').focus(); }
+});
+
 /* 자동완성 */
 const findC = q => { q = q.trim(); if (!q) return []; const a = C.filter(c => [c.term, ...(c.aliases || [])].some(w => w.includes(q)) || c.code.includes(q) || stdName(c.code).includes(q)); const b = C.filter(c => !a.includes(c) && c.def.includes(q)); return [...a, ...b].slice(0, 8); };
 let sIdx = -1;
@@ -209,7 +223,8 @@ $('#hq').addEventListener('input', drawSugg);
 $('#hq').addEventListener('keydown', e => { const a = [...$('#sugg').querySelectorAll('a')]; if (!a.length) return;
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sIdx = (sIdx + (e.key === 'ArrowDown' ? 1 : -1) + a.length) % a.length; a.forEach((x, i) => x.classList.toggle('on', i === sIdx)); }
   if (e.key === 'Escape') $('#sugg').hidden = true; });
-$('#hs').addEventListener('submit', e => { e.preventDefault(); const r = findC($('#hq').value); $('#sugg').hidden = true;
+$('#sugg').addEventListener('click', e => { const a = e.target.closest('a[href^="#c-"]'); if (a) { const c = byId(a.getAttribute('href').slice(3)); if (c) remember(c.term); } });
+$('#hs').addEventListener('submit', e => { e.preventDefault(); const r = findC($('#hq').value); $('#sugg').hidden = true; remember(r.length ? (sIdx >= 0 ? r[sIdx] : r[0]).term : $('#hq').value);
   if (r.length) location.hash = 'c-' + (sIdx >= 0 ? r[sIdx] : r[0]).id; else { dQ = $('#hq').value; $('#dq').value = dQ; location.hash = 'dict'; } });
 document.addEventListener('click', e => { if (!e.target.closest('.sbox')) $('#sugg').hidden = true; });
 
@@ -440,14 +455,14 @@ function route() {
   if (h.startsWith('c-')) { v = 'dict'; drawEntry(h.slice(2)); }
   else if (h === 'dict') { drawList(); if (!cur) drawEntry(null); }
   else if (!views.some(x => x.dataset.view === h)) v = 'home';
-  if (v === 'home' || v === 'me') { drawMap(); drawSide(); }
+  if (v === 'home' || v === 'me') { drawMap(); drawSide(); drawKw(); }
   if (v === 'cloze' && (!cCur || czOne || cF === '오답')) nextCloze();
   if (v === 'gen' && !gCur) makeQ();
   views.forEach(x => x.hidden = x.dataset.view !== v);
   document.querySelectorAll('nav.main a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + v));
   window.scrollTo(0, 0);
 }
-function redraw() { drawMap(); drawSide(); if (cur && location.hash.startsWith('#c-')) drawEntry(cur); }
+function redraw() { drawMap(); drawSide(); drawKw(); if (cur && location.hash.startsWith('#c-')) drawEntry(cur); }
 window.addEventListener('hashchange', route);
 drawSubj(); drawList(); drawTrack(); drawEssayList(); drawExamList(); setGenMode('tpl'); drawAiState(); route(); initAuth();
 }

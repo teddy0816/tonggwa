@@ -49,6 +49,7 @@ concepts.forEach((c, i) => {
 });
 concepts.forEach((c, i) => (c.related || []).forEach(r => { if (!ids.has(r)) err(where("concepts", i), `related의 "${r}"라는 id가 없습니다`); }));
 
+(data.keywords || []).forEach((k, i) => { if (!ids.has(k)) err(where("keywords", i), `인기 키워드 "${k}"라는 개념 id가 없습니다`); });
 (data.essays || []).forEach((e, i) => {
   const w = where("essays", i);
   if (!e.question || !e.model) err(w, "question과 model(모범 답안)이 필요합니다");

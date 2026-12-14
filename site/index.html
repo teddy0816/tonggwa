@@ -12,6 +12,7 @@
 <script>window.Q25={data:{},add(k,a){(this.data[k]=this.data[k]||[]).push(...a);}};</script>
 <script src="config.js"></script>
 <script src="content/subjects.js"></script>
+<script src="content/keywords.js"></script>
 <script src="content/standards.js"></script>
 <script src="content/concepts-common.js"></script>
 <script src="content/concepts-phy.js"></script>
@@ -43,9 +44,10 @@
       <form id="hs" role="search" autocomplete="off"><label for="hq" class="sr">개념 검색</label><input id="hq" placeholder="개념, 용어, 성취기준 코드 (예: 충격량, 2-01-04)" aria-controls="sugg" aria-autocomplete="list"><button class="btn" type="submit">검색</button></form>
       <div class="sugg" id="sugg" role="listbox" hidden></div>
     </div>
-    <div class="subj" id="subj" role="group" aria-label="과목"></div>
+    <div class="kw" id="kw"></div>
   </div></div>
   <div class="wrap">
+    <div class="subjbar"><div class="subj" id="subj" role="group" aria-label="과목"></div></div>
     <div class="home">
       <div class="map" id="map"></div>
       <aside class="side">

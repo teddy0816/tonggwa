@@ -159,3 +159,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .pickers{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.pickers .sel{width:auto;min-width:180px}
 .near{color:var(--ac-ink)}
 #allsubj .sb li{grid-template-columns:96px minmax(0,1fr)}
+/* 첫 화면: 인기 키워드(초록 영역), 과목 선택(흰 영역) */
+.kw{display:grid;gap:12px;margin-top:18px;max-width:900px}
+.kwrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.kwrow>b{font-size:13px;color:var(--mute);min-width:76px}
+.kwrow a,.kwrow button{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:15px;font-weight:500;cursor:pointer}
+.kwrow a:hover,.kwrow button:hover{border-color:var(--ac-ink)}
+.kwrow a em{font-style:normal;font-weight:900;color:var(--ac-ink);font-size:13px}
+.kwrow .clr{background:none;border:0;color:var(--mute);font-size:13px;min-height:38px;padding:0 6px;text-decoration:underline}
+.subjbar{padding-top:24px}
+.subjbar .subj{padding-top:0}
