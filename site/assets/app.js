@@ -17,7 +17,8 @@ const byId = id => C.find(c => c.id === id);
 const stdName = c => (STD.find(s => s.code === c) || {}).title || '';
 const subjOf = n => SUBJ.find(s => s.name === n) || {};
 const unitsOf = n => subjOf(n).units || [];
-const unitOf = c => { const s = SUBJ.find(x => x.name === c.subject); const u = s && s.units && s.units.find(u => c.code.startsWith(u[0])); return u ? u[1] : (c.unit || ''); };
+const unitOf = c => unitsOf(c.subject).find(([code]) => c.code.startsWith(code));
+const UNIT_REVIEW = new Map((Q.unitReview || []).map(review => [review.code, review]));
 
 /* ================= 저장: 이 기기 + (로그인 시) Supabase ================= */
 const EMPTY = () => ({ recent: [], bm: [], seen: [], wrong: [], searches: [], cz: { ok: 0, no: 0, best: 0 } });
@@ -158,8 +159,36 @@ async function callAI(body) {
 const WORD = new Map(); C.forEach(c => [c.term, ...(c.aliases || [])].forEach(w => { if (!WORD.has(w)) WORD.set(w, c); }));
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const termRe = new RegExp([...WORD.keys()].sort((a, b) => b.length - a.length).map(t => (t === '산화' ? '(?<!이)' : '') + reEsc(esc(t))).join('|'), 'g');
-function linkify(text, self, used) {
-  return esc(text).replace(termRe, m => { const c = WORD.get(m.replace(/&amp;/g, '&')); if (!c || c.id === self || used.has(c.id)) return m; used.add(c.id); return `<a class="lk" href="#c-${c.id}" title="${esc(c.term)}">${m}</a>`; });
+const CONCEPT_FOCUS = new Map((Q.conceptFocus || []).map(({ id, phrases }) => [
+  id, new RegExp(phrases.map(esc).sort((a, b) => b.length - a.length).map(reEsc).join('|'), 'g')
+]));
+
+function emphasizedText(html, matches, start, end) {
+  let result = '', cursor = start;
+  for (const match of matches) {
+    const from = Math.max(start, match.index);
+    const to = Math.min(end, match.index + match[0].length);
+    if (from >= to) continue;
+    result += html.slice(cursor, from) + `<strong class="study-emphasis">${html.slice(from, to)}</strong>`;
+    cursor = to;
+  }
+  return result + html.slice(cursor, end);
+}
+
+function linkify(text, self, used, focus) {
+  const html = esc(text);
+  const highlights = focus ? [...html.matchAll(focus)] : [];
+  let result = '', cursor = 0;
+  for (const match of html.matchAll(termRe)) {
+    const c = WORD.get(match[0].replace(/&amp;/g, '&'));
+    if (!c || c.id === self || used.has(c.id)) continue;
+    used.add(c.id);
+    const end = match.index + match[0].length;
+    result += emphasizedText(html, highlights, cursor, match.index);
+    result += `<a class="lk" href="#c-${c.id}" title="${esc(c.term)}">${emphasizedText(html, highlights, match.index, end)}</a>`;
+    cursor = end;
+  }
+  return result + emphasizedText(html, highlights, cursor, html.length);
 }
 const mentions = id => C.filter(c => { if (c.id === id) return false; const used = new Set(); [c.def, ...c.points].forEach(x => linkify(x, c.id, used)); return used.has(id); });
 
@@ -171,14 +200,23 @@ function drawSubj() {
 }
 $('#subj').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (b && !b.disabled) { subj = b.dataset.s; drawSubj(); drawMap(); } });
 const chip = c => `<a href="#c-${c.id}" class="b-${c.field} f-${c.field}${st.seen.includes(c.id) ? ' seen' : ''}"><i></i><span style="color:var(--ink)">${esc(c.term)}</span></a>`;
+function reviewBody(review) {
+  return `<ul class="recall-list">${review.remember.map(([term, explanation]) => `<li><strong>${esc(term)}</strong> ${esc(explanation)}</li>`).join('')}</ul>
+    <p class="recall-tip"><strong>암기 팁</strong> ${esc(review.tip)}</p>`;
+}
+
 function drawMap() {
   const s = SUBJ.find(x => x.name === subj) || {};
   const list = C.filter(c => c.subject === subj);
   let groups;
-  if (s.units) groups = s.units.map(([p, n]) => [n, list.filter(c => c.code.startsWith(p))]);
+  if (s.units) groups = s.units.map(([code, name]) => [name, list.filter(c => c.code.startsWith(code)), code]);
   else { const names = uniq(list.map(c => c.unit || subj)); groups = names.map(n => [n, list.filter(c => (c.unit || subj) === n)]); }
-  $('#map').innerHTML = groups.map(([n, cs]) => { const seen = cs.filter(c => st.seen.includes(c.id)).length; const [a, b] = n.includes(' · ') ? n.split(' · ') : ['', n];
-    return `<div class="unit"><h3><span>${a ? `<span class="mute" style="font-size:14px">${esc(a)} · </span>` : ''}${esc(b)}</span><small>${seen}/${cs.length} 읽음</small></h3><div class="cc">${cs.map(chip).join('') || '<span class="mute" style="font-size:14px">개념 준비 중</span>'}</div></div>`; }).join('')
+  $('#map').innerHTML = groups.map(([n, cs, code]) => { const seen = cs.filter(c => st.seen.includes(c.id)).length; const [a, b] = n.includes(' · ') ? n.split(' · ') : ['', n];
+    const review = UNIT_REVIEW.get(code);
+    return `<div class="unit"><h3><span>${a ? `<span class="mute" style="font-size:14px">${esc(a)} · </span>` : ''}${esc(b)}</span>${cs.length ? `<small>${seen}/${cs.length} 읽음</small>` : ''}</h3>
+      <div class="cc">${cs.map(chip).join('') || '<span class="mute" style="font-size:14px">개념 준비 중</span>'}</div>
+      ${review ? `<details class="unit-review"><summary>단원 암기 정리</summary>${reviewBody(review)}</details>` : ''}
+    </div>`; }).join('')
     || '<div class="soon">이 과목의 개념을 준비하고 있습니다.</div>';
 }
 const li = c => `<li><a href="#c-${c.id}"><span>${esc(c.term)}</span><small class="f-${c.field}" style="font-weight:700">${F[c.field]}</small></a></li>`;
@@ -248,18 +286,21 @@ function drawEntry(id) {
   cur = id;
   if (!st.seen.includes(id)) st.seen.push(id);
   st.recent = [id, ...st.recent.filter(x => x !== id)].slice(0, 12); save();
-  const used = new Set(), ment = mentions(id), rel = (c.related || []).map(byId).filter(Boolean), isBm = st.bm.includes(id), unit = unitOf(c);
+  const used = new Set(), ment = mentions(id), rel = (c.related || []).map(byId).filter(Boolean), isBm = st.bm.includes(id);
+  const unit = unitOf(c), unitName = unit?.[1] || c.unit;
+  const review = UNIT_REVIEW.get(unit?.[0]), focus = CONCEPT_FOCUS.get(id);
   document.title = `${c.term} · ${BRAND}`;
   $('#dview').innerHTML = `<h2>${esc(c.term)}</h2>
   <div class="row entry-meta"><div class="row"><span class="chip f-${c.field}">${F[c.field]}</span><span class="chip">${esc(c.subject)} · ${esc(c.code)} ${esc(stdName(c.code))}</span></div><button type="button" class="star" id="bmBtn" aria-pressed="${isBm}">${isBm ? '★ 북마크됨' : '☆ 북마크'}</button></div>
-  <p class="def">${linkify(c.def, id, used)}</p>
-  <h3>핵심</h3><ul>${c.points.map(p => `<li>${linkify(p, id, used)}</li>`).join('')}</ul>
+  <p class="def">${linkify(c.def, id, used, focus)}</p>
+  <h3>핵심</h3><ul>${c.points.map(p => `<li>${linkify(p, id, used, focus)}</li>`).join('')}</ul>
   ${figHtml(figOf(id))}
   ${c.deep ? `<div class="deep"><b>심화 연결</b> · 기존 ${esc(c.deep)}<br><span class="mute">출제 범위를 넘을 수 있어요. 이해를 넓히는 참고용입니다.</span></div>` : ''}
   ${rel.length ? `<h3 style="margin-top:22px">이어서 읽기</h3><div class="back">${rel.map(r => `<a href="#c-${r.id}"><span class="f-${r.field}" style="margin-right:6px">●</span>${esc(r.term)}</a>`).join('')}</div>` : ''}
   ${ment.length ? `<h3 style="margin-top:22px">이 개념이 나오는 곳</h3><div class="back">${ment.map(r => `<a href="#c-${r.id}">${esc(r.term)}</a>`).join('')}</div>` : ''}
   <div class="row" style="margin-top:22px">${c.blank ? '<button class="btn ghost" type="button" id="toCz">이 개념 빈칸 풀기</button>' : ''}${aiReady() ? '<button class="btn ghost" type="button" id="toGen"><span class="ai">AI</span> 이 개념으로 문제 만들기</button>' : ''}</div>
-  <p class="crumbs"><a href="#home">홈</a> › ${esc(c.subject)}${unit ? ' › ' + esc(unit) : ''} › ${esc(c.term)}</p>`;
+  ${review ? `<section class="unit-review" aria-labelledby="unitReviewTitle"><h3 id="unitReviewTitle">단원 암기 정리</h3>${reviewBody(review)}</section>` : ''}
+  <p class="crumbs"><a href="#home">홈</a> › ${esc(c.subject)}${unitName ? ' › ' + esc(unitName) : ''} › ${esc(c.term)}</p>`;
   if ($('#scale')) mountScale($('#scale'), new Proxy({}, { get: (_, k) => figPart(k) }));
   const bookmark = $('#bmBtn');
   bookmark.onclick = () => {
