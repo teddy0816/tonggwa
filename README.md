@@ -32,12 +32,13 @@ scripts/
 
 ## 문서
 
-- **콘텐츠 만드는 사람:** [CONTENT_GUIDE.md](CONTENT_GUIDE.md)
+- **콘텐츠 만드는 사람:** [CONTENT_GUIDE.md](CONTENT_GUIDE.md) · AI로 만드는 법 [AI_GUIDE.md](AI_GUIDE.md) · 진도표 [PROGRESS.md](PROGRESS.md) · 메모 양식 [notes/](notes/)
+- **AI 작성 규칙:** [AGENTS.md](AGENTS.md) (= `CLAUDE.md`, 두 파일은 항상 같아야 함)
 - **처음 설정하는 사람 (Pages, Supabase, AI 키):** [SETUP.md](SETUP.md)
 
 ## 내 컴퓨터에서 미리 보기
 
-**가장 쉬운 방법:** 저장소 맨 위의 [`1q25-preview.html`](1q25-preview.html)을 내려받아(파일 화면 오른쪽 위 ⬇ 버튼) 더블클릭하면 브라우저에서 바로 열립니다. 화면·디자인·콘텐츠가 한 파일에 합쳐져 있고, `main`에 올라올 때마다 자동으로 다시 만들어집니다.
+**가장 쉬운 방법:** 사이트 https://teddy0816.github.io/tonggwa/ 에 들어갑니다. 인터넷 없이 보고 싶으면 https://teddy0816.github.io/tonggwa/1q25-preview.html 을 저장해 두고 더블클릭하면 됩니다(화면·디자인·콘텐츠가 한 파일에 합쳐져 있고, 배포할 때마다 자동으로 다시 만들어짐).
 
 > `site/index.html`만 따로 열면 디자인과 콘텐츠 파일을 못 찾아서 화면이 깨져 보입니다. 정상입니다. 미리보기 파일을 쓰세요.
 

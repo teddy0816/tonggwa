@@ -75,15 +75,15 @@
 
 ## 작업 흐름
 
+지금은 **이어달리기 방식**을 씁니다. 접속한 사람이 자기 AI에게 앞사람 PR의 검토·수정을 시키고 병합한 뒤, 진도표([PROGRESS.md](PROGRESS.md))의 다음 항목을 만들어 새 PR로 남깁니다. 자세한 방법과 복사해서 쓰는 문장은 [AI_GUIDE.md](AI_GUIDE.md)에 있습니다.
+
 ```
-① 노션·구글 드라이브에서 초안
-② GitHub에서 자기 파일 열기 → 연필(편집) → 양식대로 옮기기
-③ "Commit changes" → "Create a new branch … and start a pull request" 선택 → Propose changes
-④ 몇 초 뒤 PR 아래에 콘텐츠 검사 결과가 뜸
-   ✓ 초록: 통과   ✗ 빨강: Details를 누르면 "어느 파일 몇 번째 항목이 무엇이 틀렸는지" 나옴
-⑤ 다른 한 명이 내용을 읽고 Approve → Merge
-⑥ 몇 분 뒤 사이트에 자동 반영
+① 내 AI: 앞사람 PR 검토 → 문제를 그 PR에서 직접 수정 → 진도표 "완료"
+② 나: 자동 검사 초록 ✓ 확인 → Merge → 몇 분 뒤 사이트 반영
+③ 내 AI: 진도표 다음 항목 생성 → 새 PR (병합하지 않고 다음 사람에게)
 ```
+
+AI 없이 직접 고칠 때는 GitHub에서 파일을 열고 연필(편집) → "Commit changes" → "Create a new branch … and start a pull request"를 고르면 같은 흐름을 탑니다. `main`은 보호되어 있어서 직접 올릴 수 없습니다.
 
 ## 지켜야 할 것
 
