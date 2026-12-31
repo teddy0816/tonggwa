@@ -32,7 +32,7 @@ scripts/
 
 ## 문서
 
-- **콘텐츠 만드는 사람:** [CONTENT_GUIDE.md](CONTENT_GUIDE.md) · AI로 만드는 법 [AI_GUIDE.md](AI_GUIDE.md) · 메모 양식 [notes/](notes/)
+- **콘텐츠 만드는 사람:** [CONTENT_GUIDE.md](CONTENT_GUIDE.md) · AI로 만드는 법 [AI_GUIDE.md](AI_GUIDE.md) · 진도표 [PROGRESS.md](PROGRESS.md) · 메모 양식 [notes/](notes/)
 - **AI 작성 규칙:** [AGENTS.md](AGENTS.md) (= `CLAUDE.md`, 두 파일은 항상 같아야 함)
 - **처음 설정하는 사람 (Pages, Supabase, AI 키):** [SETUP.md](SETUP.md)
 
