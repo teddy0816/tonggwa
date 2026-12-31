@@ -277,7 +277,7 @@ function drawList() {
 }
 /* 개념 삽화(content/figures.js). 그림 속 {{부품}} 자리를 채우고, 같은 부품이 여러 번 나와도 SVG id가 겹치지 않게 번호를 붙인다 */
 let figNo = 0;
-const figPart = k => { const p = (Q.figureParts || []).find(x => x.id === k); const u = 'g' + ++figNo + '-'; return p ? p.svg.replace(/url\(#/g, 'url(#' + u).replace(/ id="/g, ' id="' + u) : ''; };
+const figPart = k => { const p = (Q.figureParts || []).find(x => x.id === k); const u = 'g' + ++figNo + '-'; return p ? p.svg.replace(/url\(#/g, 'url(#' + u).replace(/ href="#/g, ' href="#' + u).replace(/ id="/g, ' id="' + u) : ''; };
 const figOf = id => (Q.figures || []).find(f => f.id === id);
 const figHtml = f => f ? `<figure class="fig" aria-live="off">${f.scale ? '<div class="sc" id="scale"></div>' : ''}<div class="paper">${f.svg.replace(/\{\{([a-z]+)\}\}/g, (_, k) => figPart(k))}</div>${f.note ? `<figcaption>${esc(f.note)}</figcaption>` : ''}</figure>` : '';
 function drawEntry(id) {
