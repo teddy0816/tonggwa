@@ -250,10 +250,11 @@ function drawEntry(id) {
   st.recent = [id, ...st.recent.filter(x => x !== id)].slice(0, 12); save();
   const used = new Set(), ment = mentions(id), rel = (c.related || []).map(byId).filter(Boolean), isBm = st.bm.includes(id), unit = unitOf(c);
   document.title = `${c.term} · ${BRAND}`;
-  $('#dview').innerHTML = `<div class="row" style="justify-content:space-between"><div class="row"><span class="chip f-${c.field}">${F[c.field]}</span><span class="chip">${esc(c.subject)} · ${esc(c.code)} ${esc(stdName(c.code))}</span></div><button type="button" class="star" id="bmBtn" aria-pressed="${isBm}">${isBm ? '★ 북마크됨' : '☆ 북마크'}</button></div>
-  <h2>${esc(c.term)}</h2><p class="def">${linkify(c.def, id, used)}</p>
-  ${figHtml(figOf(id))}
+  $('#dview').innerHTML = `<h2>${esc(c.term)}</h2>
+  <div class="row entry-meta"><div class="row"><span class="chip f-${c.field}">${F[c.field]}</span><span class="chip">${esc(c.subject)} · ${esc(c.code)} ${esc(stdName(c.code))}</span></div><button type="button" class="star" id="bmBtn" aria-pressed="${isBm}">${isBm ? '★ 북마크됨' : '☆ 북마크'}</button></div>
+  <p class="def">${linkify(c.def, id, used)}</p>
   <h3>핵심</h3><ul>${c.points.map(p => `<li>${linkify(p, id, used)}</li>`).join('')}</ul>
+  ${figHtml(figOf(id))}
   ${c.deep ? `<div class="deep"><b>심화 연결</b> · 기존 ${esc(c.deep)}<br><span class="mute">출제 범위를 넘을 수 있어요. 이해를 넓히는 참고용입니다.</span></div>` : ''}
   ${rel.length ? `<h3 style="margin-top:22px">이어서 읽기</h3><div class="back">${rel.map(r => `<a href="#c-${r.id}"><span class="f-${r.field}" style="margin-right:6px">●</span>${esc(r.term)}</a>`).join('')}</div>` : ''}
   ${ment.length ? `<h3 style="margin-top:22px">이 개념이 나오는 곳</h3><div class="back">${ment.map(r => `<a href="#c-${r.id}">${esc(r.term)}</a>`).join('')}</div>` : ''}
@@ -463,17 +464,51 @@ const viewNow = () => (views.find(x => !x.hidden) || {}).dataset?.view;
 
 /* ================= 라우팅 ================= */
 const views = [...document.querySelectorAll('.view')];
-function route() {
-  let h = (location.hash || '#home').slice(1), v = h;
+const dictView = views.find(view => view.dataset.view === 'dict');
+const compactLayout = matchMedia('(max-width: 800px)');
+const navToggle = $('#navToggle'), mainNav = $('#mainNav');
+const menuOpen = () => navToggle.getAttribute('aria-expanded') === 'true';
+const closeMenu = () => navToggle.setAttribute('aria-expanded', 'false');
+navToggle.onclick = () => navToggle.setAttribute('aria-expanded', String(!menuOpen()));
+navToggle.parentElement.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !menuOpen()) return;
+  closeMenu();
+  navToggle.focus();
+});
+mainNav.addEventListener('click', event => {
+  if (event.target.closest('a')?.hash !== location.hash || !menuOpen()) return;
+  closeMenu();
+  navToggle.focus();
+});
+compactLayout.addEventListener?.('change', closeMenu);
+
+function route(event) {
+  const h = (location.hash || '#home').slice(1);
+  const id = h.startsWith('c-') ? h.slice(2) : null;
+  const v = id !== null ? 'dict' : views.some(view => view.dataset.view === h) ? h : 'home';
+  const reading = id !== null && Boolean(byId(id));
+
   document.title = BRAND + ' 통합과학';
-  if (h.startsWith('c-')) { v = 'dict'; drawEntry(h.slice(2)); }
-  else if (h === 'dict') { drawList(); if (!cur) drawEntry(null); }
-  else if (!views.some(x => x.dataset.view === h)) v = 'home';
+  closeMenu();
+  dictView.classList.toggle('is-reading', reading);
+  views.forEach(view => view.hidden = view.dataset.view !== v);
+
+  if (id !== null) drawEntry(id);
+  else if (v === 'dict') { drawList(); if (!cur) drawEntry(null); }
   if (v === 'home' || v === 'me') { drawMap(); drawSide(); drawKw(); }
   if (v === 'cloze' && (!cCur || czOne || cF === '오답')) nextCloze();
   if (v === 'gen' && !gCur) makeQ();
-  views.forEach(x => x.hidden = x.dataset.view !== v);
-  document.querySelectorAll('nav.main a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + v));
+  mainNav.querySelectorAll('a').forEach(a => {
+    if (a.hash === '#' + v) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+  if (event?.type === 'hashchange' && compactLayout.matches) {
+    const heading = views.find(view => !view.hidden).querySelector(reading ? '.dview h2' : 'h1');
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  }
   window.scrollTo(0, 0);
 }
 function redraw() { drawMap(); drawSide(); drawKw(); if (cur && location.hash.startsWith('#c-')) drawEntry(cur); }
