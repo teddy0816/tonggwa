@@ -237,6 +237,11 @@ function drawList() {
   const list = C.filter(c => (dF === '전체' || c.field === dF) && (!q || [c.term, ...(c.aliases || [])].some(w => w.includes(q)) || c.def.includes(q) || c.code.includes(q)));
   $('#dlist').innerHTML = list.map(c => `<a href="#c-${c.id}"${c.id === cur ? ' aria-current="page"' : ''}><span><b>${esc(c.term)}</b></span><small class="f-${c.field}">${F[c.field]} · ${esc(c.code)}</small></a>`).join('') || '<p class="mute" style="padding:16px">찾는 용어가 없습니다.</p>';
 }
+/* 개념 삽화(content/figures.js). 그림 속 {{부품}} 자리를 채우고, 같은 부품이 여러 번 나와도 SVG id가 겹치지 않게 번호를 붙인다 */
+let figNo = 0;
+const figPart = k => { const p = (Q.figureParts || []).find(x => x.id === k); const u = 'g' + ++figNo + '-'; return p ? p.svg.replace(/url\(#/g, 'url(#' + u).replace(/ id="/g, ' id="' + u) : ''; };
+const figOf = id => (Q.figures || []).find(f => f.id === id);
+const figHtml = f => f ? `<figure class="fig" aria-live="off">${f.scale ? '<div class="sc" id="scale"></div>' : ''}<div class="paper">${f.svg.replace(/\{\{([a-z]+)\}\}/g, (_, k) => figPart(k))}</div>${f.note ? `<figcaption>${esc(f.note)}</figcaption>` : ''}</figure>` : '';
 function drawEntry(id) {
   const c = byId(id);
   if (!c) { $('#dview').innerHTML = '<p class="mute">왼쪽 목록이나 첫 화면 지도에서 개념을 고르세요.</p>'; drawList(); return; }
@@ -247,13 +252,22 @@ function drawEntry(id) {
   document.title = `${c.term} · ${BRAND}`;
   $('#dview').innerHTML = `<div class="row" style="justify-content:space-between"><div class="row"><span class="chip f-${c.field}">${F[c.field]}</span><span class="chip">${esc(c.subject)} · ${esc(c.code)} ${esc(stdName(c.code))}</span></div><button type="button" class="star" id="bmBtn" aria-pressed="${isBm}">${isBm ? '★ 북마크됨' : '☆ 북마크'}</button></div>
   <h2>${esc(c.term)}</h2><p class="def">${linkify(c.def, id, used)}</p>
+  ${figHtml(figOf(id))}
   <h3>핵심</h3><ul>${c.points.map(p => `<li>${linkify(p, id, used)}</li>`).join('')}</ul>
   ${c.deep ? `<div class="deep"><b>심화 연결</b> · 기존 ${esc(c.deep)}<br><span class="mute">출제 범위를 넘을 수 있어요. 이해를 넓히는 참고용입니다.</span></div>` : ''}
   ${rel.length ? `<h3 style="margin-top:22px">이어서 읽기</h3><div class="back">${rel.map(r => `<a href="#c-${r.id}"><span class="f-${r.field}" style="margin-right:6px">●</span>${esc(r.term)}</a>`).join('')}</div>` : ''}
   ${ment.length ? `<h3 style="margin-top:22px">이 개념이 나오는 곳</h3><div class="back">${ment.map(r => `<a href="#c-${r.id}">${esc(r.term)}</a>`).join('')}</div>` : ''}
   <div class="row" style="margin-top:22px">${c.blank ? '<button class="btn ghost" type="button" id="toCz">이 개념 빈칸 풀기</button>' : ''}${aiReady() ? '<button class="btn ghost" type="button" id="toGen"><span class="ai">AI</span> 이 개념으로 문제 만들기</button>' : ''}</div>
   <p class="crumbs"><a href="#home">홈</a> › ${esc(c.subject)}${unit ? ' › ' + esc(unit) : ''} › ${esc(c.term)}</p>`;
-  $('#bmBtn').onclick = () => { st.bm = st.bm.includes(id) ? st.bm.filter(x => x !== id) : [id, ...st.bm]; save(); drawEntry(id); };
+  if ($('#scale')) mountScale($('#scale'), new Proxy({}, { get: (_, k) => figPart(k) }));
+  const bookmark = $('#bmBtn');
+  bookmark.onclick = () => {
+    const marked = !st.bm.includes(id);
+    st.bm = marked ? [id, ...st.bm] : st.bm.filter(x => x !== id);
+    save();
+    bookmark.setAttribute('aria-pressed', String(marked));
+    bookmark.textContent = marked ? '★ 북마크됨' : '☆ 북마크';
+  };
   if ($('#toCz')) $('#toCz').onclick = () => { czOne = id; location.hash = 'cloze'; };
   if ($('#toGen')) $('#toGen').onclick = () => { setGenMode('ai'); $('#gcon').value = id; location.hash = 'gen'; makeQ(); };
   drawList();

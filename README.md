@@ -26,6 +26,7 @@ site/                 ← 이 폴더가 그대로 사이트가 됩니다
 supabase/
   schema.sql          회원 기록·AI 사용량 테이블
   functions/ai/       AI 첨삭·문제 생성 서버 함수 (Claude API)
+figures/              개념 삽화 원본과 스타일 기준 (figures/README.md)
 scripts/
   check-content.mjs   콘텐츠 검사기 (GitHub에서 자동 실행)
 ```
