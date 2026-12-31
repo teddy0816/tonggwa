@@ -106,7 +106,19 @@ function mountScale(root, PARTS) {
   $('.sc-prev').onclick = () => jump(Math.ceil(t - .001) - 1); $('.sc-next').onclick = () => jump(Math.floor(t + .001) + 1);
   $('.sc-play').onclick = () => { if (playing) return stop(); playing = true; $('.sc-play').textContent = '멈춤'; if (t >= N - 1.01) go(0, step); else { const n = Math.round(t); Math.abs(t - n) > .01 ? go(n, step) : go(Math.min(n + 1, N - 1), step); } };
   $('.sc-chips').onclick = ev => { const b = ev.target.closest('button'); b && jump(+b.dataset.i); };
-  range.oninput = () => { stop(); range._drag = true; t = tOf(+range.value); draw(); }; range.onchange = () => { range._drag = false; const n = Math.round(t); if (Math.abs(eOf(t) - D[n].e) < .35) go(n); };
+  let snapRangeOnChange = false;
+  range.onpointerdown = ev => { if (ev.button === 0) snapRangeOnChange = true; };
+  range.onkeydown = () => { snapRangeOnChange = false; };
+  range.onpointercancel = () => { snapRangeOnChange = false; range._drag = false; };
+  range.oninput = () => { stop(); range._drag = true; t = tOf(+range.value); draw(); };
+  range.onchange = () => {
+    range._drag = false;
+    // pointerup 순서에 관계없이 change에서 포인터 조작을 확정한다.
+    if (!snapRangeOnChange) return;
+    snapRangeOnChange = false;
+    const n = Math.round(t);
+    if (Math.abs(eOf(t) - D[n].e) < .35) go(n);
+  };
   base.value = 4; base.onchange = cmp;
   stage.onkeydown = ev => { if (ev.key === 'ArrowRight') { ev.preventDefault(); jump(Math.floor(t + .001) + 1); } if (ev.key === 'ArrowLeft') { ev.preventDefault(); jump(Math.ceil(t - .001) - 1); } };
   let d0 = null; stage.onpointerdown = ev => { stop(); d0 = { x: ev.clientX, e: eOf(t) }; stage.setPointerCapture(ev.pointerId); };
