@@ -1,6 +1,7 @@
 # 1) 모든 push와 Pull Request에서 콘텐츠 검사 (실패하면 어디가 틀렸는지 로그에 나옴)
 # 2) main에 들어오면 site/ 폴더를 GitHub Pages로 배포
-# 3) main에 들어오면 파일 하나짜리 미리보기(1q25-preview.html)를 자동으로 다시 만들어 커밋
+# 3) 배포할 때 파일 하나짜리 미리보기도 만들어 사이트 주소/1q25-preview.html 로 함께 올림
+#    (봇이 main에 직접 커밋하지 않으므로 main 보호 규칙과 충돌하지 않음)
 # 처음 한 번: 저장소 Settings → Pages → Source를 "GitHub Actions"로 설정
 name: Check and deploy
 
@@ -29,29 +30,13 @@ jobs:
           node-version: 20
       - name: 콘텐츠 검사
         run: node scripts/check-content.mjs
-
-  preview:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: check
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - name: 미리보기 파일 만들기
-        run: node scripts/build-preview.mjs
-      - name: 바뀌었으면 커밋
+      - name: 작성 규칙 파일 일치 검사
         run: |
-          if ! git diff --quiet -- 1q25-preview.html || [ -n "$(git ls-files --others --exclude-standard 1q25-preview.html)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-            git add 1q25-preview.html
-            git commit -m "미리보기 파일 자동 갱신"
-            git push
+          if ! cmp -s CLAUDE.md AGENTS.md; then
+            echo "✗ CLAUDE.md와 AGENTS.md의 내용이 다릅니다. 한쪽을 고쳤다면 다른 쪽에도 똑같이 반영하세요."
+            exit 1
           fi
+          echo "✓ CLAUDE.md = AGENTS.md"
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -62,6 +47,11 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 미리보기 파일 만들기
+        run: node scripts/build-preview.mjs site/1q25-preview.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

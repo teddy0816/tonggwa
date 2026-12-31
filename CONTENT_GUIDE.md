@@ -75,15 +75,19 @@
 
 ## 작업 흐름
 
+지금은 **각자 AI로 만드는 방식**을 씁니다. 자세한 방법과 AI에게 시키는 문장은 [AI_GUIDE.md](AI_GUIDE.md)에 있습니다.
+
 ```
-① 노션·구글 드라이브에서 초안
-② GitHub에서 자기 파일 열기 → 연필(편집) → 양식대로 옮기기
-③ "Commit changes" → "Create a new branch … and start a pull request" 선택 → Propose changes
-④ 몇 초 뒤 PR 아래에 콘텐츠 검사 결과가 뜸
+① notes/에 메모 올리기 (양식: notes/TEMPLATE.md)
+② 내 AI에게 작성 시키기 → AI가 새 브랜치에 콘텐츠를 쓰고 PR을 올림
+③ 몇 초 뒤 PR 아래에 자동 검사 결과가 뜸
    ✓ 초록: 통과   ✗ 빨강: Details를 누르면 "어느 파일 몇 번째 항목이 무엇이 틀렸는지" 나옴
-⑤ 다른 한 명이 내용을 읽고 Approve → Merge
+④ 검토 짝이 자기 AI로 검토 → 지적이 있으면 내 AI로 수정 (최대 2번)
+⑤ "검토 통과" + 초록색이면 Merge
 ⑥ 몇 분 뒤 사이트에 자동 반영
 ```
+
+AI 없이 직접 고칠 때는 GitHub에서 파일을 열고 연필(편집) → "Commit changes" → "Create a new branch … and start a pull request"를 고르면 같은 흐름을 탑니다. `main`은 보호되어 있어서 직접 올릴 수 없습니다.
 
 ## 지켜야 할 것
 
