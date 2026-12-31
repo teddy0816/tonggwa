@@ -260,7 +260,14 @@ function drawEntry(id) {
   <div class="row" style="margin-top:22px">${c.blank ? '<button class="btn ghost" type="button" id="toCz">이 개념 빈칸 풀기</button>' : ''}${aiReady() ? '<button class="btn ghost" type="button" id="toGen"><span class="ai">AI</span> 이 개념으로 문제 만들기</button>' : ''}</div>
   <p class="crumbs"><a href="#home">홈</a> › ${esc(c.subject)}${unit ? ' › ' + esc(unit) : ''} › ${esc(c.term)}</p>`;
   if ($('#scale')) mountScale($('#scale'), new Proxy({}, { get: (_, k) => figPart(k) }));
-  $('#bmBtn').onclick = () => { st.bm = st.bm.includes(id) ? st.bm.filter(x => x !== id) : [id, ...st.bm]; save(); drawEntry(id); };
+  const bookmark = $('#bmBtn');
+  bookmark.onclick = () => {
+    const marked = !st.bm.includes(id);
+    st.bm = marked ? [id, ...st.bm] : st.bm.filter(x => x !== id);
+    save();
+    bookmark.setAttribute('aria-pressed', String(marked));
+    bookmark.textContent = marked ? '★ 북마크됨' : '☆ 북마크';
+  };
   if ($('#toCz')) $('#toCz').onclick = () => { czOne = id; location.hash = 'cloze'; };
   if ($('#toGen')) $('#toGen').onclick = () => { setGenMode('ai'); $('#gcon').value = id; location.hash = 'gen'; makeQ(); };
   drawList();

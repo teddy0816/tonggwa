@@ -77,10 +77,18 @@ def panel(y, fine, name, res):
     o = ruler(y + 26, fine) + pencil(y + 13) + line(e, y + 6, e, y + 26 + (3 if fine else 7) + 3, .3, True).replace("#000000", PHY)
     return o + ct(text(e + 4, y + 10.5, res, a="start"), PHY) + text(x0 - 9 + (5 * S + 30) / 2, y + 59, name)
 fe = '<linearGradient id="fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb0bd"/><stop offset=".3" stop-color="#fff"/><stop offset="1" stop-color="#64757f"/></linearGradient>'
-f3 = svg(5 * S + 36, 131, "같은 연필을 최소 눈금이 1 cm인 자와 1 mm인 자로 잰 모습을 비교한 그림", panel(0, False, "최소 눈금이 1 cm인 자", "3 cm와 4 cm 사이") + panel(68, True, "최소 눈금이 1 mm인 자", "3.4 cm"), fe)
+f3 = svg(
+    5 * S + 36, 131,
+    "같은 연필을 두 자로 잰 그림. 최소 눈금이 1 cm인 자에서는 3 cm와 4 cm 사이, "
+    "최소 눈금이 1 mm인 자에서는 3.4 cm로 읽힌다.",
+    panel(0, False, "최소 눈금이 1 cm인 자", "3 cm와 4 cm 사이")
+    + panel(68, True, "최소 눈금이 1 mm인 자", "3.4 cm"),
+    fe,
+)
 FIG = [  # id는 개념 id와 같다. scale=True이면 정지 그림 위에 확대·축소형 규모 비교를 함께 보여 준다
     {"id": "time-space-scale", "scale": True, "svg": f1,
-     "note": "대상의 크기 비율은 실제 값에 맞췄다. 원자와 물 분자는 모형이고, 값은 모두 어림값이다. 산 모양은 공개 표고 자료(AWS Terrain Tiles), 육지 모양은 Natural Earth로 그렸다."},
+     "note": "정지 그림의 점은 길이의 어림값을 로그 눈금에 표시한다. 대상 그림은 알아보기 쉬운 크기로 각각 조정했다. "
+             "원자와 물 분자는 모형이다. 산 모양은 공개 표고 자료(AWS Terrain Tiles), 육지 모양은 Natural Earth로 그렸다."},
     {"id": "micro-macro", "svg": f2},
     {"id": "measuring-precision", "svg": f3},
 ]
