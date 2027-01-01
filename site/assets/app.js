@@ -280,6 +280,30 @@ let figNo = 0;
 const figPart = k => { const p = (Q.figureParts || []).find(x => x.id === k); const u = 'g' + ++figNo + '-'; return p ? p.svg.replace(/url\(#/g, 'url(#' + u).replace(/ href="#/g, ' href="#' + u).replace(/ id="/g, ' id="' + u) : ''; };
 const figOf = id => (Q.figures || []).find(f => f.id === id);
 const figHtml = f => f ? `<figure class="fig" aria-live="off">${f.scale ? '<div class="sc" id="scale"></div>' : ''}<div class="paper">${f.svg.replace(/\{\{([a-z]+)\}\}/g, (_, k) => figPart(k))}</div>${f.note ? `<figcaption>${esc(f.note)}</figcaption>` : ''}</figure>` : '';
+const STANDARD_FIGURES = new Map((Q.standardFigures || []).map(f => [f.code,f]));
+const figureSelect = $('#figureSelect');
+figureSelect.innerHTML = UNITS.map(([prefix,title]) => '<optgroup label="' + esc(title) + '">' +
+  STD.filter(st => st.code.startsWith(prefix)).map(st => '<option value="' + esc(st.code) + '">' +
+    esc(st.code + ' · ' + st.title) + '</option>').join('') + '</optgroup>').join('');
+figureSelect.onchange = () => { location.hash = 'f-' + figureSelect.value; };
+let currentFigure = STD[0]?.code;
+
+function drawFigureGallery(code) {
+  const standard = STD.find(st => st.code === code) || STD[0];
+  if (!standard) return;
+  currentFigure = standard.code;
+  figureSelect.value = currentFigure;
+  const host = $('#figureGallery');
+  const spec = STANDARD_FIGURES.get(currentFigure);
+  if (spec) mountStandardFigure(host,spec);
+  else if (currentFigure === '1-01-01') {
+    const original = figOf('time-space-scale');
+    host.innerHTML = original ? figHtml({...original,scale:false}) : '';
+  } else host.textContent = '그림을 준비하고 있습니다.';
+  $('#figureConcepts').innerHTML = C.filter(c => c.subject === '통합과학' && c.code === currentFigure)
+    .map(c => '<a href="#c-' + c.id + '">' + esc(c.term) + '</a>').join('');
+}
+
 function drawEntry(id) {
   const c = byId(id);
   if (!c) { $('#dview').innerHTML = '<p class="mute">왼쪽 목록이나 첫 화면 지도에서 개념을 고르세요.</p>'; drawList(); return; }
@@ -288,12 +312,14 @@ function drawEntry(id) {
   st.recent = [id, ...st.recent.filter(x => x !== id)].slice(0, 12); save();
   const used = new Set(), ment = mentions(id), rel = (c.related || []).map(byId).filter(Boolean), isBm = st.bm.includes(id);
   const unit = unitOf(c), unitName = unit?.[1] || c.unit;
+  const standardFigure = c.subject === '통합과학' && !figOf(id) && STANDARD_FIGURES.get(c.code);
   const review = UNIT_REVIEW.get(unit?.[0]), focus = CONCEPT_FOCUS.get(id);
   document.title = `${c.term} · ${BRAND}`;
   $('#dview').innerHTML = `<h2>${esc(c.term)}</h2>
   <div class="row entry-meta"><div class="row"><span class="chip f-${c.field}">${F[c.field]}</span><span class="chip">${esc(c.subject)} · ${esc(c.code)} ${esc(stdName(c.code))}</span></div><button type="button" class="star" id="bmBtn" aria-pressed="${isBm}">${isBm ? '★ 북마크됨' : '☆ 북마크'}</button></div>
   <p class="def">${linkify(c.def, id, used, focus)}</p>
   <h3>핵심</h3><ul>${c.points.map(p => `<li>${linkify(p, id, used, focus)}</li>`).join('')}</ul>
+  ${standardFigure ? '<section class="concept-standard-figure"></section>' : ''}
   ${figHtml(figOf(id))}
   ${c.deep ? `<div class="deep"><b>심화 연결</b> · 기존 ${esc(c.deep)}<br><span class="mute">출제 범위를 넘을 수 있어요. 이해를 넓히는 참고용입니다.</span></div>` : ''}
   ${rel.length ? `<h3 style="margin-top:22px">이어서 읽기</h3><div class="back">${rel.map(r => `<a href="#c-${r.id}"><span class="f-${r.field}" style="margin-right:6px">●</span>${esc(r.term)}</a>`).join('')}</div>` : ''}
@@ -301,6 +327,8 @@ function drawEntry(id) {
   <div class="row" style="margin-top:22px">${c.blank ? '<button class="btn ghost" type="button" id="toCz">이 개념 빈칸 풀기</button>' : ''}${aiReady() ? '<button class="btn ghost" type="button" id="toGen"><span class="ai">AI</span> 이 개념으로 문제 만들기</button>' : ''}</div>
   ${review ? `<section class="unit-review" aria-labelledby="unitReviewTitle"><h3 id="unitReviewTitle">단원 암기 정리</h3>${reviewBody(review)}</section>` : ''}
   <p class="crumbs"><a href="#home">홈</a> › ${esc(c.subject)}${unitName ? ' › ' + esc(unitName) : ''} › ${esc(c.term)}</p>`;
+  const conceptFigure = $('#dview .concept-standard-figure');
+  if (conceptFigure) mountStandardFigure(conceptFigure,standardFigure);
   if ($('#scale')) mountScale($('#scale'), new Proxy({}, { get: (_, k) => figPart(k) }));
   const bookmark = $('#bmBtn');
   bookmark.onclick = () => {
@@ -454,7 +482,7 @@ $('#gform').addEventListener('submit', e => { e.preventDefault(); makeQ(); });
 $('#gq').addEventListener('click', e => { const b = e.target.closest('button[data-o]'); if (!b || !gCur) return; $('#gq').querySelectorAll('button[data-o]').forEach((x, j) => { x.classList.remove('ok', 'no'); if (j === gCur.answer) x.classList.add('ok'); }); if (+b.dataset.o !== gCur.answer) b.classList.add('no'); $('#gq').classList.add('done'); });
 
 /* ================= 출제 범위 ================= */
-$('#scopeg').innerHTML = ['물', '화', '생', '지', '공'].map(f => `<div class="sb ${f}"><h3 class="f-${f}">${{ 물: '물리', 화: '화학', 생: '생명과학', 지: '지구과학', 공: '공통 (측정·정보·미래 사회)' }[f]}</h3><ul>${STD.filter(s => s.field === f).map(s => { const cs = C.filter(c => c.code === s.code); return `<li><code>${esc(s.code)}</code><span>${esc(s.title)}<span class="from">← ${esc(s.from)}</span>${cs.length ? `<span class="back" style="margin-top:4px">${cs.map(c => `<a href="#c-${c.id}" style="min-height:32px;font-size:13px">${esc(c.term)}</a>`).join('')}</span>` : ''}</span></li>`; }).join('')}</ul></div>`).join('');
+$('#scopeg').innerHTML = ['물', '화', '생', '지', '공'].map(f => `<div class="sb ${f}"><h3 class="f-${f}">${{ 물: '물리', 화: '화학', 생: '생명과학', 지: '지구과학', 공: '공통 (측정·정보·미래 사회)' }[f]}</h3><ul>${STD.filter(s => s.field === f).map(s => { const cs = C.filter(c => c.code === s.code); return `<li><code>${esc(s.code)}</code><span>${esc(s.title)} <a class="scope-figure-link" href="#f-${s.code}">그림</a><span class="from">← ${esc(s.from)}</span>${cs.length ? `<span class="back" style="margin-top:4px">${cs.map(c => `<a href="#c-${c.id}" style="min-height:32px;font-size:13px">${esc(c.term)}</a>`).join('')}</span>` : ''}</span></li>`; }).join('')}</ul></div>`).join('');
 
 $('#allsubj').innerHTML = uniq(SUBJ.map(s => s.group || '')).map(g => SUBJ.filter(s => (s.group || '') === g).map(s => {
   const cs = C.filter(c => c.subject === s.name);
@@ -526,7 +554,8 @@ compactLayout.addEventListener?.('change', closeMenu);
 function route(event) {
   const h = (location.hash || '#home').slice(1);
   const id = h.startsWith('c-') ? h.slice(2) : null;
-  const v = id !== null ? 'dict' : views.some(view => view.dataset.view === h) ? h : 'home';
+  const figureCode = h.startsWith('f-') ? h.slice(2) : '';
+  const v = id !== null ? 'dict' : figureCode ? 'figures' : views.some(view => view.dataset.view === h) ? h : 'home';
   const reading = id !== null && Boolean(byId(id));
 
   document.title = BRAND + ' 통합과학';
@@ -539,6 +568,7 @@ function route(event) {
   if (v === 'home' || v === 'me') { drawMap(); drawSide(); drawKw(); }
   if (v === 'cloze' && (!cCur || czOne || cF === '오답')) nextCloze();
   if (v === 'gen' && !gCur) makeQ();
+  if (v === 'figures') drawFigureGallery(figureCode || currentFigure);
   mainNav.querySelectorAll('a').forEach(a => {
     if (a.hash === '#' + v) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');

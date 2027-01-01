@@ -218,6 +218,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .recall-tip strong { color: var(--phy); margin-inline-end: 4px; }
 section.unit-review .recall-tip { margin-bottom: 0; }
 
+.figure-picker {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-weight: 700;
+  max-width: 640px;
+}
+.standard-figure {
+  margin: 14px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--bg);
+}
+.standard-figure h3 { margin: 0 0 9px; }
+.std-figure-toolbar { display: flex; gap: 6px; flex-wrap: wrap; }
+.std-figure-toolbar .btn { padding-inline: 10px; min-height: 44px; }
+.std-figure-toolbar button[aria-pressed="true"] { border-color: var(--ac-ink); background: var(--ac-bg); }
+.std-figure-paper { margin: 8px 0; border: 1px solid #d8e0e8; border-radius: 6px; overflow: auto; background: #fff; }
+.std-figure-paper canvas { width: 100%; height: auto; max-width: 640px; margin-inline: auto; display: block; }
+.std-figure-paper.zoomed canvas { width: 640px; max-width: none; }
+.standard-figure figcaption { font-size: .93rem; color: var(--ink); line-height: 1.65; }
+.scope-figure-link { font-weight: 700; white-space: nowrap; }
+@media (min-width: 760px) { .std-figure-zoom.btn { display: none; } }
+
 /* 작은 화면에서는 개념 목록과 읽기 화면을 나눠 본문 폭을 확보한다. */
 @media (max-width: 800px) {
   html { scroll-padding-top: 64px; }
