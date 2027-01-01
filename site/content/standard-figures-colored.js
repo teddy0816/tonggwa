@@ -148,10 +148,10 @@ Q25.add("coloredStandardFigures", [
         p.panel(22, 16, 596, 245, {fill: "#f1f8f8", stroke: "#839eaa", label: reduced ? "(나)" : "(가)"});
         const arrow = {stroke: "#356779", width: 2.2};
         const left = reduced ? {stroke: "#8c735c", width: 1.8, dash: [5, 4]} : arrow;
-        p.a(282, 200, 210, 161, left);
-        p.a(358, 200, 430, 161, arrow);
-        p.a(210, 113, 282, 78, left);
-        p.a(430, 113, 358, 78, arrow);
+        p.a(285, 206, 213, 150, left);
+        p.a(355, 206, 427, 150, arrow);
+        p.a(205, 117, 272, 62, left);
+        p.a(435, 117, 366, 62, arrow);
         if (reduced) center(506, 85, "먹이 경로 유지", 17);
 
         p.oval(319, 52, 52, 23, {fill: ["#edf7eb", "#d4e9d3"], stroke: "#7c9a82", width: 1});
@@ -233,7 +233,7 @@ Q25.add("coloredStandardFigures", [
       p.panel(20,14,286,203,{fill:'#eef7fd',stroke:'#8caac1',label:'(가) 반응 전'});
       p.panel(334,14,286,203,{fill:'#f9f2e9',stroke:'#b8a68f',label:'(나) 반응한 뒤'});
       function vessel(x, after) {
-        const water=after ? ['#e8fafc','#bde3ee'] : ['#d4f1fc','#83c9eb'];
+        const water=after ? ['#f7fcfd','#e2eff2'] : ['#d4f1fc','#83c9eb'];
         p.oval(x+115,196,85,9,{stroke:false,fill:after?'#e6d9cc':'#d9e8f2'});
         p.poly([[x+48,69],[x+182,69],[x+171,178],[x+164,188],[x+67,188],[x+59,178]],{stroke:outline,fill:['#faffff','#dbeaf0'],closed:true,width:1.25});
         p.poly([[x+53,105],[x+177,105],[x+170,176],[x+163,184],[x+69,184],[x+62,176]],{stroke:false,fill:water,closed:true});
@@ -251,13 +251,13 @@ Q25.add("coloredStandardFigures", [
           p.l(x+138,148,x+195,120,{stroke:copper,width:1.1});
           p.t(x+221,112,'석출된 구리',{size:15,align:'center',bold:true,color:copper});
         } else {
-          p.l(x+94,79,x+76,54,{stroke:outline,width:1});
-          p.t(x+55,49,'아연 조각',{size:15,align:'center',bold:true});
+          p.l(x+124,60,x+152,46,{stroke:outline,width:1});
+          p.t(x+185,42,'아연 조각',{size:15,align:'center',bold:true});
         }
         const ion=after?'Zn²⁺':'Cu²⁺';
-        for (const [dx,y] of [[83,145],[153,127],[157,163]]) {
-          p.c(x+dx,y,13.2,{stroke:after?'#658592':blue,fill:after?['#f4fdfe','#c3e4ec']:['#e5f6ff','#a7d8f3'],width:1});
-          p.t(x+dx,y,ion,{size:12.5,align:'center',bold:true,color:after?dark:blue});
+        for (const [dx,y] of [[83,145],[156,128],[158,164]]) {
+          p.c(x+dx,y,11,{stroke:after?'#658592':blue,fill:after?['#f4fdfe','#c3e4ec']:['#e5f6ff','#a7d8f3'],width:1});
+          p.t(x+dx,y,ion,{size:11.5,align:'center',bold:true,color:after?dark:blue});
         }
       }
       vessel(39,false);
@@ -353,7 +353,7 @@ Q25.add("coloredStandardFigures", [
       p.l(x(34),y(52),x(34),204,{stroke:red,width:1.1,dash:[4,4]});
       p.c(x(34),y(52),6,{stroke:red,fill:'#fff4e9',width:1.3});
       p.t(x(34)+13,y(52)-1,'?',{size:19,bold:true,color:red});
-      p.t(x(22),184,'학습에 쓴 범위',{size:14,align:'center',color:'#365f50',bold:true});
+      p.t(x(22.5),196,'학습 범위',{size:14,align:'center',color:'#365f50',bold:true});
     },
   },
   {
@@ -495,7 +495,7 @@ Q25.add("coloredStandardFigures", [
           for (let i = 0; i < wind; i++) p.a(544 - i * 24, 213, 544 - i * 24, Math.max(119, east - 16), { stroke: '#214b6b', width: 1.4 + wind * 0.52 });
           p.t(101, 135, '따뜻한 상층수', { size: 17, bold: true, color: '#6c3c2b' });
           p.t(317, 215, '찬 심층수', { align: 'center', size: 17, color: '#163b57', bold: true });
-          p.t(562, 208, '용승', { align: 'right', size: 16, bold: true, color: '#173d5b' });
+          p.t(532 - (wind - 1) * 24, 208, '용승', { align: 'right', size: 16, bold: true, color: '#173d5b' });
           p.t(320, 244, '실선은 수온약층 · 동쪽의 흰 점선은 평년 기준', { align: 'center', size: 17 });
         }
       })),
