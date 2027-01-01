@@ -11,11 +11,18 @@ function mountStandardFigure(host, spec) {
   canvas.height = 280 * ratio;
 
   const color = '#202831';
-  function shape(o, path) {
+  function shape(o, path, top = 0, bottom = 280) {
     context.save();
     context.beginPath();
     path();
-    if (o.fill) { context.fillStyle = o.fill; context.fill(); }
+    if (o.fill) {
+      if (Array.isArray(o.fill) && o.fill.length > 1) {
+        const gradient = context.createLinearGradient(0,top,0,Math.max(top + 1,bottom));
+        o.fill.forEach((shade,i) => gradient.addColorStop(i/(o.fill.length - 1),shade));
+        context.fillStyle = gradient;
+      } else context.fillStyle = Array.isArray(o.fill) ? o.fill[0] : o.fill;
+      context.fill();
+    }
     if (o.stroke !== false && o.stroke !== null) {
       context.strokeStyle = o.stroke || color;
       context.lineWidth = o.width || 1.8;
@@ -48,15 +55,32 @@ function mountStandardFigure(host, spec) {
         context.lineTo(x2-dx*tip-dy*tip*.56,y2-dy*tip+dx*tip*.56);
       });
     },
-    r(x,y,w,h,o={}) { shape(o,() => context.rect(x,y,w,h)); },
-    c(x,y,r,o={}) { shape(o,() => context.arc(x,y,r,0,Math.PI*2)); },
+    r(x,y,w,h,o={}) { shape(o,() => context.rect(x,y,w,h),y,y+h); },
+    c(x,y,r,o={}) { shape(o,() => context.arc(x,y,r,0,Math.PI*2),y-r,y+r); },
+    oval(x,y,rx,ry,o={}) {
+      shape(o,() => context.ellipse(x,y,rx,ry,0,0,Math.PI*2),y-ry,y+ry);
+    },
+    bezier(points,o={}) {
+      if (!points.length) return;
+      const ys = points.flatMap(point => point.filter((_,i) => i%2));
+      shape(o,() => {
+        context.moveTo(...points[0]);
+        for (const curve of points.slice(1)) context.bezierCurveTo(...curve);
+        if (o.closed) context.closePath();
+      },Math.min(...ys),Math.max(...ys));
+    },
+    panel(x,y,w,h,{fill='#f2f3f5',stroke='#3e474d',label}={}) {
+      p.r(x,y,w,h,{fill,stroke,width:1.25});
+      if (label) p.t(x+12,y+17,label,{size:17,bold:true});
+    },
     poly(points,o={}) {
       if (!points.length) return;
+      const ys = points.map(([,y]) => y);
       shape(o,() => {
         context.moveTo(...points[0]);
         for (const pt of points.slice(1)) context.lineTo(...pt);
         if (o.closed) context.closePath();
-      });
+      },Math.min(...ys),Math.max(...ys));
     }
   };
 

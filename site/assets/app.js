@@ -281,6 +281,11 @@ const figPart = k => { const p = (Q.figureParts || []).find(x => x.id === k); co
 const figOf = id => (Q.figures || []).find(f => f.id === id);
 const figHtml = f => f ? `<figure class="fig" aria-live="off">${f.scale ? '<div class="sc" id="scale"></div>' : ''}<div class="paper">${f.svg.replace(/\{\{([a-z]+)\}\}/g, (_, k) => figPart(k))}</div>${f.note ? `<figcaption>${esc(f.note)}</figcaption>` : ''}</figure>` : '';
 const STANDARD_FIGURES = new Map((Q.standardFigures || []).map(f => [f.code,f]));
+for (const figure of Q.coloredStandardFigures || []) {
+  if (figure.code.startsWith('2-') && STANDARD_FIGURES.has(figure.code)) {
+    STANDARD_FIGURES.set(figure.code,figure);
+  }
+}
 const figureSelect = $('#figureSelect');
 figureSelect.innerHTML = UNITS.map(([prefix,title]) => '<optgroup label="' + esc(title) + '">' +
   STD.filter(st => st.code.startsWith(prefix)).map(st => '<option value="' + esc(st.code) + '">' +
