@@ -101,23 +101,19 @@ const EXPERIMENT_ART = (() => {
     finish(ctx, style);
   }
 
-  // 가늘고 길며 뒤가 오목한 화살촉
+  // 화살촉은 일러스트레이터 "화살표 3"의 모양이다. 길이 12.139, 뒤쪽 홈은 끝에서 0.819 위치
+  const ARROWHEAD = new Path2D('M0 0C-2.047 -.45 -4.094 -.9 -6.141 -1.351L-12.016 -3.68L-12.139 -3.6L-9.947 0L-12.139 3.6L-12.016 3.68L-6.141 1.351C-4.094 .9 -2.047 .45 0 0Z');
   function arrow(ctx, x1, y1, x2, y2, { color = INK, width = 1.7, both = false, head = 13 } = {}) {
-    const angle = Math.atan2(y2 - y1, x2 - x1), back = head * .7;
+    const angle = Math.atan2(y2 - y1, x2 - x1), back = head * .8;
     const dx = Math.cos(angle) * back, dy = Math.sin(angle) * back;
     poly(ctx, [both ? [x1 + dx, y1 + dy] : [x1, y1], [x2 - dx, y2 - dy]], { color, width });
     for (const [x, y, a] of both ? [[x2, y2, angle], [x1, y1, angle + Math.PI]] : [[x2, y2, angle]]) {
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(a);
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.quadraticCurveTo(-head * .55, -head * .12, -head, -head * .33);
-      ctx.lineTo(-back, 0);
-      ctx.lineTo(-head, head * .33);
-      ctx.quadraticCurveTo(-head * .55, head * .12, 0, 0);
+      ctx.scale(head / 12.139, head / 12.139);
       ctx.fillStyle = color;
-      ctx.fill();
+      ctx.fill(ARROWHEAD);
       ctx.restore();
     }
   }
