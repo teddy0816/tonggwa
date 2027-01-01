@@ -78,6 +78,17 @@ exams.forEach((x, i) => { const w = where("exams", i);
   if (g.concept && !ids.has(g.concept)) err(w, `concept "${g.concept}"라는 개념 id가 없습니다`);
 });
 
+// 성취기준 핵심 그림을 보여 줄 개념(figureFor): 실제 있는 통합과학 개념이고 그 성취기준 코드여야 함
+std.forEach((s, i) => {
+  if (s.figureFor === undefined) return;
+  const w = where("standards", i);
+  if (!Array.isArray(s.figureFor)) { err(w, "figureFor는 [\"개념id\", …] 목록이어야 합니다"); return; }
+  for (const fid of s.figureFor) {
+    const c = concepts.find(x => x.id === fid);
+    if (!c) err(w, `figureFor의 "${fid}"는 없는 개념입니다`);
+    else if (c.code !== s.code) err(w, `figureFor의 "${fid}"는 ${c.code} 개념이라 ${s.code} 그림에 넣을 수 없습니다`);
+  }
+});
 console.log(`개념 ${concepts.length} · 성취기준 ${std.length} · 서술형 ${(data.essays || []).length} · 기출 해설 ${(data.past || []).length} · 생성기 ${(data.generators || []).length}`);
 warns.forEach(m => console.log(m));
 if (errors.length) { errors.forEach(m => console.log(m)); console.log(`\n고쳐야 할 곳 ${errors.length}개`); process.exit(1); }

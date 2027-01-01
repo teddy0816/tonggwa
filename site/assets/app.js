@@ -324,7 +324,11 @@ function drawEntry(id) {
   st.recent = [id, ...st.recent.filter(x => x !== id)].slice(0, 12); save();
   const used = new Set(), ment = mentions(id), rel = (c.related || []).map(byId).filter(Boolean), isBm = st.bm.includes(id);
   const unit = unitOf(c), unitName = unit?.[1] || c.unit;
-  const standardFigure = c.subject === '통합과학' && !figOf(id) && STANDARD_FIGURES.get(c.code);
+  const stdSpec = c.subject === '통합과학' && !figOf(id) ? STANDARD_FIGURES.get(c.code) : null;
+  const figureFor = (STD.find(s => s.code === c.code) || {}).figureFor;
+  // 그림은 이해를 돕는 개념에만: figureFor가 있으면 거기 든 개념만 그림을 크게, 나머지는 링크만
+  const standardFigure = stdSpec && (!figureFor || figureFor.includes(id)) ? stdSpec : null;
+  const figureLink = stdSpec && !standardFigure ? `<p class="figure-link"><a href="#f-${esc(c.code)}">이 단원 핵심 그림 보기 →</a> <span class="mute">${esc(stdSpec.title)}</span></p>` : '';
   const review = UNIT_REVIEW.get(unit?.[0]), focus = CONCEPT_FOCUS.get(id);
   const experiment = STUDY_EXPERIMENTS.get(id);
   document.title = `${c.term} · ${BRAND}`;
@@ -333,6 +337,7 @@ function drawEntry(id) {
   <p class="def">${linkify(c.def, id, used, focus)}</p>
   <h3>핵심</h3><ul>${c.points.map(p => `<li>${linkify(p, id, used, focus)}</li>`).join('')}</ul>
   ${standardFigure ? '<section class="concept-standard-figure"></section>' : ''}
+  ${figureLink}
   ${figHtml(figOf(id))}
   ${experiment ? '<section class="experiment-panel" id="conceptExperiment"></section>' : ''}
   ${c.deep ? `<div class="deep"><b>심화 연결</b> · 기존 ${esc(c.deep)}<br><span class="mute">출제 범위를 넘을 수 있어요. 이해를 넓히는 참고용입니다.</span></div>` : ''}
