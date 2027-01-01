@@ -205,6 +205,12 @@ function reviewBody(review) {
     <p class="recall-tip"><strong>암기 팁</strong> ${esc(review.tip)}</p>`;
 }
 
+function experimentLinks(code) {
+  const ids = EXPERIMENT_UNITS[code];
+  return ids ? `<div class="experiment-links">${ids.map(id =>
+    `<a href="#c-${id}">${esc(STUDY_EXPERIMENTS.get(id).title)}</a>`).join('')}</div>` : '';
+}
+
 function drawMap() {
   const s = SUBJ.find(x => x.name === subj) || {};
   const list = C.filter(c => c.subject === subj);
@@ -215,6 +221,7 @@ function drawMap() {
     const review = UNIT_REVIEW.get(code);
     return `<div class="unit"><h3><span>${a ? `<span class="mute" style="font-size:14px">${esc(a)} · </span>` : ''}${esc(b)}</span>${cs.length ? `<small>${seen}/${cs.length} 읽음</small>` : ''}</h3>
       <div class="cc">${cs.map(chip).join('') || '<span class="mute" style="font-size:14px">개념 준비 중</span>'}</div>
+      ${experimentLinks(code)}
       ${review ? `<details class="unit-review"><summary>단원 암기 정리</summary>${reviewBody(review)}</details>` : ''}
     </div>`; }).join('')
     || '<div class="soon">이 과목의 개념을 준비하고 있습니다.</div>';
@@ -319,6 +326,7 @@ function drawEntry(id) {
   const unit = unitOf(c), unitName = unit?.[1] || c.unit;
   const standardFigure = c.subject === '통합과학' && !figOf(id) && STANDARD_FIGURES.get(c.code);
   const review = UNIT_REVIEW.get(unit?.[0]), focus = CONCEPT_FOCUS.get(id);
+  const experiment = STUDY_EXPERIMENTS.get(id);
   document.title = `${c.term} · ${BRAND}`;
   $('#dview').innerHTML = `<h2>${esc(c.term)}</h2>
   <div class="row entry-meta"><div class="row"><span class="chip f-${c.field}">${F[c.field]}</span><span class="chip">${esc(c.subject)} · ${esc(c.code)} ${esc(stdName(c.code))}</span></div><button type="button" class="star" id="bmBtn" aria-pressed="${isBm}">${isBm ? '★ 북마크됨' : '☆ 북마크'}</button></div>
@@ -326,6 +334,7 @@ function drawEntry(id) {
   <h3>핵심</h3><ul>${c.points.map(p => `<li>${linkify(p, id, used, focus)}</li>`).join('')}</ul>
   ${standardFigure ? '<section class="concept-standard-figure"></section>' : ''}
   ${figHtml(figOf(id))}
+  ${experiment ? '<section class="experiment-panel" id="conceptExperiment"></section>' : ''}
   ${c.deep ? `<div class="deep"><b>심화 연결</b> · 기존 ${esc(c.deep)}<br><span class="mute">출제 범위를 넘을 수 있어요. 이해를 넓히는 참고용입니다.</span></div>` : ''}
   ${rel.length ? `<h3 style="margin-top:22px">이어서 읽기</h3><div class="back">${rel.map(r => `<a href="#c-${r.id}"><span class="f-${r.field}" style="margin-right:6px">●</span>${esc(r.term)}</a>`).join('')}</div>` : ''}
   ${ment.length ? `<h3 style="margin-top:22px">이 개념이 나오는 곳</h3><div class="back">${ment.map(r => `<a href="#c-${r.id}">${esc(r.term)}</a>`).join('')}</div>` : ''}
@@ -335,6 +344,7 @@ function drawEntry(id) {
   const conceptFigure = $('#dview .concept-standard-figure');
   if (conceptFigure) mountStandardFigure(conceptFigure,standardFigure);
   if ($('#scale')) mountScale($('#scale'), new Proxy({}, { get: (_, k) => figPart(k) }));
+  if (experiment) mountExperiment($('#conceptExperiment'), experiment);
   const bookmark = $('#bmBtn');
   bookmark.onclick = () => {
     const marked = !st.bm.includes(id);

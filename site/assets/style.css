@@ -381,3 +381,84 @@ section.unit-review .recall-tip { margin-bottom: 0; }
   .sc-cmp label { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .sc-big { font-size: 1.0625rem; overflow-wrap: anywhere; }
 }
+
+/* 개념 본문 아래에서 바로 조작하는 가상 실험 */
+.experiment-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 10px;
+}
+.experiment-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+.experiment-panel {
+  margin-block: 22px;
+  padding: clamp(12px, 3vw, 20px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--soft);
+  overflow-wrap: anywhere;
+}
+.experiment-instruction { margin-bottom: 12px; }
+.experiment-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.experiment-controls label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 6px;
+  padding: 8px 10px 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: .9rem;
+}
+.experiment-value { color: var(--ear); font-weight: 700; font-variant-numeric: tabular-nums; }
+.experiment-controls input {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--ear);
+}
+.experiment-panel canvas {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  margin-inline: auto;
+  border: 1px solid #dce5ef;
+  border-radius: 8px;
+  background: #f5f8fb;
+}
+.experiment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.experiment-status { font-size: .9rem; color: var(--mute); }
+.experiment-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.experiment-results > div {
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: var(--bg);
+}
+.experiment-results dt { font-size: .875rem; color: var(--mute); }
+.experiment-results dd { margin: 0; font-weight: 700; color: var(--ear); }
+.experiment-model { margin: 0; font-size: .9rem; line-height: 1.6; color: var(--mute); }
