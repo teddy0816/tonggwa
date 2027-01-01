@@ -27,7 +27,19 @@ Q25.add("concepts", [
     points: ["기본 입자 → 양성자·중성자 → 수소·헬륨 원자핵 → 원자 순으로 생성","증거: 우주배경복사, 수소와 헬륨의 질량비 약 3:1"],
     blank: "빅뱅 우주론의 증거로 우주배경복사와 수소:헬륨 질량비 약 [3:1]이 있다.",
     deep: "지Ⅰ 외부 은하와 우주 팽창: 허블 법칙, 암흑 에너지",
-    related: ["spectrum","stellar-evolution"]
+    related: ["spectrum","stellar-evolution","early-elements"]
+  },
+  {
+    id: "early-elements",
+    term: "우주 초기의 원소 생성",
+    aliases: ["헬륨 원자핵","원자의 형성"],
+    subject: "통합과학",
+    field: "지",
+    code: "1-02-01",
+    def: "빅뱅 뒤 우주가 식으면서 수소와 헬륨의 원자핵이 먼저 생기고, 한참 뒤 전자와 결합해 원자가 된 과정.",
+    points: ["빅뱅 후 약 3분 만에 양성자와 중성자가 결합해 헬륨 원자핵이 생겼다. 양성자 하나는 그대로 수소 원자핵이다","빅뱅 후 약 38만 년에 원자핵이 전자와 결합해 원자가 되었고, 빛이 자유롭게 나아가게 되었다. 이때의 빛이 우주배경복사다","양성자가 중성자보다 훨씬 많았기 때문에 수소와 헬륨의 질량비가 약 3:1이 되었다"],
+    blank: "빅뱅 후 약 38만 년에 원자핵과 전자가 결합해 [원자]가 만들어졌다.",
+    related: ["big-bang","spectrum","stellar-nucleosynthesis"]
   },
   {
     id: "stellar-evolution",
@@ -40,7 +52,19 @@ Q25.add("concepts", [
     points: ["질량이 큰 별일수록 중심에서 더 무거운 원소까지 만든다(최대 철)","철보다 무거운 원소는 초신성 폭발에서 생긴다","이렇게 만들어진 원소가 지구와 생명체의 재료가 되었다"],
     blank: "철보다 무거운 원소는 [초신성] 폭발 과정에서 만들어진다.",
     deep: "지Ⅰ 별과 외계행성계: H-R도, 주계열성, 백색왜성·중성자별",
-    related: ["fusion","big-bang"]
+    related: ["fusion","big-bang","stellar-nucleosynthesis"]
+  },
+  {
+    id: "stellar-nucleosynthesis",
+    term: "별 내부의 원소 생성",
+    aliases: ["양파 껍질 구조"],
+    subject: "통합과학",
+    field: "지",
+    code: "1-02-02",
+    def: "별의 중심부에서 가벼운 원자핵이 핵융합해 더 무거운 원소가 만들어지는 과정.",
+    points: ["주계열성의 중심에서는 수소 핵융합으로 헬륨이 만들어진다","질량이 큰 별은 중심 온도가 높아 헬륨 → 탄소·산소 → … → 철 순으로 핵융합이 이어지고, 중심에 가까울수록 무거운 원소가 있는 양파 껍질 같은 층이 생긴다","철은 핵융합을 해도 에너지를 더 얻을 수 없어, 철이 쌓이면 중심부가 붕괴하고 초신성 폭발로 이어진다"],
+    blank: "질량이 큰 별의 중심부에서 핵융합으로 만들어지는 가장 무거운 원소는 [철]이다.",
+    related: ["stellar-evolution","fusion","early-elements"]
   },
   {
     id: "silicate",

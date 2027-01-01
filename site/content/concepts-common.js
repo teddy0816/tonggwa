@@ -54,26 +54,62 @@ Q25.add("concepts", [
   {
     id: "base-quantity",
     term: "기본량",
-    aliases: ["SI","유도량","국제단위계"],
+    aliases: ["SI","국제단위계"],
     subject: "통합과학",
     field: "공",
     code: "1-01-02",
     def: "다른 물리량을 나타내는 바탕이 되는 7개의 양.",
     points: ["시간 s, 길이 m, 질량 kg, 전류 A, 온도 K, 물질량 mol, 광도 cd","기본량을 조합하면 유도량이 된다. 1 N = 1 kg·m/s²"],
     blank: "힘의 단위 1 N은 기본 단위로 1 [kg·m/s²]이다.",
-    related: ["measurement-standard"]
+    related: ["measurement-standard","derived-quantity","si-prefix"]
+  },
+  {
+    id: "derived-quantity",
+    term: "유도량",
+    aliases: ["유도 단위"],
+    subject: "통합과학",
+    field: "공",
+    code: "1-01-02",
+    def: "기본량을 곱하거나 나누어 나타내는 물리량. 속력, 가속도, 힘, 에너지 등이 있다.",
+    points: ["속력 = 길이 ÷ 시간 → m/s, 가속도 m/s², 힘 N = kg·m/s², 에너지 J = N·m","식의 양쪽 단위가 같은지 보면 식이 맞는지 점검할 수 있다","N, J, W처럼 유도 단위에 따로 이름을 붙인 것도 있다"],
+    blank: "속력처럼 기본량을 조합해 나타내는 물리량을 [유도량]이라고 한다.",
+    related: ["base-quantity","si-prefix"]
+  },
+  {
+    id: "si-prefix",
+    term: "단위의 접두어",
+    aliases: ["킬로","마이크로","나노미터"],
+    subject: "통합과학",
+    field: "공",
+    code: "1-01-02",
+    def: "아주 크거나 작은 양을 나타내려고 단위 앞에 붙이는 말로, 10의 거듭제곱을 뜻한다.",
+    points: ["k(킬로) 10³, M(메가) 10⁶, G(기가) 10⁹","m(밀리) 10⁻³, μ(마이크로) 10⁻⁶, n(나노) 10⁻⁹","질량의 기본 단위는 g이 아니라 kg이다. 접두어가 붙은 채로 기본 단위인 유일한 경우다"],
+    blank: "킬로(k)는 1000배, [밀리]는 1000분의 1을 뜻하는 접두어다.",
+    related: ["base-quantity","time-space-scale"]
   },
   {
     id: "estimation",
     term: "어림",
-    aliases: ["오차"],
+    aliases: ["어림하기"],
     subject: "통합과학",
     field: "공",
     code: "1-01-03",
     def: "정확한 측정 없이 대략적인 크기를 짐작하는 것.",
     points: ["규모 감각이 있으면 보기의 숫자가 말이 되는지 바로 판단할 수 있다","세포 약 10⁻⁵ m, 판 이동 연간 수 cm"],
+    blank: "정확히 재지 않고 대략적인 크기를 짐작하는 것을 [어림]이라고 한다.",
+    related: ["measurement-standard","measurement-error","time-space-scale"]
+  },
+  {
+    id: "measurement-error",
+    term: "측정 오차",
+    aliases: ["오차","참값"],
+    subject: "통합과학",
+    field: "공",
+    code: "1-01-03",
+    def: "측정값과 참값의 차이. 어떤 측정에도 오차는 있다.",
+    points: ["같은 양을 여러 번 재어 평균을 내면 우연히 생기는 오차를 줄일 수 있다","도구의 영점이 어긋나 있으면 모든 측정값이 한쪽으로 치우친다. 이런 오차는 평균을 내도 줄지 않는다","눈금 도구는 최소 눈금의 10분의 1까지 어림해 읽는다"],
     blank: "측정값에는 항상 [오차]가 있어 반복 측정과 평균으로 줄인다.",
-    related: ["measurement-standard"]
+    related: ["estimation","measurement-standard","measuring-precision"]
   },
   {
     id: "big-data",
