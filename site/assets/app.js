@@ -226,6 +226,33 @@ function drawMap() {
     </div>`; }).join('')
     || '<div class="soon">이 과목의 개념을 준비하고 있습니다.</div>';
 }
+
+function drawRecentUpdates() {
+  const seoulTime = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', dateStyle: 'medium', timeStyle: 'short' });
+  const publishedTime = published => `<time datetime="${esc(published)}">${esc(seoulTime.format(new Date(published)))}</time>`;
+  const newestFirst = (a, b) => Date.parse(b.published) - Date.parse(a.published);
+  const unitGroups = (Q.unitUpdates || []).slice().sort(newestFirst).slice(0, 3).map(({ published, units }) => {
+    const rows = units.map(({ code, concepts }) => {
+      const title = stdName(code);
+      const links = concepts.map(byId).filter(c => c && c.code === code).map(c =>
+        `<a href="#c-${esc(c.id)}">${esc(c.term)}</a>`).join('');
+      return title && links ? `<li><strong>${esc(title)}</strong><div class="recent-concepts">${links}</div></li>` : '';
+    }).join('');
+    return rows ? `<div class="recent-unit-group">${publishedTime(published)}<ul class="recent-unit-list">${rows}</ul></div>` : '';
+  }).filter(Boolean);
+  const [latest, ...earlier] = unitGroups;
+  const archive = earlier.length ? `<details><summary>앞서 편집된 단원 보기</summary>${earlier.join('')}</details>` : '';
+  $('#recentUnitUpdates').innerHTML = (latest || '') + archive;
+
+  const figure = (Q.figureUpdates || []).slice().sort(newestFirst).find(({ code }) => stdName(code));
+  const figureRow = $('#recentFigureUpdate');
+  if (figure) {
+    figureRow.innerHTML = `<strong>그림 업데이트</strong>${publishedTime(figure.published)}<a href="#f-${esc(figure.code)}">${esc(figure.label)}</a>`;
+    figureRow.hidden = false;
+  }
+  $('#recentUpdates').hidden = !latest && !figure;
+}
+
 const li = c => `<li><a href="#c-${c.id}"><span>${esc(c.term)}</span><small class="f-${c.field}" style="font-weight:700">${F[c.field]}</small></a></li>`;
 function drawSide() {
   const pool = C.filter(c => c.subject === '통합과학'); const t = pool[Math.floor(Date.now() / 864e5) % pool.length];
@@ -599,5 +626,5 @@ function route(event) {
 }
 function redraw() { drawMap(); drawSide(); drawKw(); if (cur && location.hash.startsWith('#c-')) drawEntry(cur); }
 window.addEventListener('hashchange', route);
-drawSubj(); drawList(); drawTrack(); drawEssayList(); drawExamList(); setGenMode('tpl'); drawAiState(); route(); initAuth();
+drawRecentUpdates(); drawSubj(); drawList(); drawTrack(); drawEssayList(); drawExamList(); setGenMode('tpl'); drawAiState(); route(); initAuth();
 }
