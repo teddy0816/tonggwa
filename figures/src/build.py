@@ -4,23 +4,22 @@ import json, math, re, os
 from kice import *
 import art as A
 HERE = os.path.dirname(os.path.abspath(__file__))
-G = json.load(open(os.path.join(HERE, "globe.json")))
-def thin(d, tol, mn):
-    out = []
-    for sub in re.findall(r"M[^M]+", d):
-        z = sub.rstrip().endswith("Z"); P = [tuple(map(float, q.split(","))) for q in re.findall(r"-?[\d.]+,-?[\d.]+", sub)]
-        Q = [P[0]]
-        for q in P[1:]:
-            if math.dist(q, Q[-1]) >= tol: Q.append(q)
-        if len(Q) < mn: continue
-        out.append("M" + "L".join(f"{a:.0f} {b:.0f}" for a, b in Q) + ("z" if z else ""))
-    return "".join(out)
-LAND, GRAT = thin(G["land"], 3.5, 5), thin(G["grat"], 9, 2)
+ART = os.path.join(HERE, "..", "art")
+def art(name, bx, by, size, k=1, dx=0):
+    """figures/art/<name>.svg를 바닥 중심 (bx, by)이 원점이고 실제 크기가 되는 변(size)이 100*k가 되게 옮긴다."""
+    s = open(os.path.join(ART, name + ".svg"), encoding="utf-8").read().strip()
+    head, body = re.match(r"<svg([^>]*)>(.*)</svg>$", s, re.S).groups()
+    keep = "".join(re.findall(r' stroke-line(?:cap|join)="\w+"', head))
+    return f'<g transform="translate({n(dx)} 0) scale({100 * k / size:.5f}) translate({n(-bx)} {n(-by)})"{keep}>{body}</g>'
 W = 220
 PHY, BIO, EAR, AC = "#b23b3b", "#2e7a34", "#2d5a9c", "#5f9c14"
 MIC, MAC = "#efeafa", "#e6f2ea"            # 미시·거시 바탕
-E = {"atom": A.atom(), "water": A.water(), "dna": A.dna(), "virus": A.virus(), "rbc": A.rbc(), "hair": A.hair(), "ant": A.ant(), "person": A.person(), "tree": A.tree(), "everest": A.everest(),
-     "earth": A.earth(LAND, GRAT), "sun": A.sun(), "au": A.au(), "solar": A.solar(), "nstar": A.nstar(), "galaxy": A.galaxy()}
+# 바닥 중심과 실제 크기가 되는 변의 길이는 각 svg의 viewBox 단위다. 사람은 170 cm인 남학생과 160 cm인 여학생이다.
+E = {"atom": art("atom", 54, 104, 100), "water": art("water", 52, 79, 98.2), "dna": art("dna", 53, 292, 100), "virus": art("virus", 53, 102, 98.4), "rbc": art("rbc", 52, 58, 99.2),
+     "hair": art("hair", 52, 252, 99.2), "ant": art("ant", 52, 100.7, 100.2), "person": art("girl", 194, 1040, 1000, 160 / 170, -14.5) + art("boy", 211, 1040, 1000, 1, 14),
+     "tree": art("tree", 46, 103.2, 103.2), "everest": art("everest", 131, 101, 100), "earth": art("earth", 52, 101.6, 99.2), "sun": art("sun", 86, 163.6, 99.2), "au": A.au(),
+     "solar": art("solar", 53, 41, 100), "nstar": A.nstar(), "galaxy": art("galaxy", 52, 54, 100),
+     "pencil": art("pencil", 1.5, 1.7, 100), "rulercm": art("ruler-cm", 10, 1, 100), "rulermm": art("ruler-mm", 10, 1, 100)}  # 연필과 자는 1 cm가 35다
 def put(k, x, y, s): return f'<g transform="translate({n(x)} {n(y)}) scale({s/100:.4f})">{{{{{k}}}}}</g>'
 def ct(s, col): return s.replace("<text ", f'<text fill="{col}" ', 1)
 # 1. 공간 규모
@@ -55,40 +54,26 @@ b += [ct(text(1 + w1 / 2, H + 11.5, "미시 세계"), "#5b3aa6"), ct(text(x2 + w
 f2 = svg(W, H + 15, "미시 세계의 원자와 물 분자, 거시 세계의 나무와 지구와 우리은하를 크기와 함께 나타낸 그림", "".join(b))
 # 3. 정밀도
 S = 35; x0 = 12; e = x0 + 3.4 * S
-def pencil(y):
-    h = 10; t = e; c = t - 17; m = y + h / 2; a = x0 + 13; o = ""
-    for u, v, col in ((0, .3, "#ffe08a"), (.3, .7, "#f5b93a"), (.7, 1, "#cf8a1d")): o += f'<rect x="{n(a)}" y="{n(y+h*u)}" width="{n(c-a+.5)}" height="{n(h*(v-u))}" fill="{col}"/>'
-    o += path(f"M{n(c)} {n(y)}L{n(t)} {n(m)}L{n(c)} {n(y+h)}Q{n(c-3.2)} {n(y+h*.85)} {n(c)} {n(y+h*.7)}Q{n(c-4)} {n(m)} {n(c)} {n(y+h*.3)}Q{n(c-3.2)} {n(y+h*.15)} {n(c)} {n(y)}z", "#f3d9b5", .3)
-    o += path(f"M{n(c)} {n(y+h*.7)}L{n(t-5.2)} {n(m+.8)}L{n(t-5.2)} {n(m+1.53)}L{n(c)} {n(y+h)}Q{n(c-3.2)} {n(y+h*.85)} {n(c)} {n(y+h*.7)}z", "#d9b384", 0)
-    o += path(f"M{n(t-5.2)} {n(m-1.53)}L{n(t)} {n(m)}L{n(t-5.2)} {n(m+1.53)}Q{n(t-6)} {n(m)} {n(t-5.2)} {n(m-1.53)}z", "#33373a", .2)
-    o += line(a, y + h * .3, c, y + h * .3, .2) + line(a, y + h * .7, c, y + h * .7, .2) + path(f"M{n(a)} {n(y)}H{n(c)}M{n(a)} {n(y+h)}H{n(c)}", None, .4)
-    o += path(f"M{n(x0+6)} {n(y)}H{n(x0+2)}Q{n(x0)} {n(y)} {n(x0)} {n(y+2)}V{n(y+h-2)}Q{n(x0)} {n(y+h)} {n(x0+2)} {n(y+h)}H{n(x0+6)}z", "#e88f93", .4)
-    return o + rect(x0 + 6, y - .4, 7, h + .8, "url(#fe)", .4) + line(x0 + 8, y - .4, x0 + 8, y + h + .4, .2) + line(x0 + 11, y - .4, x0 + 11, y + h + .4, .2)
+def pencil(y): return put("pencil", x0, y, 100)
 def ruler(y, fine):
-    o = rect(x0 - 9, y, 5 * S + 30, 22, "#e3eef6" if fine else "#f6ecd6", .4)
-    if fine: o += f'<rect x="{n(x0+3*S)}" y="{n(y)}" width="{n(.4*S)}" height="5" fill="#f3b8b0"/>'
-    else: o += f'<rect x="{n(x0+3*S)}" y="{n(y)}" width="{S}" height="7" fill="#f3b8b0"/>'
-    for i in range(51 if fine else 6):
-        v = i / 10 if fine else i; t = 7 if (not fine or i % 10 == 0) else 5 if i % 5 == 0 else 3
-        o += line(x0 + v * S, y, x0 + v * S, y + t, .3 if t == 7 else .2)
-    for i in range(6): o += text(x0 + i * S, y + 16.5, str(i))
-    return o + text(x0 + 5 * S + 5, y + 16.5, "cm", FS_S, "start")
+    o = put("rulermm" if fine else "rulercm", x0, y, 100)
+    o += f'<rect x="{n(x0+3*S)}" y="{n(y)}" width="{n(.4*S if fine else S)}" height="{5 if fine else 7}" fill="#e0483c" opacity=".3"/>'
+    for i in range(6): o += text(x0 + i * S, y + 17, str(i))
+    return o + text(x0 + 5 * S + 5, y + 17, "cm", FS_S, "start")
 def panel(y, fine, name, res):
     o = ruler(y + 26, fine) + pencil(y + 13) + line(e, y + 6, e, y + 26 + (3 if fine else 7) + 3, .3, True).replace("#000000", PHY)
     return o + ct(text(e + 4, y + 10.5, res, a="start"), PHY) + text(x0 - 9 + (5 * S + 30) / 2, y + 59, name)
-fe = '<linearGradient id="fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb0bd"/><stop offset=".3" stop-color="#fff"/><stop offset="1" stop-color="#64757f"/></linearGradient>'
 f3 = svg(
     5 * S + 36, 131,
     "같은 연필을 두 자로 잰 그림. 최소 눈금이 1 cm인 자에서는 3 cm와 4 cm 사이, "
     "최소 눈금이 1 mm인 자에서는 3.4 cm로 읽힌다.",
     panel(0, False, "최소 눈금이 1 cm인 자", "3 cm와 4 cm 사이")
     + panel(68, True, "최소 눈금이 1 mm인 자", "3.4 cm"),
-    fe,
 )
 FIG = [  # id는 개념 id와 같다. scale=True이면 정지 그림 위에 확대·축소형 규모 비교를 함께 보여 준다
     {"id": "time-space-scale", "scale": True, "svg": f1,
      "note": "정지 그림의 점은 길이의 어림값을 로그 눈금에 표시한다. 대상 그림은 알아보기 쉬운 크기로 각각 조정했다. "
-             "원자와 물 분자는 모형이다. 산 모양은 공개 표고 자료(AWS Terrain Tiles), 육지 모양은 Natural Earth로 그렸다."},
+             "원자와 물 분자는 모형이다. 적혈구, 개미, 지구, 태양은 한국교육과정평가원 문항의 그림을 따라 그리고 색을 입혔다. 산 모양은 공개 표고 자료(AWS Terrain Tiles)로 그렸다."},
     {"id": "micro-macro", "svg": f2},
     {"id": "measuring-precision", "svg": f3},
 ]
