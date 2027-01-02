@@ -193,7 +193,7 @@ Q25.add("concepts", [
   {
     id: "global-warming",
     term: "지구 온난화",
-    aliases: ["온실 효과","온실 기체","온난화","기후 변화","사막화"],
+    aliases: ["온실 효과","온실 기체","온난화","기후 변화"],
     subject: "통합과학",
     field: "지",
     code: "2-02-03",
@@ -202,6 +202,18 @@ Q25.add("concepts", [
     blank: "대기 중 [온실 기체] 농도가 높아지면 지구 온난화가 일어난다.",
     deep: "지Ⅰ 기후 변화: 지구 열수지, 기후 변화의 요인",
     related: ["carbon-cycle","el-nino"]
+  },
+  {
+    id: "desertification",
+    term: "사막화",
+    aliases: ["황사"],
+    subject: "통합과학",
+    field: "지",
+    code: "2-02-03",
+    def: "사막 주변 지역의 땅이 점점 메말라 사막처럼 변하는 현상.",
+    points: ["자연적 원인: 하강 기류가 강한 위도 30° 부근에서 강수량이 줄어든다","인위적 원인: 지나친 경작과 방목, 무분별한 숲 벌채","영향: 황사가 잦아지고, 농경지가 줄어 식량이 부족해진다"],
+    blank: "사막화의 인위적 원인에는 지나친 경작, 지나친 [방목], 숲 벌채가 있다.",
+    related: ["global-warming","el-nino"]
   },
   {
     id: "seawater-density",
