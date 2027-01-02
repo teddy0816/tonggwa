@@ -121,7 +121,7 @@ Q25.add("concepts", [
   {
     id: "natural-selection",
     term: "자연선택",
-    aliases: ["변이","진화","생물 다양성","항생제 내성"],
+    aliases: ["변이","진화","항생제 내성"],
     subject: "통합과학",
     field: "생",
     code: "2-01-02",
@@ -130,6 +130,18 @@ Q25.add("concepts", [
     blank: "같은 종 안의 개체 사이에 나타나는 형질 차이를 [변이]라 한다.",
     deep: "생Ⅱ 생물의 진화와 다양성: 하디-바인베르크 평형, 종 분화",
     related: ["mass-extinction","virus"]
+  },
+  {
+    id: "biodiversity",
+    term: "생물다양성",
+    aliases: ["생물 다양성","유전적 다양성","종 다양성","생태계 다양성"],
+    subject: "통합과학",
+    field: "생",
+    code: "2-01-02",
+    def: "생물의 다양한 정도. 유전적 다양성, 종 다양성, 생태계 다양성을 모두 포함한다.",
+    points: ["유전적 다양성이 높은 종은 환경이 변해도 살아남는 개체가 있을 가능성이 크다","종 다양성은 종의 수가 많고 각 종의 개체 수 비율이 고를수록 높다","변이와 자연선택이 오랫동안 쌓여 생물다양성이 만들어진다"],
+    blank: "같은 종이라도 개체마다 유전자가 달라 나타나는 다양성을 [유전적 다양성]이라 한다.",
+    related: ["natural-selection","eco-balance"]
   },
   {
     id: "eco-balance",
