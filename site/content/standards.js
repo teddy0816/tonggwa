@@ -29,8 +29,8 @@ Q25.add("standards", [
   { code: "2-02-04", field: "물", title: "태양의 수소 핵융합", from: "물Ⅰ 역학과 에너지", figureFor: ["fusion"] },
   { code: "2-02-05", field: "물", title: "발전기와 전자기 유도", from: "물Ⅰ 물질과 전자기장", figureFor: ["induction"] },
   { code: "2-02-06", field: "물", title: "에너지 효율과 신재생 에너지", from: "물Ⅰ 열역학", figureFor: ["efficiency"] },
-  { code: "2-03-01", field: "생", title: "감염병 진단과 과학", from: "생Ⅰ 항상성과 몸의 기능", figureFor: ["infection"] },
-  { code: "2-03-02", field: "공", title: "빅데이터와 인공지능", from: "신설", figureFor: ["big-data", "ai"] },
+  { code: "2-03-01", field: "생", title: "감염병 진단과 과학", from: "생Ⅰ 항상성과 몸의 기능", figureFor: ["infection", "pcr"] },
+  { code: "2-03-02", field: "공", title: "빅데이터와 인공지능", from: "신설", figureFor: ["big-data", "ai", "machine-learning"] },
   { code: "2-03-03", field: "공", title: "로봇·사물인터넷의 유용성", from: "신설", figureFor: ["iot"] },
   { code: "2-03-04", field: "공", title: "과학 쟁점과 과학 윤리", from: "신설", figureFor: ["ethics"] }
 ]);
