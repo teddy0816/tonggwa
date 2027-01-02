@@ -114,7 +114,7 @@ Q25.add("concepts", [
     def: "지구에 도달한 태양 에너지가 여러 형태로 바뀌어 기상 현상, 생명 활동, 화석 연료의 에너지가 되는 과정.",
     points: ["광합성으로 화학 에너지가 되어 먹이 사슬을 따라 전달된다","물의 순환과 바람(대기의 순환)을 일으킨다","화석 연료의 에너지도 과거 생물이 저장한 태양 에너지에서 왔다"],
     blank: "화석 연료에 저장된 에너지는 본래 [태양 에너지]에서 온 것이다.",
-    related: ["fusion","mass-defect","water-cycle"]
+    related: ["fusion","mass-defect","global-warming"]
   },
   {
     id: "induction",
