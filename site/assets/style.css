@@ -34,16 +34,6 @@ nav.main a:hover{background:var(--soft)}nav.main a[aria-current]{background:var(
 .sugg{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 32px -16px rgba(0,0,0,.3);overflow:hidden;z-index:5}
 .sugg a{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);min-height:48px;align-items:center}
 .sugg a:last-child{border-bottom:0}.sugg a:hover,.sugg a.on{background:var(--soft)}.sugg small{font-weight:700;font-size:12px}
-.recent-updates{margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:14px}
-.recent-updates h2{font-size:1.15rem;margin:0 0 4px}
-.recent-updates time{font-size:.875rem;color:var(--mute)}
-.recent-unit-list{list-style:none;padding:0;margin:6px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:6px 16px}
-.recent-unit-list li{padding-top:4px;border-top:1px solid var(--line)}
-.recent-concepts,.recent-figure-update{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px}
-.recent-updates a,.recent-updates summary{color:var(--ac-ink);text-underline-offset:3px;min-height:36px;padding-block:6px}
-.recent-updates details{margin-top:4px}
-.recent-updates summary{width:fit-content;font-weight:700;cursor:pointer}
-.recent-figure-update{padding-top:4px;border-top:1px solid var(--line)}
 .subj{display:flex;gap:8px;overflow-x:auto;padding-block:14px 2px;scrollbar-width:thin}
 .subj button{flex:none;min-height:42px;padding:0 14px;border-radius:10px;border:1px solid transparent;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px}
 .subj button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
@@ -477,3 +467,22 @@ section.unit-review .recall-tip { margin-bottom: 0; }
 .figure-link { margin: 14px 0 4px; font-size: .95rem; }
 .figure-link a { font-weight: 700; text-underline-offset: 3px; }
 .figure-link .mute { margin-left: 4px; }
+
+/* 변경 기록(#updates): 팀 확인용 */
+.foot-link{color:var(--ac-ink);font-weight:700;text-underline-offset:3px}
+.site-updates{display:grid;gap:12px;margin-top:16px}
+.upd{padding:14px 16px;border:1px solid var(--line);border-radius:14px}
+.upd header{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:.875rem;color:var(--mute)}
+.upd-pr{font-weight:700;color:var(--ac-ink)}
+.upd h3{margin:4px 0 8px;font-size:1.05rem}
+.upd-row{display:flex;gap:10px;align-items:baseline;padding:4px 0;border-top:1px solid var(--line)}
+.upd-tag{flex:none;font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--line)}
+.upd-add{background:color-mix(in srgb,var(--ac) 22%,transparent)}
+.upd-mod{background:color-mix(in srgb,#f2c14e 30%,transparent)}
+.upd-del{background:color-mix(in srgb,#e06c5a 25%,transparent)}
+.upd-fig{background:color-mix(in srgb,#5b8def 22%,transparent)}
+.upd-links{display:flex;flex-wrap:wrap;gap:2px 12px}
+.upd-links a{color:var(--ac-ink);text-underline-offset:3px;min-height:32px;padding-block:4px}
+.upd-links .gone{text-decoration:line-through;color:var(--mute)}
+.upd-kinds{display:flex;gap:8px;flex-wrap:wrap;padding-top:6px;font-size:.8rem;color:var(--mute)}
+.upd-kinds span{border:1px solid var(--line);border-radius:999px;padding:1px 8px}
