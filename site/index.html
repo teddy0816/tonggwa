@@ -26,7 +26,7 @@
 <script src="content/figures.js"></script>
 <script src="content/study-review.js"></script>
 <script src="content/standard-figures.js"></script>
-<script src="content/unit-updates.js"></script>
+<script src="content/site-updates.js"></script>
 </head>
 <body>
 
@@ -52,11 +52,6 @@
     <div class="kw" id="kw"></div>
   </div></div>
   <div class="wrap">
-    <section class="recent-updates" id="recentUpdates" aria-labelledby="recentUpdatesTitle" hidden>
-      <h2 id="recentUpdatesTitle">최근 편집된 단원</h2>
-      <div id="recentUnitUpdates"></div>
-      <div id="recentFigureUpdate" class="recent-figure-update" hidden></div>
-    </section>
     <div class="subjbar"><div class="subj" id="subj" role="group" aria-label="과목"></div></div>
     <div class="home">
       <div class="map" id="map"></div>
@@ -180,8 +175,14 @@
   <p class="note" id="lgMsg" aria-live="polite" hidden></p>
 </form></dialog>
 
+<section class="view page" data-view="updates" hidden><div class="wrap">
+  <h1>변경 기록</h1>
+  <p class="mute">main에 병합된 PR마다 바뀐 개념과 그림을 모았습니다. 배포할 때 자동으로 만들어지니 따로 적을 필요가 없습니다. 링크를 누르면 바뀐 곳으로 바로 갑니다.</p>
+  <div id="siteUpdates" class="site-updates"></div>
+</div></section>
+
 <footer><div class="wrap">
-  <div><b style="color:var(--ink)" data-brand>1Q25</b> · 2028 수능 통합과학 학습 서비스<br>학습 참고용 비공식 자료입니다. 출제 기준은 한국교육과정평가원 발표를 따르세요.</div>
+  <div><b style="color:var(--ink)" data-brand>1Q25</b> · 2028 수능 통합과학 학습 서비스<br>학습 참고용 비공식 자료입니다. 출제 기준은 한국교육과정평가원 발표를 따르세요.<br><a href="#updates" class="foot-link">변경 기록</a></div>
   <div class="sw" role="group" aria-label="강조색"><label for="hue">강조색</label><input class="hue" id="hue" type="range" min="0" max="359" step="1" value="88" aria-label="강조색 색상">
     <div class="pre"><button type="button" data-h="88" style="background:hsl(88 62% 50%)" aria-label="연두"></button><button type="button" data-h="168" style="background:hsl(168 62% 50%)" aria-label="민트"></button><button type="button" data-h="45" style="background:hsl(45 62% 50%)" aria-label="노랑"></button><button type="button" data-h="230" style="background:hsl(230 62% 50%)" aria-label="파랑"></button><button type="button" data-h="330" style="background:hsl(330 62% 50%)" aria-label="분홍"></button></div>
   </div>
@@ -192,7 +193,7 @@
 <script src="assets/scale.js"></script>
 <script src="assets/experiment-art.js"></script>
 <script src="assets/experiments.js"></script>
-<script src="assets/recent-updates.js"></script>
+<script src="assets/site-updates.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

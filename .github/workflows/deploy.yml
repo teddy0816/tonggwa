@@ -2,6 +2,8 @@
 # 2) main에 들어오면 site/ 폴더를 GitHub Pages로 배포
 # 3) 배포할 때 파일 하나짜리 미리보기도 만들어 사이트 주소/1q25-preview.html 로 함께 올림
 #    (봇이 main에 직접 커밋하지 않으므로 main 보호 규칙과 충돌하지 않음)
+# 4) 배포할 때 git 기록에서 변경 기록(사이트 주소/#updates)을 자동으로 만들고,
+#    스크립트·스타일 주소에 ?v=<커밋>을 붙여 브라우저가 예전 파일을 쓰지 않게 함
 # 처음 한 번: 저장소 Settings → Pages → Source를 "GitHub Actions"로 설정
 name: Check and deploy
 
@@ -13,6 +15,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
   pages: write
   id-token: write
 
@@ -47,11 +50,19 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: 변경 기록 만들기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/build-updates.mjs site/content/site-updates.js
       - name: 미리보기 파일 만들기
         run: node scripts/build-preview.mjs site/1q25-preview.html
+      - name: 스크립트 주소에 버전 붙이기
+        run: node scripts/stamp-version.mjs site/index.html "${GITHUB_SHA::7}"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
