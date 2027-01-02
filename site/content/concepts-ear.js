@@ -129,6 +129,18 @@ Q25.add("concepts", [
     related: ["earth-system","mass-extinction"]
   },
   {
+    id: "earthquake-volcano-belt",
+    term: "지진대와 화산대",
+    aliases: ["지진대","화산대","환태평양"],
+    subject: "통합과학",
+    field: "지",
+    code: "1-03-02",
+    def: "지진과 화산 활동이 자주 일어나는 지역은 좁은 띠 모양으로 분포하며, 대부분 판의 경계와 일치한다.",
+    points: ["태평양 둘레의 환태평양 지진대·화산대는 판이 수렴하는 경계를 따라 있다","판의 안쪽은 지각 변동이 비교적 적다","보존형 경계(변환 단층)에서는 지진은 잦지만 화산 활동은 거의 없다"],
+    blank: "지진대와 화산대는 대부분 [판의 경계|판 경계]와 일치한다.",
+    related: ["plate-tectonics","seismic-wave"]
+  },
+  {
     id: "mass-extinction",
     term: "대멸종",
     aliases: ["지질 시대","화석"],
