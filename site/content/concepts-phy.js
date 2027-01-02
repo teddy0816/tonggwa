@@ -43,7 +43,7 @@ Q25.add("concepts", [
   {
     id: "semiconductor",
     term: "반도체",
-    aliases: ["도핑","태양 전지","다이오드"],
+    aliases: ["도핑","다이오드"],
     subject: "통합과학",
     field: "물",
     code: "1-02-06",
